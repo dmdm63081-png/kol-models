@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KOL · קול — הכתבה קולית בעברית, מבית ION</title>
+<meta name="description" content="מדברים עברית, והטקסט מוקלד. בכל אפליקציה. תמלול מקומי ופרטי על המחשב שלכם." />
+<link rel="icon" href="assets/kol-icon.png" />
+<meta property="og:title" content="KOL · קול" />
+<meta property="og:description" content="מדברים עברית, והטקסט מוקלד. בכל אפליקציה." />
+<meta property="og:image" content="https://kol.ion.co.il/assets/kol-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0f1a33;
+    --ink-2: #44506b;
+    --ink-3: #6b7690;
+    --bg: #f7f9fd;
+    --card: #ffffff;
+    --line: #e3e8f2;
+    --brand: #2457c5;
+    --brand-2: #3a72e8;
+    --brand-soft: #e8efff;
+    --navy: #14264d;
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef2fb;
+      --ink-2: #b8c2d8;
+      --ink-3: #8a95ad;
+      --bg: #0d1220;
+      --card: #151c2e;
+      --line: #263049;
+      --brand-soft: #1b2948;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; text-align: center; }
+  h2 { font-size: 30px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .lead { color: var(--ink-2); font-size: 18px; max-width: 620px; margin: 0 auto 36px; }
+
+  /* top bar */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); }
+  .brand img { width: 30px; height: 30px; }
+  .brand small { font-weight: 500; color: var(--ink-3); font-size: 13px; }
+  nav .links { display: flex; gap: 22px; font-size: 15px; }
+  nav .links a { color: var(--ink-2); }
+
+  /* hero */
+  .hero { padding: 96px 0 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -40% -20% auto; height: 640px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-2) 22%, transparent), transparent);
+    z-index: -1; }
+  .hero img.icon { width: 120px; height: 120px; filter: drop-shadow(0 18px 34px rgba(36,87,197,.35)); }
+  .hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.05; margin: 22px 0 6px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero h1 .en { color: var(--brand-2); }
+  .byline { display: inline-block; margin-bottom: 22px; font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--ink-3); }
+  .hero p.tag { font-size: clamp(19px, 2.6vw, 24px); color: var(--ink-2); margin: 0 auto 34px; max-width: 640px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; }
+  .btn.primary { background: var(--brand); color: #fff; box-shadow: 0 8px 22px -8px rgba(36,87,197,.6); }
+  .btn.primary:hover { background: var(--brand-2); text-decoration: none; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn.ghost:hover { text-decoration: none; border-color: var(--brand-2); }
+  .platforms { margin-top: 18px; color: var(--ink-3); font-size: 14px; }
+
+  /* demo pill */
+  .demo { margin: 56px auto 0; max-width: 560px; background: var(--card); border: 1px solid var(--line);
+          border-radius: var(--radius); padding: 22px 26px; text-align: right; box-shadow: 0 20px 50px -30px rgba(15,26,51,.35); }
+  .demo .bar { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 13px; margin-bottom: 12px; }
+  .demo .dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.18); }
+  .demo .text { font-size: 19px; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--brand-2); vertical-align: -3px; margin-inline-start: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* steps */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; }
+  .card .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin: 0 auto 14px;
+             background: var(--brand-soft); color: var(--brand-2); font-weight: 800; font-size: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  kbd { font-family: inherit; font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--bg); }
+
+  /* models */
+  .models { display: grid; gap: 14px; text-align: right; }
+  .model { display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center;
+           background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .model.rec { border-color: var(--brand-2); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .model h3 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .model .by { color: var(--ink-3); font-size: 14px; font-weight: 500; }
+  .model p { margin: 0; color: var(--ink-2); font-size: 15px; grid-column: 1 / -1; }
+  .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-2); }
+  .badge.exp { background: color-mix(in srgb, #f59e0b 16%, transparent); color: #b45309; }
+  .meters { display: flex; gap: 18px; font-size: 13px; color: var(--ink-3); }
+  .meter { display: flex; align-items: center; gap: 8px; }
+  .pips { display: inline-flex; gap: 3px; }
+  .pips i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); }
+  .pips i.on { background: var(--brand-2); }
+  .size { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+  .hint { margin-top: 22px; color: var(--ink-2); font-size: 15px; }
+
+  /* privacy */
+  .privacy { background: linear-gradient(135deg, #1a3f99, #2457c5 60%, #3a72e8); color: #fff; border-radius: 28px; padding: 56px 28px; }
+  .privacy h2 { color: #fff; }
+  .privacy p { color: #dbe6ff; font-size: 18px; max-width: 620px; margin: 0 auto; }
+
+  /* credits */
+  .credits { color: var(--ink-2); font-size: 15px; max-width: 700px; margin: 0 auto; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; text-align: center; color: var(--ink-3); font-size: 14px; }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .grid3 { grid-template-columns: 1fr; }
+    nav .links { display: none; }
+    .model { grid-template-columns: 1fr; }
+    .meters { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/kol-icon.png" alt="" /> KOL <small>מבית ION</small></a>
+    <div class="links">
+      <a href="#how">איך זה עובד</a>
+      <a href="#models">מודלים</a>
+      <a href="#privacy">פרטיות</a>
+      <a href="#download">הורדה</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="assets/kol-icon.png" alt="KOL" />
+    <h1>קול · <span class="en">KOL</span></h1>
+    <div class="byline">מבית ION</div>
+    <p class="tag">מדברים עברית, והטקסט מוקלד.<br />בכל אפליקציה, על המחשב שלכם, בלי אינטרנט.</p>
+    <div class="cta" id="download">
+      <a class="btn primary" href="https://github.com/dmdm63081-png/kol-models/releases">הורדה בחינם</a>
+      <a class="btn ghost" href="#models">המודלים</a>
+    </div>
+    <div class="platforms" dir="ltr">macOS Apple Silicon · macOS Intel · Windows · Linux</div>
+
+    <div class="demo" aria-hidden="true">
+      <div class="bar"><span class="dot"></span> מקליט… שחררו את המקש כדי להדביק</div>
+      <div class="text">היי, אני מאחר בעשר דקות, תתחילו בלעדיי<span class="caret"></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>איך זה עובד</h2>
+    <p class="lead">שלושה צעדים, ואין צורך להקליד יותר.</p>
+    <div class="grid3">
+      <div class="card"><div class="n">1</div><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <kbd>⌥</kbd> + <kbd>רווח</kbd>, בכל אפליקציה.</p></div>
+      <div class="card"><div class="n">2</div><h3>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></div>
+      <div class="card"><div class="n">3</div><h3>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <h2>מודלים שמבינים עברית</h2>
+    <p class="lead">בוחרים מודל אחד בתוך האפליקציה, והוא יורד פעם אחת. אפשר להחליף בכל רגע.</p>
+    <div class="models">
+      <div class="model rec">
+        <h3>ivrit.ai Turbo <span class="badge">מומלץ</span> <span class="by">ivrit.ai</span></h3>
+        <span class="size">886MB</span>
+        <p>מאומן על אלפי שעות של עברית מדוברת. מדויק מאוד ומהיר: האיזון הכי טוב לרוב המחשבים.</p>
+        <div class="meters"><span class="meter">דיוק בעברית <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span><span class="meter">מהירות <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span></div>
+      </div>
+      <div class="model">
+        <h3>ivrit.ai Large v3 <span class="badge">הכי מדויק</span> <span class="by">ivrit.ai</span></h3>
+        <span class="size">1.6GB</span>
+        <p>הגרסה המלאה של ivrit.ai. קצת יותר מדויקת מ-Turbo, אבל איטית בערך פי שניים ודורשת יותר זיכרון. למחשבים חזקים.</p>
+        <div class="meters"><span class="meter">דיוק בעברית <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span class="meter">מהירות <span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
+      </div>
+      <div class="model">
+        <h3>Whisper Large v3 Turbo <span class="by">OpenAI</span></h3>
+        <span class="size">886MB</span>
+        <p>המודל המקורי של OpenAI, בלי אימון מיוחד לעברית. מהיר, אבל טועה בעברית הרבה יותר מהמודלים של ivrit.ai.</p>
+        <div class="meters"><span class="meter">דיוק בעברית <span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span><span class="meter">מהירות <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span></div>
+      </div>
+      <div class="model">
+        <h3>Whisper Large v3 <span class="by">OpenAI</span></h3>
+        <span class="size">1.7GB</span>
+        <p>המודל המלא והמקורי של OpenAI. כבד ואיטי, ופחות מדויק בעברית מהמודלים של ivrit.ai. בעיקר להשוואה.</p>
+        <div class="meters"><span class="meter">דיוק בעברית <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span><span class="meter">מהירות <span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span></div>
+      </div>
+      <div class="model">
+        <h3>Nemotron 3.5 Streaming <span class="badge exp">ניסיוני</span> <span class="by">NVIDIA</span></h3>
+        <span class="size">751MB</span>
+        <p>מודל חדש וקל, מהיר מאוד, מתמלל תוך כדי דיבור. העברית בו עוד לא מכווננת רשמית: צפו לטעויות ובלי סימני פיסוק.</p>
+        <div class="meters"><span class="meter">דיוק בעברית <span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span><span class="meter">מהירות <span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
+      </div>
+    </div>
+    <p class="hint">לא בטוחים? קחו את ivrit.ai Turbo. המודלים מתארחים ב-<a href="https://github.com/dmdm63081-png/kol-models">מאגר הפתוח של KOL</a>, עם גיבוי ב-Hugging Face.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="privacy">
+      <h2>הקול שלכם נשאר אצלכם</h2>
+      <p>התמלול רץ כולו על המחשב. אין שרת, אין ענן, אין הקלטות שנשלחות לשום מקום. אחרי שהמודל ירד, KOL עובד גם בלי אינטרנט.</p>
+    </div>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <h2>תודות</h2>
+    <p class="credits">
+      KOL בנוי על <a href="https://handy.computer">Handy</a>, אפליקציית הקוד הפתוח של CJ Pais והתורמים שלה, לפי רישיון MIT.
+      המודלים העבריים הם של <a href="https://huggingface.co/ivrit-ai">ivrit.ai</a>; Whisper של OpenAI ו-Nemotron של NVIDIA מופצים לפי הרישיונות שלהם.
+      את המודלים מריצים <a href="https://github.com/handy-computer/transcribe.cpp">transcribe.cpp</a> ו-<a href="https://github.com/ggml-org/ggml">ggml</a>.
+      <br /><a href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses">רישיונות והודעות מקור</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <strong>KOL</strong> · מבית <strong>ION</strong>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+ivrit-whisper-large-v3-turbo-Q8_0.gguf is derived from
+https://huggingface.co/ivrit-ai/whisper-large-v3-turbo (release 2025.05.13,
+commit f33172a8c3c6efbc040a7200e00835257cac0447) by ivrit.ai, licensed under
+the Apache License 2.0.
+
+Modifications by vladkens:
+- In generation_config.json, "suppress_tokens": [] was replaced with the list
+  from openai/whisper-large-v3-turbo at commit
+  41f01f3fe87f28c78e2fbf8b568835947dd65ed9 (88 token ids).
+- The model was converted to GGUF with transcribe.cpp's
+  scripts/convert-whisper.py (https://github.com/handy-computer/transcribe.cpp,
+  commit 5bb2deb2a4afb1fd50534ecb51cfcb521ef94944), which renames and
+  re-lays-out the tensors, and quantized to Q8_0 with transcribe-quantize from
+  the same commit, which stores most weights at reduced numeric precision.
+
+The weights were not retrained or fine-tuned.

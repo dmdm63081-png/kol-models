@@ -1,0 +1,17 @@
+ivrit-whisper-large-v3-Q8_0.gguf is derived from
+https://huggingface.co/ivrit-ai/whisper-large-v3
+(commit 766847c9795b3b5cc0d42f8476199c711d5cee21) by ivrit.ai, licensed under
+the Apache License 2.0 (see ivrit-ai-whisper-APACHE-2.0.txt). ivrit-ai's model
+is itself a fine-tune of OpenAI's Whisper large-v3 (MIT, see
+openai-whisper-MIT.txt).
+
+Modifications made for KOL:
+- generation_config.json: ivrit.ai ships "suppress_tokens": []. It was replaced
+  with the 88-token list from openai/whisper-large-v3's generation_config.json,
+  so the decoder suppresses the same non-speech tokens as stock Whisper. No
+  weights were changed.
+- Converted to GGUF with transcribe.cpp v0.5.0
+  (https://github.com/handy-computer/transcribe.cpp) scripts/convert-whisper.py,
+  then quantized to Q8_0 with transcribe-quantize from the same release.
+  Conversion renames and re-lays-out tensors; Q8_0 stores them at reduced
+  numeric precision.
