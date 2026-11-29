@@ -8,7 +8,7 @@
 
 מבית **ion**
 
-[אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases/tag/app-v0.10.2) · [המודלים](#המודלים)
+[אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.0) · [המודלים](#המודלים)
 
 </div>
 
