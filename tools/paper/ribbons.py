@@ -6,7 +6,7 @@ down from under the first screen, keeps to the side away from the words (the pag
 in a few places swells and narrows in rhythm like a voice's level, KOL's own touch. One long picture, as tall as the page, drawn as SVG
 and rendered with rsvg-convert, then saved as WebP with ffmpeg.
 
-    python3 tools/paper/ribbons.py            # writes docs/assets/paper/paper-desk.webp and paper-phone.webp
+    python3 tools/paper/ribbons.py            # writes docs/assets/paper/paper-desk-0..9.webp and paper-phone-0..11.webp
 """
 import math
 import random
@@ -145,14 +145,24 @@ def river(route, width, waves, W, H, scale, seed, shadow, edge):
             f'<defs>{"".join(defs)}</defs>{"".join(body)}</svg>')
 
 
-def render(name, svg, quality=80):
+def render(name, svg, tiles, quality=80):
+    """The long picture as `tiles` equal slices, top to bottom (name-0.webp ...): the page shows each as it comes on
+    screen, so the browser never decodes one picture the page's whole height."""
     TMP.mkdir(exist_ok=True)
     s, p = TMP / f"{name}.svg", TMP / f"{name}.png"
     s.write_text(svg)
     subprocess.run(["rsvg-convert", str(s), "-o", str(p)], check=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(p), "-c:v", "libwebp", "-quality", str(quality), "-compression_level", "6", str(OUT / f"{name}.webp")], check=True)
-    print(name, (OUT / f"{name}.webp").stat().st_size // 1024, "KB")
+    for old in OUT.glob(f"{name}*.webp"):
+        old.unlink()
+    w, h = (int(v) for v in subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(p)], check=True, capture_output=True, text=True).stdout.split()[-3::2])
+    th = h // tiles
+    total = 0
+    for i in range(tiles):
+        out = OUT / f"{name}-{i}.webp"
+        subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(p), "-vf", f"crop={w}:{th}:0:{i * th}", "-c:v", "libwebp", "-quality", str(quality), "-compression_level", "6", str(out)], check=True)
+        total += out.stat().st_size
+    print(name, f"{tiles} tiles of {w}x{th},", total // 1024, "KB")
 
 
 # Desktop: drawn for the page at 1440 wide (7050 tall), words on the right; the river keeps left of them, crosses
@@ -169,5 +179,6 @@ PHONE_ROUTE = [(120, 640), (250, 1200), (100, 1900), (200, 2330), (290, 2900), (
 PHONE_WAVES = [(2180, 2440, 0.55, 40), (4560, 4820, 0.5, 38), (6960, 7200, 0.55, 40)]
 
 if __name__ == "__main__":
-    render("paper-desk", river(DESK_ROUTE, 300, DESK_WAVES, DESK_W, DESK_H, 1.5, 11, (7, -5, 9, 0.55), 1.5))
-    render("paper-phone", river(PHONE_ROUTE, 150, PHONE_WAVES, PHONE_W, PHONE_H, 1.8, 12, (4, -3, 5, 0.55), 1))
+    # 1x on a desktop (a 2x screen still looks right: it's soft paper), 1.5x on a phone.
+    render("paper-desk", river(DESK_ROUTE, 300, DESK_WAVES, DESK_W, DESK_H, 1.0, 11, (7, -5, 9, 0.55), 1.5), 10)
+    render("paper-phone", river(PHONE_ROUTE, 150, PHONE_WAVES, PHONE_W, PHONE_H, 1.5, 12, (4, -3, 5, 0.55), 1), 12)
