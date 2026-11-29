@@ -31,7 +31,7 @@
     --bg: #0a0a0b; --fg: #f5f5f7; --soft: #b4b4b8; --faint: rgba(245, 245, 247, .6); --line: rgba(245, 245, 247, .12);
     --blue: #2563eb; --blue-hi: #86affd; --glass: rgba(14, 14, 20, .7);
     --gut: clamp(20px, 3.6vw, 64px); --max: 1560px;
-    --t: clamp(30px, 3.5vw, 50px); --lead: clamp(17px, 1.39vw, 20px); --sec: clamp(88px, 10vw, 150px);
+    --t: clamp(28px, 3.05vw, 44px); --lead: clamp(17px, 1.39vw, 20px); --sec: clamp(72px, 8vw, 120px);
     --ease: cubic-bezier(.16, 1, .3, 1); --out: cubic-bezier(.23, 1, .32, 1);
     --font: Inter, Heebo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     color-scheme: dark;
@@ -127,7 +127,7 @@
   @media (max-width: 699.98px) {
     .hero { min-height: max(100svh, 700px); height: auto; }
     .hero-film :is(img, video) { object-position: 62% 0; }
-    .hero-in { padding-bottom: 36px; gap: 22px; }
+    .hero-in { padding-bottom: 72px; gap: 22px; }
     .hero h1 { font-size: clamp(46px, 14.4vw, 92px); }
     .hero .a { font-size: 1em; }
     .hero-foot { flex-direction: column; align-items: stretch; gap: 16px; }
@@ -149,13 +149,14 @@
   main { overflow-x: clip; }
 
   .sec { position: relative; padding: var(--sec) 0 0; scroll-margin-top: 8px; }
+  .sec.priv { padding-top: 14px; }
   .sec:first-child { padding-top: calc(var(--sec) * .8); }
   /* ion's clean card: flat, one hairline, no colour wash, never see-through */
   .glass { border-radius: 16px; background: #121318; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 48px rgba(0, 0, 0, .32); }
   .plate { width: 100%; padding: 28px 32px 32px; border-radius: 22px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--blue-hi); }
   .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 1.5px; background: currentColor; transform: rotate(45deg); }
-  .t { font-size: var(--t); font-weight: 750; line-height: 1.06; letter-spacing: -.034em; color: var(--fg); text-wrap: balance; }
+  .t { font-size: var(--t); font-weight: 750; line-height: 1.05; letter-spacing: -.034em; color: var(--fg); text-wrap: balance; }
   .lead { margin-top: 14px; font-size: var(--lead); line-height: 1.5; letter-spacing: -.012em; color: var(--soft); text-wrap: pretty; max-width: 46ch; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 26px; }
   @media (max-width: 699.98px) { .plate { padding: 24px 22px 26px; border-radius: 20px; } }
@@ -175,7 +176,9 @@
   .win .bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; background: linear-gradient(180deg, #232326, #1b1b1e); direction: ltr; }
   .win .bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
   .win .bar i:nth-child(2) { background: #febc2e; } .win .bar i:nth-child(3) { background: #28c840; }
-  .win img { width: 100%; height: auto; }
+  .win picture { display: block; aspect-ratio: 1400 / 960; background: #0b0b0c; }
+  .win img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 699.98px) { .win picture { aspect-ratio: 960 / 700; } }
   .step { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; padding: 20px 26px; border-radius: 18px; }
   .step .n { grid-row: span 2; align-self: center; font-size: 42px; font-weight: 300; letter-spacing: -.04em; line-height: 1; color: var(--blue-hi); font-variant-numeric: tabular-nums; min-width: 1.4em; }
   .step h3 { font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
@@ -210,13 +213,12 @@
   .phones figure { width: min(46%, 330px); }
   .phone { border-radius: 44px; padding: 9px; background: #19191c; box-shadow: 0 2px 4px rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(245, 245, 247, .12); }
   .phone img { width: 100%; height: auto; aspect-ratio: 720 / 1565; object-fit: cover; object-position: 50% 0; border-radius: 36px; }
-  .phones figcaption { margin-top: 18px; text-align: center; font-size: 14.5px; font-weight: 550; color: var(--soft); }
-  @media (max-width: 560px) { .phones { gap: 12px; } .phone { border-radius: 28px; padding: 5px; } .phone img { border-radius: 23px; } .phones figcaption { font-size: 13.5px; margin-top: 14px; } }
+  .phones figcaption { margin: 18px auto 0; width: max-content; max-width: 100%; padding: 7px 16px; border-radius: 999px; background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .1); text-align: center; font-size: 14px; font-weight: 550; color: var(--fg); }
+  @media (max-width: 560px) { .phones { gap: 12px; } .phone { border-radius: 28px; padding: 5px; } .phone img { border-radius: 23px; } .phones figcaption { margin-top: 14px; } }
 
   /* models: one table, the main model first and lit */
-  .m-top { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 16px 40px; align-items: stretch; margin-bottom: clamp(24px, 3vw, 40px); }
-  .m-top .hint { margin: 0; align-self: stretch; display: flex; align-items: center; padding: 28px 32px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; }
-  @media (max-width: 1000px) { .m-top { grid-template-columns: 1fr; } }
+  .m-head { width: min(100%, 600px); margin-bottom: clamp(24px, 3vw, 40px); }
+  .m-table + .hint { margin-top: 12px; padding: 14px 24px; border-radius: 14px; font-size: 15px; }
   .m-table { border-radius: 20px; overflow: hidden; background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08), 0 16px 48px rgba(0, 0, 0, .32); }
   .m-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 90px 150px 150px; gap: 8px 28px; align-items: center; padding: 22px 28px; }
   .m-row + .m-row { box-shadow: inset 0 1px 0 rgba(245, 245, 247, .07); }
@@ -224,13 +226,12 @@
   .m-row.m-hd + .m-row { box-shadow: none; }
   .m-row h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
   .m-row p { margin-top: 4px; color: var(--soft); font-size: 15.5px; max-width: 62ch; }
-  .m-row .size { font-weight: 650; font-size: 15px; direction: ltr; text-align: end; }
+  .m-row .size { font-weight: 600; font-size: 15px; direction: ltr; text-align: end; font-variant-numeric: tabular-nums; }
   .m-row .cell > b { display: none; }
-  .m-row.main { padding-top: 34px; padding-bottom: 34px; background: #141a2e; box-shadow: inset 3px 0 0 var(--blue); }
+  .m-row.main { padding-top: 34px; padding-bottom: 34px; background: linear-gradient(180deg, rgba(37, 99, 235, .16), rgba(37, 99, 235, .05) 70%); box-shadow: inset 0 2px 0 var(--blue); }
   .m-row.main + .m-row { box-shadow: none; }
   .m-row.main h3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.03em; }
   .m-row.main p { font-size: 16.5px; line-height: 1.6; color: #c4c6cf; }
-  .m-row.main .size { font-size: 22px; font-weight: 300; }
   .meter { display: inline-flex; gap: 3px; direction: ltr; }
   .meter i { width: 18px; height: 6px; border-radius: 3px; background: rgba(245, 245, 247, .13); }
   .meter i.on { background: var(--fg); }
@@ -251,10 +252,9 @@
     .m-row .size { text-align: start; }
   }
 
-  /* privacy and the last call: framed pictures (rounded, with their own edge), so no ribbon is ever cut by a section */
-  .frame { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; background: #0a0a0b; box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 30px 80px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(245, 245, 247, .09); }
-  .frame > img { pointer-events: none; }
-  .priv-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; padding: clamp(32px, 4.4vw, 64px) clamp(24px, 4.4vw, 64px) 0; }
+  /* privacy: one card, sized by its words; the page ribbon is the only picture */
+  .frame { position: relative; overflow: hidden; border-radius: 28px; background: #121318; box-shadow: 0 16px 48px rgba(0, 0, 0, .32), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  .priv-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; padding: clamp(32px, 4.4vw, 64px); }
   .zeros { display: grid; gap: 0; justify-self: stretch; max-width: 460px; }
   .zeros div { display: flex; align-items: baseline; gap: 22px; padding: 14px 0; box-shadow: inset 0 -1px 0 rgba(245, 245, 247, .1); }
   .zeros div:first-child { box-shadow: inset 0 1px 0 rgba(245, 245, 247, .1), inset 0 -1px 0 rgba(245, 245, 247, .1); }
@@ -267,11 +267,9 @@
   .facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
   .facts span { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(245, 245, 247, .08); font-size: 15px; font-weight: 550; }
   .facts svg { width: 16px; height: 16px; color: var(--blue-hi); }
-  .priv .art { display: block; width: 100%; height: auto; margin-top: clamp(-20px, -1vw, 0px); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%); mask-image: linear-gradient(180deg, transparent 0, #000 26%); }
-  @media (max-width: 699.98px) { .priv .art { aspect-ratio: 3 / 2; object-fit: cover; object-position: 30% 50%; } }
 
   /* download */
-  .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
   .dl { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 20px; }
   .dl .ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(245, 245, 247, .08); display: grid; place-items: center; }
   .dl .ic svg { width: 24px; height: 24px; }
@@ -279,40 +277,41 @@
   .dl .sub { margin-top: 4px; color: var(--soft); font-size: 15px; }
   .dl .links { margin-top: auto; padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
   .dl .links a { flex: 1 1 auto; height: 44px; padding: 0 18px; font-size: 14.5px; }
-  .dl .links .soon { height: 44px; display: inline-flex; align-items: center; font-size: 14.5px; font-weight: 600; color: var(--faint); }
-  .dl.soon .ic, .dl.soon h3 { opacity: .5; }
+  .dl .soon-pill { position: absolute; top: 28px; inset-inline-end: 28px; display: inline-flex; height: 28px; align-items: center; padding: 0 13px; border-radius: 14px; background: rgba(245, 245, 247, .1); color: var(--fg); font-size: 13px; font-weight: 600; }
+  .dl.soon .ic { opacity: .7; }
   .dl .you { position: absolute; top: 28px; inset-inline-end: 28px; display: none; height: 26px; align-items: center; padding: 0 11px; border-radius: 13px; background: rgba(37, 99, 235, .22); color: var(--blue-hi); font-size: 12.5px; font-weight: 600; }
   .dl.mine { box-shadow: inset 0 0 0 1.5px var(--blue), 0 16px 48px rgba(0, 0, 0, .32); }
   .dl.mine .you { display: inline-flex; }
-  .note { display: flex; gap: 14px; align-items: flex-start; padding: 24px 26px; border-radius: 20px; color: var(--soft); font-size: 15px; line-height: 1.65; }
+  .note { display: flex; gap: 14px; align-items: flex-start; padding: 26px 28px; border-radius: 20px; color: var(--soft); font-size: 15px; line-height: 1.65; }
   .note svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; color: var(--faint); }
   .note b { color: var(--fg); font-weight: 650; }
   .first-run { display: grid; gap: 4px; margin: 8px 0 10px; }
+  .note a { display: inline-block; margin-top: 2px; }
   @media (max-width: 1000px) { .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .note { grid-column: 1 / -1; } }
   @media (max-width: 600px) { .dl-grid { grid-template-columns: 1fr; } .dl.mine { order: -1; } .dl { padding: 24px; } }
 
-  .credits { display: grid; gap: 12px; }
-  .credits .c { padding: 22px 26px; border-radius: 18px; }
+  .credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .credits .c { padding: 24px 28px 26px; border-radius: 18px; }
   .credits h3 { font-size: 18px; font-weight: 650; }
   .credits p { margin-top: 6px; color: var(--soft); font-size: 15px; line-height: 1.55; }
-  .credits-more { margin-top: 4px; }
+  .credits-more { margin-top: 16px; }
   .credits-more .more { padding: 0 20px; border-radius: 22px; background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08); color: var(--fg); }
+  @media (max-width: 1000px) { .credits { grid-template-columns: 1fr; } }
 
   /* the last call */
-  .end { margin-top: var(--sec); }
-  .end .frame { min-height: clamp(440px, 38vw, 560px); display: flex; align-items: center; }
-  .end .frame > img { position: absolute; z-index: -1; top: 0; left: -14%; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
-  .end-in { width: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: 48px clamp(24px, 4.4vw, 64px); }
+  .end { position: relative; isolation: isolate; margin-top: var(--sec); min-height: clamp(460px, 40vw, 620px); display: flex; align-items: center; overflow: hidden; }
+  .end > img { position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline: auto; left: -22%; width: 122%; height: 100%; object-fit: cover; object-position: 0 50%; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 88%, transparent 100%); }
+  .end .wrap { padding-block: 56px; }
   .end h2 { font-size: clamp(38px, 5.2vw, 82px); }
   .end .acts { margin-top: 32px; }
-  @media (max-width: 699.98px) { .end .frame { min-height: 0; flex-direction: column; align-items: stretch; } .end .frame > img { position: static; order: 2; z-index: 0; left: 0; height: 250px; margin-top: -8px; object-position: 0 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); } .end-in { padding: 36px 22px 0; } .end .acts .btn { width: 100%; } footer { margin-top: 48px; } }
+  @media (max-width: 699.98px) { .end { display: flex; flex-direction: column; align-items: stretch; min-height: 0; } .end > img { position: relative; z-index: 0; inset: auto; left: 0; width: 100%; height: 230px; order: 2; object-position: 0 100%; } footer { margin-top: 0; } .end .wrap { padding-block: 24px 0; } .end .acts .btn { width: 100%; } .end-img { margin-top: -20px; } }
 
-  footer { margin-top: var(--sec); background: #0a0a0b; padding: 64px 0 32px; color: var(--soft); font-size: 14.5px; }
+  footer { margin-top: clamp(24px, 3vw, 48px); background: #0a0a0b; padding: 64px 0 32px; color: var(--soft); font-size: 14.5px; }
   footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px 48px; }
   footer .about { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   footer .about .lead2 { max-width: 360px; font-size: 16px; font-weight: 550; color: var(--fg); }
   footer .about .small { max-width: 400px; font-size: 13.5px; color: var(--faint); line-height: 1.6; }
-  footer .colh { font-size: 13px; font-weight: 600; color: var(--faint); margin-bottom: 4px; }
+  footer .colh { display: flex; align-items: center; min-height: 1.2em; font-size: 13px; font-weight: 600; color: var(--faint); margin-bottom: 4px; }
   footer .links { display: flex; flex-direction: column; gap: 0; }
   footer .links a { align-self: flex-start; display: inline-flex; align-items: center; gap: .3em; min-height: 40px; color: rgba(245, 245, 247, .72); transition: color .2s ease; }
   footer .links a:hover { color: #fff; }
@@ -416,14 +415,17 @@
         <p class="lead">לוחצים על קיצור מקשים, מדברים, משחררים. הטקסט מופיע איפה שהסמן נמצא.</p>
       </div>
       <ol style="list-style:none;margin:0;padding:0;display:grid;gap:12px">
-        <li class="step glass"><span class="n" aria-hidden="true">01</span><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi>⌥</bdi> + רווח, בכל אפליקציה.</p></li>
+        <li class="step glass"><span class="n" aria-hidden="true">01</span><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi class="nb">⌥ + רווח</bdi>, בכל אפליקציה.</p></li>
         <li class="step glass"><span class="n" aria-hidden="true">02</span><h3>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></li>
         <li class="step glass"><span class="n" aria-hidden="true">03</span><h3>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></li>
       </ol>
     </div>
     <figure class="win">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="assets/product/desktop-general.webp" width="1600" height="1120" loading="lazy" decoding="async" alt="חלון KOL במחשב: הגדרות כלליות עם קיצור המקשים, השפה והמיקרופון" />
+      <picture>
+        <source media="(max-width: 699.98px)" srcset="assets/product/desktop-how-m.webp" width="960" height="700" />
+        <img src="assets/product/desktop-how.webp" width="1400" height="960" loading="lazy" decoding="async" alt="מסך ההגדרה הראשונה של KOL במחשב: מחזיקים קיצור מקשים, מדברים, והמילים מופיעות בחלון ההודעות" />
+      </picture>
     </figure>
   </div>
 </section>
@@ -470,13 +472,10 @@
 
 <section class="sec rv" id="models">
   <div class="wrap">
-    <div class="m-top">
-      <div class="plate glass">
-        <p class="eyebrow">מודלים</p>
-        <h2 class="t">מודלים שמבינים עברית.</h2>
-        <p class="lead">בוחרים מודל אחד בתוך האפליקציה, והוא יורד פעם אחת. אפשר להחליף בכל רגע.</p>
-      </div>
-      <p class="hint glass"><span>לא בטוחים? קחו את ivrit.ai Turbo. המודלים מתארחים <a href="https://github.com/dmdm63081-png/kol-models" rel="noopener">במאגר הפתוח של KOL</a>, עם גיבוי <span class="nb">ב-<bdi>Hugging Face</bdi></span>.</span></p>
+    <div class="plate glass m-head">
+      <p class="eyebrow">מודלים</p>
+      <h2 class="t">מודלים שמבינים עברית.</h2>
+      <p class="lead">בוחרים מודל אחד בתוך האפליקציה, והוא יורד פעם אחת. אפשר להחליף בכל רגע.</p>
     </div>
     <div class="m-table">
       <div class="m-row m-hd" aria-hidden="true"><span>מודל</span><span>גודל</span><span>דיוק בעברית</span><span>מהירות</span></div>
@@ -511,6 +510,7 @@
         <div class="cell"><b>מהירות</b><span class="meter" role="img" aria-label="5 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
       </div>
     </div>
+    <p class="hint glass"><span>לא בטוחים? קחו את <bdi>ivrit.ai Turbo</bdi>. המודלים מתארחים <a href="https://github.com/dmdm63081-png/kol-models" rel="noopener">במאגר הפתוח של KOL</a>, עם גיבוי <span class="nb">ב-<bdi>Hugging Face</bdi></span>.</span></p>
   </div>
 </section>
 
@@ -530,7 +530,6 @@
         </div>
         <div class="zeros" aria-hidden="true"><div><b>0</b><span>שרתים</span></div><div><b>0</b><span>חשבונות ענן</span></div><div><b>0</b><span>הקלטות שיוצאות מהמחשב</span></div></div>
       </div>
-      <img class="art" src="assets/art/privacy-desk.webp" width="2400" height="700" loading="lazy" decoding="async" alt="" aria-hidden="true" />
     </div>
   </div>
 </section>
@@ -572,10 +571,11 @@
         <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_android.apk">הורדת APK</a></div>
       </div>
       <div class="dl glass soon" data-os="ios">
+        <span class="soon-pill">בקרוב</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
         <h3>iPhone</h3>
         <div class="sub">מקלדת קולית לכל אפליקציה</div>
-        <div class="links"><span class="soon">בקרוב</span></div>
+        <div class="links"></div>
       </div>
       <div class="note glass">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.01" stroke-linecap="round"/></svg>
@@ -588,8 +588,8 @@
 </section>
 
 <section class="sec rv" id="credits">
-  <div class="wrap pair">
-    <div class="plate glass">
+  <div class="wrap">
+    <div class="plate glass" style="width:min(100%,600px);margin-bottom:clamp(24px,3vw,40px)">
       <p class="eyebrow">קוד פתוח</p>
       <h2 class="t">בנוי על קוד פתוח.</h2>
       <p class="lead">תודה לכל מי שעשה את זה אפשרי.</p>
@@ -598,20 +598,16 @@
       <div class="c glass"><h3><a href="https://huggingface.co/ivrit-ai" rel="noopener">ivrit.ai</a></h3><p>המודלים העבריים הם של ivrit.ai.</p></div>
       <div class="c glass"><h3>OpenAI · NVIDIA</h3><p>Whisper של OpenAI <span class="nb">ו-<bdi>Nemotron</bdi></span> של NVIDIA מופצים לפי הרישיונות שלהם.</p></div>
       <div class="c glass"><h3><a href="https://github.com/handy-computer/transcribe.cpp" rel="noopener">transcribe.cpp</a> · <a href="https://github.com/ggml-org/ggml" rel="noopener">ggml</a></h3><p>את המודלים מריצים transcribe.cpp <span class="nb">ו-<bdi>ggml</bdi></span>.</p></div>
-      <p class="credits-more"><a class="more" href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses" rel="noopener">רישיונות והודעות מקור <svg aria-hidden="true"><use href="#arrow" /></svg></a></p>
     </div>
+    <p class="credits-more"><a class="more" href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses" rel="noopener">רישיונות והודעות מקור <svg aria-hidden="true"><use href="#arrow" /></svg></a></p>
   </div>
 </section>
 
 <section class="rv end" id="start">
+  <img src="assets/art/cta-desk.webp" width="2400" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true" />
   <div class="wrap">
-    <div class="frame">
-      <img src="assets/art/cta-desk.webp" width="2400" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true" />
-      <div class="end-in">
-        <h2>מדברים עברית.<span>והטקסט מוקלד.</span></h2>
-        <div class="acts"><a class="btn btn-lg btn-light" href="#download">הורדה בחינם <svg class="fwd" aria-hidden="true"><use href="#arrow" /></svg></a></div>
-      </div>
-    </div>
+    <h2>מדברים עברית.<span>והטקסט מוקלד.</span></h2>
+    <div class="acts"><a class="btn btn-lg btn-light" href="#download">הורדה בחינם <svg class="fwd" aria-hidden="true"><use href="#arrow" /></svg></a></div>
   </div>
 </section>
 </main>
@@ -646,7 +642,7 @@
         <a href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses" rel="noopener">רישיונות</a>
       </div>
       <div class="links">
-        <span class="colh">ion</span>
+        <span class="colh"><svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
         <a href="https://ionedit.com" rel="noopener"><span>עורך הווידאו של</span> <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></a>
         <a href="https://ionedit.com" rel="noopener"><bdi>ionedit.com</bdi></a>
       </div>
