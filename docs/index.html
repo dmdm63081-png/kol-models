@@ -13,6 +13,8 @@
 <meta property="og:title" content="KOL · קול — מבית ion" />
 <meta property="og:description" content="מדברים עברית, והטקסט מוקלד. בכל אפליקציה." />
 <meta property="og:image" content="https://dmdm63081-png.github.io/kol-models/assets/kol-icon.png" />
+<link rel="stylesheet" href="assets/a11y/a11y.css" />
+<script src="assets/a11y/a11y.js"></script>
 <link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/hero/hero-wide.webp" as="image" media="(min-width: 700px)" />
 <link rel="preload" href="assets/hero/hero-tall.webp" as="image" media="(max-width: 699.98px)" />
@@ -29,7 +31,7 @@
     --fg: #f5f5f7;
     --dim: rgba(245, 245, 247, .64);
     --soft: #b4b4b8;
-    --faint: rgba(245, 245, 247, .42);
+    --faint: rgba(245, 245, 247, .6);
     --line: rgba(245, 245, 247, .12);
     --blue: #2563eb;
     --blue-hi: #86affd;
@@ -110,6 +112,7 @@
     .nav[data-solid]::after { opacity: 0; }
     .nav:not([data-solid]) .nav-cta { opacity: 1; pointer-events: auto; }
     .nav .home { padding-inline-start: 10px; }
+    .nav-cta.btn-sm { height: 44px; }
   }
   @media (max-width: 340px) { .lockup .by { display: none; } }
 
@@ -326,7 +329,8 @@
   </defs>
 </svg>
 
-<div class="page">
+<a class="a11y-skip" href="#main">דילוג לתוכן</a>
+<div class="page a11y-zoom">
 <div class="paper" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
@@ -352,7 +356,7 @@
       <source media="(max-width: 699.98px)" srcset="assets/hero/hero-tall.webp" />
       <img src="assets/hero/hero-wide.webp" alt="" />
     </picture>
-    <video id="film" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video id="film" data-film muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-in">
@@ -371,7 +375,7 @@
   </div>
 </section>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="sec rv" id="how">
   <div class="wrap">
     <div class="plate head">
@@ -531,7 +535,6 @@
       <p class="lead">תודה לכל מי שעשה את זה אפשרי.</p>
     </div>
     <div class="credits">
-      <div class="c glass"><h3><a href="https://handy.computer">Handy</a></h3><p>KOL בנוי על Handy, אפליקציית הקוד הפתוח של CJ Pais והתורמים שלה, לפי רישיון MIT.</p></div>
       <div class="c glass"><h3><a href="https://huggingface.co/ivrit-ai">ivrit.ai</a></h3><p>המודלים העבריים הם של ivrit.ai.</p></div>
       <div class="c glass"><h3>OpenAI · NVIDIA</h3><p>Whisper של OpenAI ו-Nemotron של NVIDIA מופצים לפי הרישיונות שלהם.</p></div>
       <div class="c glass"><h3><a href="https://github.com/handy-computer/transcribe.cpp">transcribe.cpp</a> · <a href="https://github.com/ggml-org/ggml">ggml</a></h3><p>את המודלים מריצים transcribe.cpp ו-ggml.</p></div>
@@ -568,6 +571,7 @@
         <a href="#models">מודלים</a>
         <a href="#privacy">פרטיות</a>
         <a href="#download">הורדה</a>
+        <a href="accessibility.html">הצהרת נגישות</a>
       </div>
       <div class="links">
         <span class="colh">קוד ומודלים</span>
@@ -583,7 +587,7 @@
     </div>
     <div class="base">
       <span>© 2026 <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg> · נבנה בישראל</span>
-      <span>KOL · קול</span>
+      <a href="accessibility.html">נגישות</a>
     </div>
   </div>
 </footer>
@@ -633,9 +637,10 @@
     img.decoding = "async";
     img.onload = function () { paper.setAttribute("data-on", ""); };
     img.src = phone.matches ? "assets/paper/paper-phone.webp?v=1" : "assets/paper/paper-desk.webp?v=1";
-    if (still) return;
+    if (still || window.kolA11y.still()) return;
     var v = document.getElementById("film");
     v.src = phone.matches ? "assets/hero/hero-tall.mp4" : "assets/hero/hero-wide.mp4";
+    v.dataset.wantsPlay = "1";
     v.addEventListener("playing", function () { v.setAttribute("data-on", ""); }, { once: true });
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
@@ -645,9 +650,13 @@
   // The demo's message types itself while the pill listens, then "pastes".
   var typed = document.getElementById("typed"), pill = document.getElementById("pill"), pt = document.getElementById("pill-t");
   var full = typed.textContent;
-  if (still) { pill.classList.add("done"); pt.textContent = "הודבק"; return; }
-  var i = 0;
+  function rest() { typed.textContent = full; pill.classList.add("done"); pt.textContent = "הודבק"; }
+  if (still || window.kolA11y.still()) { rest(); return; }
+  var i = 0, stopped = false;
+  // The accessibility menu's "stop animations" stops the typing too.
+  document.addEventListener("kol:a11y", function (e) { if (e.detail.still && !stopped) { stopped = true; rest(); } else if (!e.detail.still && stopped) { stopped = false; i = 0; typed.textContent = ""; tick(); } });
   function tick() {
+    if (stopped) return;
     if (i === 0) { pill.classList.remove("done"); pt.textContent = "מקליט… שחררו את המקש כדי להדביק"; }
     i++; typed.textContent = full.slice(0, i);
     if (i < full.length) setTimeout(tick, 42 + Math.random() * 50);

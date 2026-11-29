@@ -76,7 +76,6 @@ KOL היא אפליקציית הכתבה קולית בעברית למחשב.<br/
 
 ## תודות
 
-KOL בנוי על **[Handy](https://handy.computer)** ([קוד](https://github.com/cjpais/Handy)), אפליקציית הקוד הפתוח של CJ Pais והתורמים שלה, לפי רישיון MIT.<br/>
 תודה ל-[ivrit.ai](https://www.ivrit.ai) על המודלים העבריים, ל-OpenAI ול-NVIDIA על המודלים הפתוחים,<br/>
 ול-[transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) ו-[ggml](https://github.com/ggml-org/ggml) שמריצים אותם.
 

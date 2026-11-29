@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-a11y-statement="accessibility.html">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>הצהרת נגישות | KOL · קול מבית ion</title>
+<meta name="description" content="הצהרת הנגישות של KOL (קול), הכתבה קולית בעברית מבית ion." />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href="assets/kol-icon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/kol-icon-flat.png" type="image/png" />
+<link rel="stylesheet" href="assets/a11y/a11y.css" />
+<script src="assets/a11y/a11y.js"></script>
+<style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Heebo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/heebo-hebrew.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+
+  /* ion's legal pages: a light page, the contents beside the text, a short summary first, numbered sections. */
+  :root { --ink: #1c1c1c; --ink-2: rgba(28, 28, 28, .72); --ink-3: rgba(28, 28, 28, .62); --line: rgba(28, 28, 28, .1); --blue: #1d4ed8; --font: Inter, Heebo, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+  bdi { unicode-bidi: isolate; }
+  .bar { max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .lockup .tile { width: 30px; height: 30px; display: block; }
+  .lockup .name { font-weight: 800; font-size: 21px; letter-spacing: -.03em; line-height: 1; }
+  .lockup .by { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; font-weight: 500; color: var(--ink-3); line-height: 1; padding-inline-start: 10px; border-inline-start: 1px solid var(--line); }
+  .ion { display: inline-block; height: .6em; width: auto; overflow: visible; direction: ltr; vertical-align: baseline; color: var(--ink); }
+  .back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(28, 28, 28, .16); color: var(--ink); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+  .back:hover { background: rgba(28, 28, 28, .05); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+  .toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  .toc h2 { margin: 0 0 10px; font-size: 13px; font-weight: 650; color: var(--ink-3); }
+  .toc ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a { display: flex; gap: 10px; padding: 7px 0; color: var(--ink-2); text-decoration: none; }
+  .toc a::before { content: counter(t); color: var(--ink-3); min-width: 14px; }
+  .toc a:hover { color: var(--ink); }
+  article { max-width: 760px; }
+  h1 { margin: 0; font-size: clamp(34px, 4.6vw, 48px); line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+  .updated { margin: 10px 0 0; color: var(--ink-3); font-size: 14px; }
+  .short { margin: 28px 0 0; padding: 20px 22px; border-radius: 16px; background: #eef3fe; box-shadow: inset 0 0 0 1px rgba(29, 78, 216, .14); }
+  .short h2 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+  .short ul { margin: 0; padding: 0; list-style: none; }
+  .short li { position: relative; padding-inline-start: 26px; margin: 6px 0; }
+  .short li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .55em; width: 12px; height: 7px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+  .intro { margin: 28px 0 0; font-size: 17px; }
+  section { margin-top: 40px; scroll-margin-top: 20px; }
+  section h2 { display: flex; gap: 10px; margin: 0 0 10px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  section h2 .n { color: var(--ink-3); font-weight: 600; }
+  section p { margin: 10px 0 0; color: var(--ink-2); }
+  section ul { margin: 10px 0 0; padding-inline-start: 22px; color: var(--ink-2); }
+  section li { margin: 6px 0; }
+  footer { border-top: 1px solid var(--line); }
+  footer .in { max-width: 1180px; margin: 0 auto; padding: 22px 24px 32px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 14px; color: var(--ink-3); }
+  footer a { color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; gap: 24px; }
+    .toc { position: static; padding: 14px 16px; border-radius: 14px; background: #f6f6f7; }
+  }
+</style>
+</head>
+<body>
+<a class="a11y-skip" href="#main">דילוג לתוכן</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="ion-g">
+      <rect x="0" y="0.025" width="0.17" height="0.17" rx="0.02" transform="rotate(45 0.085 0.11)" fill="#2563EB" />
+      <rect x="0" y="0.32" width="0.17" height="0.6" rx="0.085" fill="currentColor" />
+      <circle cx="0.545" cy="0.62" r="0.215" fill="none" stroke="currentColor" stroke-width="0.17" />
+      <path d="M1.005 0.92 V0.58 A0.175 0.175 0 0 1 1.355 0.58 V0.92" fill="none" stroke="currentColor" stroke-width="0.17" />
+    </g>
+  </defs>
+</svg>
+<div class="a11y-zoom">
+<header class="bar">
+  <a class="lockup" href="./" aria-label="KOL · קול, מבית ion, לדף הבית">
+    <img class="tile" src="assets/kol-icon.svg" alt="" width="30" height="30" />
+    <span class="name">קול</span>
+    <span class="by">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
+  </a>
+  <a class="back" href="./">חזרה לאתר</a>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="תוכן העניינים">
+    <h2>תוכן העניינים</h2>
+    <ol>
+      <li><a href="#level">רמת הנגישות</a></li>
+      <li><a href="#done">מה עשינו</a></li>
+      <li><a href="#limits">מה עוד לא נגיש במלואו</a></li>
+      <li><a href="#physical">שירות פיזי</a></li>
+      <li><a href="#contact">פנייה בנושא נגישות</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <article>
+      <h1>הצהרת נגישות</h1>
+      <p class="updated">עודכן לאחרונה: 29 בנובמבר 2026</p>
+
+      <div class="short">
+        <h2>בקצרה</h2>
+        <ul>
+          <li>KOL נבנה כדי שכל אחד יוכל להשתמש בו, גם אנשים עם מוגבלות.</li>
+          <li>האתר מותאם לתקן הישראלי 5568, ברמה AA.</li>
+          <li>בכל דף יש תפריט נגישות, ואפשר לעבוד עם מקלדת ועם קורא מסך.</li>
+          <li>נתקלתם בבעיה? כתבו לנו ונטפל בה.</li>
+        </ul>
+      </div>
+
+      <p class="intro">KOL (קול) היא אפליקציה חינמית להכתבה קולית בעברית, מבית ion. האתר שלה הוא האתר הזה, ויש לה אפליקציה למחשב (Mac, Windows ו-Linux) ומקלדת קולית לאנדרואיד. אנחנו רואים בנגישות חלק מהשירות, ופועלים לפי חוק שוויון זכויות לאנשים עם מוגבלות ותקנות הנגישות לשירות.</p>
+
+      <section id="level">
+        <h2><span class="n">1.</span>רמת הנגישות</h2>
+        <p>האתר מותאם לתקן הישראלי 5568, שמבוסס על הנחיות WCAG 2.0 ברמה AA. בדקנו אותו בבדיקה ידנית בדפדפן, במחשב ובטלפון: ניווט במקלדת, ניגודיות הטקסט, הגדלת טקסט, תנועה מופחתת וקריאת השמות של הכפתורים.</p>
+      </section>
+
+      <section id="done">
+        <h2><span class="n">2.</span>מה עשינו</h2>
+        <ul>
+          <li>בכל דף יש תפריט נגישות (הכפתור עם סמל הנגישות בפינת המסך): הגדלה והקטנה של הטקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא, עצירת אנימציות וסרטונים שמתנגנים מעצמם, סמן גדול, ריווח טקסט והדגשת מיקוד. הבחירות נשמרות בדפדפן.</li>
+          <li>אפשר להגיע לכל כפתור וקישור במקלדת (Tab), ומסגרת ברורה מראה איפה אתם נמצאים. הקישור הראשון בכל דף, "דילוג לתוכן", מדלג ישר לתוכן.</li>
+          <li>לכפתורים ולפקדים יש שמות שקורא מסך מקריא, וכל דף מסומן בשפה ובכיוון שלו: עברית, מימין לשמאל.</li>
+          <li>הטקסט ניגודי לרקע ביחס של 4.5 ל-1 לפחות.</li>
+          <li>כשהמערכת שלכם מבקשת פחות תנועה, האנימציות והסרט שבראש הדף נעצרים.</li>
+          <li>אפשר להגדיל את הטקסט עד 200% בלי לאבד תוכן, והאתר מתאים את עצמו למסכים קטנים.</li>
+          <li>אזורי הלחיצה בטלפון בגודל 44 פיקסלים לפחות.</li>
+          <li>באפליקציה למחשב: אפשר לעבור בין ההגדרות במקלדת, לכפתורים יש שמות לקורא מסך, ההנפשות נעצרות כשהמערכת מבקשת פחות תנועה, ויש מצב בהיר ומצב כהה.</li>
+        </ul>
+      </section>
+
+      <section id="limits">
+        <h2><span class="n">3.</span>מה עוד לא נגיש במלואו</h2>
+        <ul>
+          <li>הסרט בראש הדף הוא איור מונפש בלי קול. אין בו מידע שאינו כתוב בדף.</li>
+          <li>ההדגמה של ההקלדה בדף היא אנימציה, ומה שהיא מראה כתוב גם בטקסט שלצידה.</li>
+          <li>קבצי הרישיונות וההודעות במאגר הקוד ב-GitHub כתובים באנגלית, כפי שפורסמו במקור.</li>
+          <li>האפליקציה למחשב עובדת עם קיצור מקשים כלשהו שבוחרים. מי שלא יכולים להחזיק מקש לחוץ יכולים לעבור למצב לחיצה אחת להתחלה ולחיצה נוספת לסיום, בהגדרות.</li>
+        </ul>
+        <p>אנחנו ממשיכים לשפר את אלה. אם משהו מפריע לכם, ספרו לנו ונמצא דרך.</p>
+      </section>
+
+      <section id="physical">
+        <h2><span class="n">4.</span>שירות פיזי</h2>
+        <p>KOL הוא מוצר דיגיטלי בלבד, ואין לו משרד או סניף שמקבל קהל.</p>
+      </section>
+
+      <section id="contact">
+        <h2><span class="n">5.</span>פנייה בנושא נגישות</h2>
+        <p>נתקלתם בבעיית נגישות, או שאתם צריכים את המידע בדרך אחרת? פנו לרכז הנגישות של ion:</p>
+        <ul>
+          <li>מייל: <a href="mailto:accessibility@ion.co.il"><bdi>accessibility@ion.co.il</bdi></a></li>
+        </ul>
+        <p>ספרו לנו באיזה דף הייתה הבעיה ומה ניסיתם לעשות. נחזור אליכם תוך 14 יום.</p>
+      </section>
+    </article>
+  </main>
+</div>
+
+<footer>
+  <div class="in">
+    <span>© 2026 <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg> · KOL · קול</span>
+    <a href="./">חזרה לאתר</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>
