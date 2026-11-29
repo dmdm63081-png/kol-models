@@ -6,7 +6,7 @@
 
 **מדברים עברית, והטקסט מוקלד. בכל אפליקציה.**
 
-מבית **ION**
+מבית **ion**
 
 [אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases/tag/app-v0.10.2) · [המודלים](#המודלים)
 
@@ -82,6 +82,6 @@ KOL בנוי על **[Handy](https://handy.computer)** ([קוד](https://github.c
 
 <br/>
 
-**KOL** · מבית **ION**
+**KOL** · מבית **ion**
 
 </div>
