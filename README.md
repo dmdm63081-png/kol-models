@@ -8,7 +8,7 @@
 
 מבית **ION**
 
-[אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases) · [המודלים](#המודלים)
+[אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases/tag/app-v0.10.2) · [המודלים](#המודלים)
 
 </div>
 
@@ -22,7 +22,7 @@ KOL היא אפליקציית הכתבה קולית בעברית למחשב.<br/
 לוחצים על קיצור מקשים, מדברים, והטקסט מופיע איפה שהסמן נמצא: מייל, וואטסאפ, וורד, כל דבר.<br/>
 התמלול נעשה **כולו על המחשב שלכם**. שום הקלטה לא נשלחת לשום מקום.
 
-<span dir="ltr">macOS Apple Silicon · macOS Intel · Windows · Linux</span>
+<span dir="ltr">macOS · Windows · Linux · Android</span>
 
 </div>
 
