@@ -85,13 +85,14 @@
   section { padding: var(--sp) var(--px) 0; scroll-margin-top: 84px; }
 
   /* ---------------------------------------------------------------- logos */
-  .ion { height: .62em; width: auto; overflow: visible; flex-shrink: 0; direction: ltr; }
+  /* ion's logo framed on its letters (as ion does): letters 0.6em tall on the text's baseline, the dot rising above. */
+  .ion { display: inline-block; height: .6em; width: auto; overflow: visible; flex-shrink: 0; direction: ltr; vertical-align: baseline; }
 
   .lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
   .lockup .tile { width: 32px; height: 32px; }
   .lockup .name { font-weight: 800; font-size: 21px; letter-spacing: -.03em; line-height: 1; }
-  .lockup .by { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--ink-3); line-height: 1; padding-inline-start: 10px; margin-inline-start: 2px; border-inline-start: 1px solid var(--line); height: 18px; }
-  .lockup .by .ion { height: 11px; color: var(--ink); }
+  .lockup .by { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; font-weight: 500; color: var(--ink-3); line-height: 1; padding-inline-start: 10px; margin-inline-start: 2px; border-inline-start: 1px solid var(--line); height: 18px; }
+  .lockup .by .ion { color: var(--ink); }
 
   /* ---------------------------------------------------------------- top bar: ion's floating glass pill */
   .bar { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
@@ -280,13 +281,11 @@
   footer .links { display: flex; flex-direction: column; gap: 10px; }
   footer .links a { align-self: flex-start; color: rgba(var(--ink-rgb), .7); text-decoration: none; transition: color .2s ease; }
   footer .links a:hover { color: var(--ink); }
-  footer .links a.with-ion { display: inline-flex; align-items: center; gap: 6px; }
-  footer .links a.with-ion .ion { height: 10px; color: var(--ink); }
+  footer .links a.with-ion .ion { color: var(--ink); margin-inline-start: 2px; }
   footer .base { max-width: 1240px; margin: 56px auto 0; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--ink-3); }
-  footer .base .made { display: inline-flex; align-items: center; gap: 6px; }
-  footer .base .ion { height: 9px; color: var(--ink-2); }
+  footer .base .ion { color: var(--ink-2); }
   footer .giant { position: relative; margin-top: 56px; height: clamp(120px, 17vw, 290px); overflow: hidden; user-select: none; pointer-events: none; display: flex; justify-content: center; }
-  footer .giant .ion { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); height: clamp(220px, 32vw, 540px); color: rgba(var(--ink-rgb), .05); }
+  footer .giant .ion { position: absolute; top: calc(6px + clamp(77px, 11.2vw, 189px)); left: 50%; transform: translateX(-50%); height: clamp(143px, 20.8vw, 351px); color: rgba(var(--ink-rgb), .05); }
   footer .giant .ion { --ion-dot: rgba(37, 99, 235, .16); }
   @media (max-width: 900px) { footer .grid { grid-template-columns: 1fr 1fr; } footer .about { grid-column: 1 / -1; } footer { padding-top: 80px; } }
 
@@ -332,7 +331,7 @@
     <a class="home lockup" href="#top" aria-label="KOL · קול, מבית ion">
       <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><use href="#kol-tile" /></svg>
       <span class="name">קול</span>
-      <span class="by">מבית <svg class="ion" viewBox="-0.04 0 1.49 0.92" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
+      <span class="by">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
     </a>
     <span class="sep"></span>
     <div class="links">
@@ -542,7 +541,7 @@
       <a class="lockup" href="#top" aria-label="KOL · קול, מבית ion">
         <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><use href="#kol-tile" /></svg>
         <span class="name">קול</span>
-        <span class="by">מבית <svg class="ion" viewBox="-0.04 0 1.49 0.92" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
+        <span class="by">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
       </a>
       <span class="lead">הכתבה קולית בעברית, מקומית ופרטית, בכל אפליקציה.</span>
       <span class="small">KOL הוא מוצר חינמי של ion. התמלול רץ על המחשב שלכם, ושום הקלטה לא יוצאת ממנו.</span>
@@ -562,15 +561,15 @@
     </div>
     <div class="links">
       <span class="colh">ion</span>
-      <a class="with-ion" href="https://ion.co.il">עורך הווידאו של <svg class="ion" viewBox="-0.04 0 1.49 0.92" role="img" aria-label="ion"><use href="#ion-g" /></svg></a>
+      <a class="with-ion" href="https://ion.co.il">עורך הווידאו של <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></a>
       <a href="https://ion.co.il">ion.co.il</a>
     </div>
   </div>
   <div class="base">
-    <span class="made">© 2026 <svg class="ion" viewBox="-0.04 0 1.49 0.92" role="img" aria-label="ion"><use href="#ion-g" /></svg> · נבנה בישראל</span>
+    <span class="made">© 2026 <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg> · נבנה בישראל</span>
     <span>KOL · קול</span>
   </div>
-  <div class="giant" aria-hidden="true"><svg class="ion" viewBox="-0.04 0 1.49 0.92"><use href="#ion-g" /></svg></div>
+  <div class="giant" aria-hidden="true"><svg class="ion" viewBox="-0.04 0.32 1.49 0.6"><use href="#ion-g" /></svg></div>
 </footer>
 
 <script>

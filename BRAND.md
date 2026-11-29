@@ -18,7 +18,7 @@ and "ion" at once.
 
 | Use | File | Notes |
 | --- | --- | --- |
-| App icon (full tile) | `docs/assets/kol-icon.svg` | ION's tile: flat `#1C1C1C`, white strokes, blue dot `#3B82F6` |
+| App icon (full tile) | `docs/assets/kol-icon.svg` | ION's tile: flat `#1C1C1C`, white strokes, blue dot `#3B82F6`, a faint white edge (13 %) so it holds on dark taskbars |
 | Mark on light | `docs/assets/kol-mark.svg` | ink `#1C1C1C`, dot `#2563EB` |
 | Mark on dark | `docs/assets/kol-mark-on-dark.svg` | ink `#F5F5F7`, dot `#3B82F6` |
 | ION logo | `docs/assets/ion-logo.svg`, `ion-logo-on-dark.svg` | for "מבית ion" only |
@@ -49,8 +49,9 @@ blue element, rotate or outline the mark, put the mark on a blue tile.
   text: "KOL מתמלל…").
 - The lockup: mark (or app icon) · the name set in **Heebo 800**, tracking
   −0.03em · and under or beside it **מבית ion**, where "ion" is ION's drawn logo
-  (never typed text), at the x-height of the surrounding text, ink colour,
-  with its blue dot. ION always writes itself lowercase: in running text write
+  (never typed text), in ink with its blue dot. Frame the logo on its letters,
+  as ION does (viewBox `-0.04 0.32 1.49 0.6`, overflow visible): the letters
+  are 0.6em tall, the box sits on the text's baseline and the dot rises above. ION always writes itself lowercase: in running text write
   "ion" (not "ION") — "KOL מבית ion".
 - The ION logo is drawn left-to-right even inside RTL text (it's an image, not
   letters). Give it `aria-label="ion"`.
