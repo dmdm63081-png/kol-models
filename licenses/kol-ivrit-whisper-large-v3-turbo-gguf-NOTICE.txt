@@ -1,0 +1,19 @@
+kol-ivrit-whisper-large-v3-turbo-F16.gguf and kol-ivrit-whisper-large-v3-turbo-Q8_0.gguf
+are derived from https://huggingface.co/ivrit-ai/whisper-large-v3-turbo
+(commit f33172a8c3c6efbc040a7200e00835257cac0447, release 2025.05.13) by ivrit.ai,
+licensed under the Apache License 2.0 (see ivrit-ai-whisper-APACHE-2.0.txt).
+It is the same model ivrit.ai publishes for faster-whisper as
+ivrit-ai/whisper-large-v3-turbo-ct2. ivrit.ai's model is a fine-tune of OpenAI's
+Whisper large-v3-turbo (MIT, see openai-whisper-MIT.txt).
+
+Modifications made for KOL:
+- generation_config.json: ivrit.ai ships "suppress_tokens": []. It was replaced
+  with the 88-token list from openai/whisper-large-v3-turbo (commit 41f01f3), so
+  the decoder suppresses the same non-speech tokens as stock Whisper (and as
+  faster-whisper's default). No weights were changed.
+- Converted to GGUF with transcribe.cpp v0.5.0 scripts/convert-whisper.py, then
+  written as F16 and Q8_0 with transcribe-quantize from the same release.
+
+Check: on five Hebrew test sentences, both files produce word-for-word the same
+text as ivrit-ai/whisper-large-v3-turbo-ct2 run with faster-whisper
+(language "he", beam size 5).

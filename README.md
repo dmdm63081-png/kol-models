@@ -37,7 +37,7 @@ KOL היא אפליקציית הכתבה קולית בעברית למחשב.<br/
 
 | | מודל | מבית | גודל | עברית | מהירות | למי זה מתאים |
 |:-:|:--|:-:|:-:|:-:|:-:|:--|
-| ⭐ | **ivrit.ai Turbo** | ivrit.ai | 886MB | מצוינת | מהיר | **מומלץ לרוב המחשבים.** מאומן על אלפי שעות של עברית מדוברת |
+| ⭐ | **ivrit.ai Turbo** | ivrit.ai | 1.6GB | מצוינת | מהיר | **המודל הראשי.** המודל הרשמי של ivrit.ai (2025.05.13, זהה ל-ct2), בדיוק מלא |
 | 🎯 | **ivrit.ai Large v3** | ivrit.ai | 1.6GB | מצוינת+ | איטי | הכי מדויק והכי כבד. למחשבים חזקים |
 | | **Whisper Large v3 Turbo** | OpenAI | 886MB | בינונית | מהיר | המודל המקורי, בלי אימון לעברית |
 | | **Whisper Large v3** | OpenAI | 1.7GB | בינונית | איטי | המקורי והמלא. בעיקר להשוואה |
@@ -59,7 +59,9 @@ KOL היא אפליקציית הכתבה קולית בעברית למחשב.<br/
 
 | קובץ | מקור | המרה ל-GGUF | רישיון |
 |:--|:--|:--|:-:|
-| `ivrit-whisper-large-v3-turbo-Q8_0.gguf` | [ivrit-ai/whisper-large-v3-turbo](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo) | [vladkens](https://huggingface.co/vladkens/ivrit-whisper-large-v3-turbo-gguf) | Apache 2.0 |
+| `kol-ivrit-whisper-large-v3-turbo-F16.gguf` (ברירת המחדל) | [ivrit-ai/whisper-large-v3-turbo](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo), גרסה 2025.05.13 (אותו מודל כמו [ה-ct2](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2)) | KOL, עם transcribe.cpp v0.5.0 | Apache 2.0 |
+| `kol-ivrit-whisper-large-v3-turbo-Q8_0.gguf` | אותו מודל, גרסה קלה יותר | KOL | Apache 2.0 |
+| `ivrit-whisper-large-v3-turbo-Q8_0.gguf` (גרסה קודמת) | [ivrit-ai/whisper-large-v3-turbo](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo) | [vladkens](https://huggingface.co/vladkens/ivrit-whisper-large-v3-turbo-gguf) | Apache 2.0 |
 | `ivrit-whisper-large-v3-Q8_0.gguf` | [ivrit-ai/whisper-large-v3](https://huggingface.co/ivrit-ai/whisper-large-v3) | KOL, עם [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) v0.5.0 | Apache 2.0 |
 | `whisper-large-v3-turbo-Q8_0.gguf` | [openai/whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) | [handy-computer](https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf) | MIT |
 | `whisper-large-v3-Q8_0.gguf` | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | [handy-computer](https://huggingface.co/handy-computer/whisper-large-v3-gguf) | MIT |
