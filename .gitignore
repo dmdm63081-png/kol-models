@@ -1,2 +1,5 @@
 *.gguf
 .DS_Store
+tools/paper/build/
+tools/hero/build/
+tools/hero/*.compiled.json

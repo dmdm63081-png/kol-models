@@ -4,9 +4,8 @@ KOL is an ION product. Everything visual about it follows ION's own identity, as
 it appears on ION's Hebrew site (ion.co.il) and in ION's app. This sheet is the
 reference for the landing page, the desktop app, Android and iPhone.
 
-Note: ION has two sites. ion.co.il (Hebrew, light by default) is the reference.
-ionedit.com (English, dark, with a serif accent) is ION's global edition; don't
-mix its look in.
+Note: since the end of November 2026 ion.co.il serves ion's new front page (the same one as ionedit.com): a dark
+page told as a film. That is the reference for KOL's site (section 3, "Site"). ion's app keeps its own kit ("App").
 
 ---
 
@@ -59,27 +58,38 @@ blue element, rotate or outline the mark, put the mark on a blue tile.
 
 ## 3. Colour (ION's tokens)
 
-### Site (light, the default on ion.co.il)
+### Site (ion's front page: dark, a film)
+
+Only ion's own colours; every other colour comes from the film and the paper behind the page.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| page | `#FFFFFF` | background |
-| ink | `#1C1C1C` | text, logo, primary (ink) buttons |
-| ink-2 | `rgba(28,28,28,.6)` | body copy |
-| ink-3 | `rgba(28,28,28,.42–.5)` | soft second headline line, labels |
-| line | `rgba(28,28,28,.08)` | hairlines, card edges (as inset 1 px) |
-| panel | `#FAFAFA` | section tiles |
-| well | `#F4F4F5` | wells inside tiles |
-| raised | `#FFFFFF` | cards on panels |
-| accent | `#2563EB` | ION blue: one per region (main button in the bar, a dot, a selected state) |
-| accent-hover | `#1D4ED8` | |
-| dark band | `#0A0A0B` | the closing call to action band; tiles on it `#131316` |
-| ink on dark | `#F5F5F7` | |
-| blue on dark | `#86AFFD` | blue *text* on dark (never `#2563EB` on dark) |
-| blue fill on dark | `#3B82F6` | small fills on dark (dots, switches) |
+| ground | `#0A0A0B` | the page; under the paper: `#171829 → #141526 → #0D0D14` |
+| ink | `#F5F5F7` | text, the light button |
+| soft | `#B4B4B8` | secondary text on glass (4.5:1 over the brightest paper) |
+| faint | `rgba(245,245,247,.42)` | labels, captions |
+| line | `rgba(245,245,247,.12)` | the only hairline (top bar, footer) |
+| glass | `rgba(12,12,18,.72)`, blur 26px, saturate 130%, shadow `0 16px 48px rgba(0,0,0,.32)` | every plate, card and panel; never a white outline |
+| blue | `#2563EB` (hover `#1D4ED8`) | one per region: the recommended card's edge and button |
+| blue on dark | `#86AFFD` | small blue text and focus rings |
 
-Dark mode of the site: page `#09090B`, ink `#ECECF0`, elevated `#1E1E24`,
-glass `rgba(26,26,31,.72)`.
+The paper: a river of cut-paper ribbons in the film's colours (outer to inner) `#9D2F22 #C8442C #E0702E #EDA23C
+#EFE2C6 #A7C6EA #5B8EE0 #2C5BD0`, each sheet shadowed on the next, one long picture as tall as the page, kept on the
+side away from the words. KOL's own touch: in the gaps between sections the river swells and narrows like a voice's
+level. Drawn by `tools/paper/ribbons.py`.
+
+The first screen: a film edge to edge (KOL's: its mark as cut paper, the bars a voice's level, the middle bar ion's
+"i"; made with ion's film engine, `tools/hero/kol-hero.mjs`), shaded into the ground at the bottom and behind the
+words; the title on it in two weights (330 and 780, up to 188px, line height .9); a hairline, the line under it and the
+buttons.
+
+Components: a top bar clear over the film that turns to glass once the page moves (a floating glass pill on a phone);
+pill buttons (light `#F5F5F7` on ink, ghost with a 22% ring, blue for the one recommended action); every section's
+words on one glass plate (radius 22, 600px wide) at the reading side; glass cards (radius 16-20).
+
+### Site, light (KOL's first site, before ion's new page)
+
+Kept for reference: white page, ink `#1C1C1C`, panels `#FAFAFA` / `#F4F4F5`, dark band `#0A0A0B`.
 
 ### App (dark by default; ION's app kit)
 

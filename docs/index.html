@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>KOL · קול — הכתבה קולית בעברית, מבית ion</title>
 <meta name="description" content="מדברים עברית, והטקסט מוקלד. בכל אפליקציה. תמלול מקומי ופרטי על המחשב שלכם." />
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#0A0A0B" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="assets/kol-icon.svg" type="image/svg+xml" />
 <link rel="icon" href="assets/kol-icon-flat.png" type="image/png" />
 <link rel="apple-touch-icon" href="assets/kol-icon.png" />
@@ -14,305 +14,305 @@
 <meta property="og:description" content="מדברים עברית, והטקסט מוקלד. בכל אפליקציה." />
 <meta property="og:image" content="https://dmdm63081-png.github.io/kol-models/assets/kol-icon.png" />
 <link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/hero/hero-wide.webp" as="image" media="(min-width: 700px)" />
+<link rel="preload" href="assets/hero/hero-tall.webp" as="image" media="(max-width: 699.98px)" />
 <style>
-  /* Fonts: Inter (Latin) and Heebo (Hebrew), both SIL OFL 1.1, as ion uses them. Licences in assets/fonts. */
+  /* Fonts: Heebo (Hebrew) with Inter (Latin), both SIL OFL 1.1; licences in assets/fonts. */
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2190-21FF, U+2318, U+2325, U+2387, U+238B, U+A720-A7FF; }
   @font-face { font-family: "Heebo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/heebo-hebrew.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 
-  /* ion's tokens (BRAND.md). Light by default, as ion.co.il. */
+  /* ion's front page (ion.co.il): one dark page told as a film. Only ion's colours: blue #2563EB (#86AFFD for small blue
+     type on dark), near-black #0A0A0B and off-white #F5F5F7; every other colour comes out of the film and the paper. */
   :root {
-    --page: #FFFFFF;
-    --ink-rgb: 28, 28, 28;
-    --ink: #1C1C1C;
-    --ink-2: rgba(var(--ink-rgb), .6);
-    --ink-3: rgba(var(--ink-rgb), .45);
-    --line: rgba(var(--ink-rgb), .08);
-    --panel: #FAFAFA;
-    --well: #F4F4F5;
-    --raised: #FFFFFF;
-    --glass: rgba(255, 255, 255, .8);
-    --shade-rgb: 28, 28, 28;
-    --accent: #2563EB;
-    --accent-hover: #1D4ED8;
-    --accent-ink: #2563EB;
-    --accent-tint: rgba(37, 99, 235, .08);
-    --dot: #2563EB;
-    --dark: #0A0A0B;
-    --on-dark: #F5F5F7;
-    --blue-on-dark: #86AFFD;
-    --btn-face: #1C1C1C;
-    --btn-ink: #FFFFFF;
-    --lift: 0 1px 2px rgba(var(--shade-rgb), .06), 0 18px 40px -22px rgba(var(--shade-rgb), .3);
+    --bg: #0a0a0b;
+    --fg: #f5f5f7;
+    --dim: rgba(245, 245, 247, .64);
+    --soft: #b4b4b8;
+    --faint: rgba(245, 245, 247, .42);
+    --line: rgba(245, 245, 247, .12);
+    --blue: #2563eb;
+    --blue-hi: #86affd;
+    --glass: rgba(12, 12, 18, .72);
+    --gut: clamp(20px, 3.6vw, 64px);
+    --max: 1560px;
+    --t: clamp(30px, 3.4vw, 50px);
+    --lead: clamp(17px, 1.39vw, 20px);
+    --sec: clamp(96px, 11.1vw, 160px);
     --ease: cubic-bezier(.16, 1, .3, 1);
-    --font: Inter, Heebo, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --px: 40px;
-    --sp: 136px;
-    color-scheme: light;
+    --out: cubic-bezier(.23, 1, .32, 1);
+    --font: Inter, Heebo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --page: #09090B;
-      --ink-rgb: 236, 236, 240;
-      --ink: #ECECF0;
-      --panel: #111114;
-      --well: #18181C;
-      --raised: #1E1E24;
-      --glass: rgba(26, 26, 31, .72);
-      --shade-rgb: 0, 0, 0;
-      --accent-ink: #86AFFD;
-      --accent-tint: rgba(59, 130, 246, .16);
-      --dot: #3B82F6;
-      --btn-face: #F5F5F7;
-      --btn-ink: #0A0A0B;
-      --dark: #131316;
-      --tile-edge: rgba(255, 255, 255, .14);
-      color-scheme: dark;
-    }
-  }
-  @media (max-width: 1100px) { :root { --px: 24px; --sp: 112px; } }
-  @media (max-width: 760px) { :root { --px: 16px; --sp: 88px; } }
-
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  img, svg { display: block; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
+  h1, h2, h3, p, ul, figure { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  img, svg, video { display: block; }
   bdi { unicode-bidi: isolate; }
-  .col { max-width: 1240px; margin: 0 auto; }
-  section { padding: var(--sp) var(--px) 0; scroll-margin-top: 84px; }
+  :focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 3px; border-radius: 8px; }
+  ::selection { background: var(--blue); color: #fff; }
+  .page { position: relative; min-height: 100vh; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
 
   /* ---------------------------------------------------------------- logos */
-  /* ion's logo framed on its letters (as ion does): letters 0.6em tall on the text's baseline, the dot rising above. */
   .ion { display: inline-block; height: .6em; width: auto; overflow: visible; flex-shrink: 0; direction: ltr; vertical-align: baseline; }
-
-  .lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-  .lockup .tile { width: 32px; height: 32px; }
+  .lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); }
+  .lockup .tile { width: 30px; height: 30px; }
   .lockup .name { font-weight: 800; font-size: 21px; letter-spacing: -.03em; line-height: 1; }
-  .lockup .by { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; font-weight: 500; color: var(--ink-3); line-height: 1; padding-inline-start: 10px; margin-inline-start: 2px; border-inline-start: 1px solid var(--line); height: 18px; }
-  .lockup .by .ion { color: var(--ink); }
-
-  /* ---------------------------------------------------------------- top bar: ion's floating glass pill */
-  .bar { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
-  .bar nav { pointer-events: auto; width: 100%; max-width: 1140px; height: 58px; display: flex; align-items: center; gap: 4px; padding: 0 9px; border-radius: 29px; background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 0 0 1px var(--line), 0 14px 36px -18px rgba(var(--shade-rgb), .35); font-size: 14px; }
-  .bar .home { display: flex; align-items: center; height: 40px; padding-inline: 10px 12px; border-radius: 20px; }
-  .bar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
-  .bar .links { display: flex; }
-  .bar .links a { height: 40px; display: flex; align-items: center; padding: 0 14px; border-radius: 20px; text-decoration: none; color: rgba(var(--ink-rgb), .8); font-weight: 500; white-space: nowrap; transition: background .2s ease; }
-  .bar .links a:hover { background: rgba(var(--ink-rgb), .06); }
-  .bar .grow { flex: 1; min-width: 8px; }
-  .bar .go { height: 40px; display: flex; align-items: center; padding: 0 18px; border-radius: 20px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(10,13,18,.16); transition: background .2s ease; }
-  .bar .go:hover { background: var(--accent-hover); }
-  @media (max-width: 900px) { .bar .links, .bar .sep { display: none; } }
-  .bar .go .s { display: none; }
-  @media (max-width: 440px) { .bar .go { padding: 0 16px; } .bar .go .l { display: none; } .bar .go .s { display: inline; } .bar .home { padding-inline: 6px 8px; } }
-
-  /* ---------------------------------------------------------------- type */
-  .kicker { display: flex; align-items: center; gap: 10px; font-size: 13.5px; line-height: 16px; font-weight: 650; color: var(--ink-3); }
-  .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); flex-shrink: 0; }
-  .kicker.center { justify-content: center; }
-  .title { margin: 22px 0 0; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.04; font-weight: 650; letter-spacing: -.045em; text-wrap: balance; }
-  .title .soft { display: block; font-weight: 400; letter-spacing: -.035em; color: rgba(var(--ink-rgb), .42); }
-  .para { margin: 24px 0 0; max-width: 600px; font-size: clamp(16.5px, 1.25vw, 18.5px); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
-  .head { max-width: 860px; }
+  .lockup .by { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; font-weight: 500; color: var(--faint); line-height: 1; padding-inline-start: 10px; border-inline-start: 1px solid var(--line); }
+  .lockup .by .ion { color: var(--fg); }
 
   /* ---------------------------------------------------------------- buttons */
-  .cta { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding-inline: 28px 24px; border-radius: 999px; background: var(--btn-face); color: var(--btn-ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(10,13,18,.18), 0 8px 20px -12px rgba(10,13,18,.45); transition: opacity .2s ease; }
-  .cta:hover { opacity: .88; }
-  .cta svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
-  .cta:hover svg { transform: translateX(-3px); }
-  .ghost { display: inline-flex; align-items: center; gap: 9px; height: 54px; padding-inline: 24px 20px; border-radius: 999px; background: rgba(255,255,255,.7); color: var(--ink); font-size: 15.5px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .14), 0 1px 2px rgba(10,13,18,.05); transition: background .2s ease; }
-  @media (prefers-color-scheme: dark) { .ghost { background: rgba(255,255,255,.04); } }
-  .ghost:hover { background: rgba(var(--ink-rgb), .06); }
-  .ghost svg { width: 16px; height: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-weight: 600; letter-spacing: -.008em; white-space: nowrap; transition: background-color .2s ease, box-shadow .2s ease, transform .25s var(--ease); }
+  .btn:active { transform: scale(.975); }
+  .btn-lg { height: 56px; padding: 0 28px 0 24px; font-size: 16.5px; }
+  .btn-md { height: 48px; padding: 0 22px 0 20px; font-size: 15.5px; }
+  .btn-sm { height: 38px; padding: 0 17px; font-size: 14.5px; }
+  .btn-light { background: #f5f5f7; color: #0a0a0b; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, .45); }
+  .btn-light:hover { background: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .45); }
+  .btn-blue:hover { background: #1d4ed8; }
+  .btn-ghost { color: var(--fg); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .22); }
+  .btn-ghost:hover { background: rgba(245, 245, 247, .08); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .36); }
+  .btn svg { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+  .btn:hover svg.fwd { transform: translateX(-4px); }
+  .more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--soft); transition: color .2s; }
+  .more:hover { color: #fff; }
+  .more svg { width: 14px; height: 14px; transition: transform .3s var(--out); }
+  .more:hover svg { transform: translateX(-3px); }
 
-  /* ---------------------------------------------------------------- hero */
-  .hero { position: relative; padding: 104px var(--px) 24px; min-height: min(100vh, 900px); display: flex; flex-direction: column; overflow: hidden; }
-  .field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg, transparent, var(--page) 82%); pointer-events: none; }
-  .hero .in { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: clamp(32px, 5vw, 96px); padding: 30px 0 72px; }
-  .hero h1 { margin: 0; font-size: clamp(64px, 8.1vw, 118px); line-height: .9; letter-spacing: -.045em; white-space: nowrap; }
-  .hero h1 > span { display: block; overflow: hidden; padding: .14em .04em .12em; margin: -.14em -.04em -.12em; }
-  .hero h1 > span > span { display: inline-block; animation: up 1.4s var(--ease) both; }
-  .hero h1 .l1 > span { font-weight: 200; }
-  .hero h1 .l2 > span { font-weight: 900; letter-spacing: -.055em; animation-delay: .12s; }
-  .hero .sub { margin: 30px 0 0; max-width: 520px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-2); }
-  .hero .btns { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .hero .plat { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); letter-spacing: .01em; }
-  .rise { animation: rise 1.2s var(--ease) both; }
-  @keyframes up { from { transform: translateY(105%); } to { transform: none; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  /* ---------------------------------------------------------------- the top bar: clear over the film, glass once the page moves */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 90; transition: transform .55s var(--ease), background-color .3s ease; }
+  .nav::after { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: var(--line); opacity: 0; transition: opacity .3s ease; }
+  .nav[data-solid] { background: rgba(10, 10, 11, .72); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); }
+  .nav[data-solid]::after { opacity: 1; }
+  .nav[data-away] { transform: translateY(-105%); }
+  .nav-in { height: 68px; padding: 0 var(--gut); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .nav .home { justify-self: start; display: flex; padding: 10px 6px; margin-inline-start: -6px; }
+  .nav-links { display: flex; gap: 2px; }
+  .nav-links a { height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: rgba(245, 245, 247, .8); transition: color .2s ease, background-color .2s ease; }
+  .nav-links a:hover { color: #fff; background: rgba(245, 245, 247, .09); }
+  .nav-end { justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .nav-cta { transition: opacity .2s ease, background-color .2s ease; }
+  .nav:not([data-solid]) .nav-cta { opacity: 0; pointer-events: none; }
+  @media (max-width: 860px) {
+    .nav-in { height: 60px; grid-template-columns: 1fr auto; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 699.98px) {
+    /* A phone: a floating glass bar. */
+    .nav { inset: 10px 10px auto 10px; }
+    .nav-in { height: 56px; padding: 0 8px 0 8px; border-radius: 28px; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
+    .nav[data-solid] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .nav[data-solid]::after { opacity: 0; }
+    .nav:not([data-solid]) .nav-cta { opacity: 1; pointer-events: auto; }
+    .nav .home { padding-inline-start: 10px; }
+  }
+  @media (max-width: 340px) { .lockup .by { display: none; } }
 
-  /* the demo: a message being typed, and KOL's recording pill */
-  .demo { position: relative; width: clamp(340px, 31vw, 440px); }
-  .win { background: var(--raised); border-radius: 24px; box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgba(var(--shade-rgb), .04), 0 24px 48px -16px rgba(var(--shade-rgb), .22), 0 48px 96px -32px rgba(var(--shade-rgb), .18); overflow: hidden; }
-  .win .top { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
-  .win .av { width: 34px; height: 34px; border-radius: 50%; background: #dfe5ee; color: #1e293b; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-  @media (prefers-color-scheme: dark) { .win .av { background: #26303d; color: #e6ebf2; } }
-  .win .who { font-weight: 650; font-size: 15px; line-height: 1.2; }
-  .win .who small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-3); }
-  .win .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); min-height: 120px; }
-  .bubble { align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 16px; border-end-start-radius: 4px; background: var(--raised); box-shadow: 0 0 0 1px var(--line); font-size: 14.5px; line-height: 1.45; }
-  .win .field-in { margin: 0 18px 18px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; border-radius: 18px; background: var(--well); font-size: 15.5px; line-height: 1.45; box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .win .field-in #typed { flex: 0 1 auto; min-width: 0; }
-  .win .field-in { justify-content: flex-start; gap: 0; }
-  .caret { display: inline-block; width: 2px; height: 1.15em; background: var(--accent); vertical-align: -3px; margin-inline-start: 1px; animation: blink 1s steps(1) infinite; }
+  /* ---------------------------------------------------------------- the first screen: the film edge to edge, the title on it */
+  .hero { position: relative; isolation: isolate; height: 100svh; min-height: 620px; max-height: 1240px; overflow: hidden; display: flex; align-items: flex-end; background: #0a0a0b; }
+  .hero-film { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero-film img, .hero-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #14152a; }
+  .hero-film video { opacity: 0; transition: opacity .9s ease; }
+  .hero-film video[data-on] { opacity: 1; }
+  /* The film goes down into the page's black; darker under the top bar and behind the words (at the reading side). */
+  .hero-shade { position: absolute; inset: 0; pointer-events: none; background:
+    linear-gradient(180deg, rgba(10, 10, 11, .46) 0%, rgba(10, 10, 11, 0) 16%),
+    radial-gradient(95% 85% at 100% 100%, rgba(10, 10, 11, .78) 0%, rgba(10, 10, 11, .56) 34%, rgba(10, 10, 11, 0) 72%),
+    linear-gradient(0deg, #0a0a0b 0%, rgba(10, 10, 11, .8) 13%, rgba(10, 10, 11, .3) 36%, rgba(10, 10, 11, 0) 58%); }
+  .hero-in { width: 100%; padding: 0 var(--gut) clamp(68px, 8.6vh, 92px); display: flex; flex-direction: column; gap: clamp(22px, 3.6vh, 40px); }
+  .hero h1 { display: flex; flex-direction: column; font-size: clamp(64px, 10.6vw, 188px); line-height: .9; white-space: nowrap; }
+  .hero .a { font-weight: 330; letter-spacing: -.035em; color: rgba(245, 245, 247, .86); }
+  .hero .b { margin-top: .12em; font-weight: 780; letter-spacing: -.04em; }
+  .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-top: clamp(18px, 2.6vh, 28px); border-top: 1px solid rgba(245, 245, 247, .2); }
+  .hero-sub { font-size: clamp(17px, 1.5vw, 22px); font-weight: 450; letter-spacing: -.016em; color: rgba(245, 245, 247, .86); }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .hero-plat { font-size: 13px; color: var(--faint); margin-inline-start: 6px; }
+  .rise { opacity: 0; transform: translateY(.32em); animation: rise 1.15s var(--ease) forwards; }
+  .hero .a.rise { animation-delay: .12s; }
+  .hero .b.rise { animation-delay: .24s; }
+  .hero-foot.rise { transform: translateY(18px); animation-delay: .5s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (max-width: 699.98px) {
+    /* A phone: the film's own 4:5 cut fills the upper part, the title stands at its foot. */
+    .hero { height: auto; min-height: 100svh; max-height: none; }
+    .hero-film { inset: 0 0 auto 0; height: min(72svh, 125vw); }
+    .hero-shade { background: linear-gradient(180deg, rgba(10, 10, 11, .5) 0%, rgba(10, 10, 11, 0) 16%), linear-gradient(0deg, #0a0a0b 0%, rgba(10, 10, 11, .8) 16%, rgba(10, 10, 11, 0) 54%); }
+    .hero-in { padding-top: 46svh; padding-bottom: 64px; gap: 22px; }
+    .hero h1 { font-size: clamp(44px, 14vw, 92px); }
+    .hero-foot { flex-direction: column; align-items: stretch; gap: 18px; }
+    .hero-cta .btn-lg { flex: 1 1 100%; }
+    .hero-plat { margin: 0; text-align: center; width: 100%; }
+  }
+
+  /* ---------------------------------------------------------------- the long paper behind the page, then sections on glass */
+  .paper { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #171829 0%, #141526 50%, #0d0d14 100%); }
+  .paper::after { content: ""; position: absolute; inset: 0; background: center top / 100% 100% no-repeat; opacity: 0; transition: opacity .8s ease; }
+  .paper[data-on]::after { background-image: url("assets/paper/paper-desk.webp?v=1"); opacity: 1; }
+  @media (max-width: 699.98px) { .paper[data-on]::after { background-image: url("assets/paper/paper-phone.webp?v=1"); } }
+  main, footer { position: relative; z-index: 1; }
+
+  .sec { position: relative; padding: var(--sec) 0 0; scroll-margin-top: 40px; }
+  .glass, .plate { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
+  .glass { border-radius: 16px; }
+  .plate { border-radius: 22px; padding: 26px 30px 28px; width: min(100%, 600px); }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { .glass, .plate { background: rgba(14, 14, 20, .95); } }
+  .t { font-size: var(--t); font-weight: 650; line-height: 1.04; letter-spacing: -.03em; color: var(--fg); text-wrap: balance; }
+  .lead { margin-top: 16px; font-size: var(--lead); line-height: 1.5; letter-spacing: -.012em; color: var(--soft); text-wrap: pretty; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+  .head { margin-bottom: 56px; }
+
+  /* Every section comes in once as it first shows: its words, then what follows, a fade and an 18 px rise. */
+  .js .rv > .wrap > * { transition: opacity .56s var(--out), transform .56s var(--out); }
+  .js .rv:not([data-in]) > .wrap > * { opacity: 0; transform: translateY(18px); }
+  .js .rv[data-in] > .wrap > :nth-child(2) { transition-delay: .08s; }
+  .js .rv[data-in] > .wrap > :nth-child(3) { transition-delay: .16s; }
+  .js .rv[data-in] > .wrap > :nth-child(n + 4) { transition-delay: .24s; }
+
+  /* How it works: three glass tiles, each a small scene. */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step { padding: 10px; border-radius: 22px; }
+  .step .stage { height: 250px; border-radius: 14px; background: rgba(0, 0, 0, .38); display: grid; place-items: center; overflow: hidden; }
+  .step .cap { padding: 20px 14px 14px; }
+  .step .cap h3 { display: flex; align-items: baseline; gap: 10px; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+  .step .cap .n { font-size: 13px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .step .cap p { margin-top: 6px; font-size: 16px; color: var(--soft); }
+  .keys { display: flex; align-items: center; gap: 12px; direction: ltr; font-size: 22px; color: var(--faint); }
+  kbd { display: inline-grid; place-items: center; min-width: 60px; height: 60px; padding: 0 16px; border-radius: 14px; background: linear-gradient(180deg, #2a2a30, #1d1d22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 0 #0b0b0e, 0 10px 22px -10px rgba(0, 0, 0, .8); font: 600 20px var(--font); color: var(--fg); }
+  kbd.wide { min-width: 124px; font-size: 16px; }
+  .keys kbd { animation: press 2.4s var(--ease) infinite; }
+  .keys kbd.wide { animation-delay: .12s; }
+  @keyframes press { 0%, 20%, 100% { transform: none; } 30%, 70% { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 #0b0b0e, 0 0 0 1.5px var(--blue-hi); } }
+  .pill { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px 0 18px; border-radius: 25px; background: #0a0a0b; color: #f5f5f7; font-size: 14px; font-weight: 550; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 32px -10px rgba(0, 0, 0, .7); }
+  .pill .rec { width: 8px; height: 8px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .18); }
+  .pill .wave { display: flex; align-items: center; gap: 4px; height: 22px; direction: ltr; }
+  .pill .wave i { width: 3.5px; border-radius: 2px; background: #3b82f6; height: 6px; animation: lvl 1.1s ease-in-out infinite; }
+  .pill .wave i:nth-child(2) { animation-delay: -.2s; } .pill .wave i:nth-child(3) { animation-delay: -.45s; } .pill .wave i:nth-child(4) { animation-delay: -.7s; } .pill .wave i:nth-child(5) { animation-delay: -.9s; }
+  @keyframes lvl { 0%, 100% { height: 5px; } 50% { height: 22px; } }
+  .typed { width: min(290px, 86%); padding: 18px 20px; border-radius: 14px; background: rgba(245, 245, 247, .06); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08); font-size: 15.5px; line-height: 1.5; }
+  .typed .ln { height: 8px; border-radius: 4px; background: rgba(245, 245, 247, .08); margin-top: 10px; }
+  .typed .ln.s { width: 60%; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--blue-hi); vertical-align: -3px; margin-inline-start: 1px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .pill { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 14px; border-radius: 22px; background: #0A0A0B; color: #F5F5F7; font-size: 13px; font-weight: 550; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px -10px rgba(0,0,0,.55); }
-  .pill .rec { width: 8px; height: 8px; border-radius: 50%; background: #F87171; box-shadow: 0 0 0 4px rgba(248,113,113,.18); }
-  .pill .wave { display: flex; align-items: center; gap: 3px; height: 18px; direction: ltr; }
-  .pill .wave i { width: 3px; border-radius: 2px; background: #F5F5F7; height: 6px; animation: lvl 1.1s ease-in-out infinite; }
-  .pill .wave i:nth-child(2) { animation-delay: -.2s; } .pill .wave i:nth-child(3) { animation-delay: -.45s; background: #86AFFD; } .pill .wave i:nth-child(4) { animation-delay: -.7s; } .pill .wave i:nth-child(5) { animation-delay: -.9s; }
-  @keyframes lvl { 0%, 100% { height: 5px; } 50% { height: 18px; } }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .step .stage { height: 210px; } }
+
+  /* The film of it working: a message being typed in another app, KOL's pill under it. */
+  .demo { padding: 10px; border-radius: 22px; }
+  .demo .screen { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #1b1d33 0%, #11121c 60%); padding: clamp(28px, 6vw, 84px) clamp(16px, 4vw, 64px) clamp(64px, 8vw, 104px); }
+  .demo .win { max-width: 620px; margin: 0 auto; border-radius: 18px; background: rgba(245, 245, 247, .06); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08), 0 30px 60px -30px rgba(0, 0, 0, .8); overflow: hidden; }
+  .demo .top { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(245, 245, 247, .08); }
+  .demo .av { width: 34px; height: 34px; border-radius: 50%; background: #26303d; color: #e6ebf2; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .demo .who { font-weight: 650; font-size: 15px; line-height: 1.2; }
+  .demo .who small { display: block; font-weight: 400; font-size: 12.5px; color: var(--faint); }
+  .demo .body { padding: 18px 16px; min-height: 110px; display: flex; flex-direction: column; }
+  .bubble { align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 16px; border-end-start-radius: 4px; background: rgba(245, 245, 247, .09); font-size: 15px; }
+  .demo .field { margin: 0 16px 16px; display: flex; align-items: center; min-height: 52px; padding: 12px 16px; border-radius: 16px; background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 1.5px var(--blue); font-size: 16px; }
+  .demo .pill { position: absolute; left: 50%; bottom: clamp(18px, 3vw, 36px); transform: translateX(-50%); }
   .pill.done .wave i { animation: none; height: 5px; }
-  .pill.done .rec { background: #86AFFD; box-shadow: 0 0 0 4px rgba(134,175,253,.18); }
+  .pill.done .rec { background: var(--blue-hi); box-shadow: 0 0 0 4px rgba(134, 175, 253, .18); }
 
-  @media (max-width: 1099px) {
-    .hero { min-height: 0; padding-top: 92px; }
-    .hero .in { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 40px; padding: 40px 0 64px; }
-    .hero h1 { font-size: clamp(46px, 13vw, 100px); }
-    .hero .sub { margin-inline: auto; }
-    .hero .btns { justify-content: center; }
-    .demo { width: min(440px, 100%); }
-  }
-
-  /* ---------------------------------------------------------------- how it works: three tiles */
-  .steps { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .step .tile { height: 260px; border-radius: 28px; background: var(--panel); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .05); display: grid; place-items: center; overflow: hidden; }
-  .step .cap { padding: 22px 6px 0; display: flex; gap: 12px; align-items: baseline; }
-  .step .n { font-size: 13px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .step h3 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
-  .step p { margin: 6px 0 0; padding: 0 6px; color: var(--ink-2); font-size: 15.5px; }
-  .card { background: var(--raised); border-radius: 18px; box-shadow: 0 0 0 1px var(--line), var(--lift); }
-  .keys { display: flex; align-items: center; gap: 12px; padding: 22px 26px; direction: ltr; font-size: 22px; color: var(--ink-3); }
-  kbd { display: inline-grid; place-items: center; min-width: 58px; height: 58px; padding: 0 16px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .12), 0 3px 0 rgba(var(--ink-rgb), .1), 0 8px 18px -10px rgba(var(--shade-rgb), .35); font: 600 20px var(--font); color: var(--ink); }
-  kbd.wide { min-width: 120px; font-size: 16px; }
-  .keys kbd:first-child { animation: press 2.4s var(--ease) infinite; }
-  .keys kbd.wide { animation: press 2.4s var(--ease) .12s infinite; }
-  @keyframes press { 0%, 20%, 100% { transform: none; box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .12), 0 3px 0 rgba(var(--ink-rgb), .1), 0 8px 18px -10px rgba(var(--shade-rgb), .35); } 30%, 70% { transform: translateY(2px); box-shadow: 0 0 0 1.5px var(--accent), 0 1px 0 rgba(var(--ink-rgb), .1); } }
-  .step .pill { position: static; transform: none; height: 52px; padding: 0 20px 0 18px; font-size: 14px; }
-  .step .pill .wave { height: 22px; gap: 4px; } .step .pill .wave i { width: 3.5px; }
-  .typed { padding: 20px 22px; width: min(280px, 86%); font-size: 15.5px; line-height: 1.5; }
-  .typed .ln { height: 9px; border-radius: 5px; background: rgba(var(--ink-rgb), .07); margin-top: 10px; }
-  .typed .ln.s { width: 62%; }
-  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .step .tile { height: 220px; } }
-
-  /* ---------------------------------------------------------------- models */
-  .models { margin-top: 56px; padding: 10px; border-radius: 32px; background: var(--panel); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .05); display: grid; gap: 8px; }
-  .model { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: 22px 26px; border-radius: 22px; background: var(--raised); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(var(--shade-rgb), .04); }
-  .model.rec { box-shadow: 0 0 0 1.5px var(--accent), 0 12px 28px -18px rgba(37, 99, 235, .45); }
-  .model h3 { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
-  .model .by { font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
-  .model p { margin: 6px 0 0; max-width: 640px; color: var(--ink-2); font-size: 15.5px; }
-  .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12.5px; font-weight: 600; background: var(--accent-tint); color: var(--accent-ink); }
-  .tag.exp { background: rgba(251, 191, 36, .14); color: #B45309; }
-  @media (prefers-color-scheme: dark) { .tag.exp { color: #FBBF24; } }
-  .stats { display: grid; grid-template-columns: auto auto; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--ink-3); }
-  .stats .size { grid-column: 1 / -1; justify-self: end; font-weight: 600; color: var(--ink); font-size: 14px; direction: ltr; }
+  /* Models: glass rows, the recommended one marked as ion marks its recommended plan. */
+  .models { display: grid; gap: 10px; }
+  .model { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 36px; align-items: center; padding: 24px 28px; border-radius: 18px; }
+  .model.rec { box-shadow: inset 0 0 0 1.5px var(--blue), 0 16px 48px rgba(0, 0, 0, .32); }
+  .model h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+  .model .by { font-size: 14px; font-weight: 500; color: var(--faint); }
+  .model p { margin-top: 6px; max-width: 680px; color: var(--soft); font-size: 16px; }
+  .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12.5px; font-weight: 600; background: rgba(37, 99, 235, .22); color: var(--blue-hi); }
+  .tag.exp { background: rgba(251, 191, 36, .14); color: #fbbf24; }
+  .stats { display: grid; grid-template-columns: auto auto; gap: 8px 14px; align-items: center; font-size: 13.5px; color: var(--faint); }
+  .stats .size { grid-column: 1 / -1; justify-self: end; font-weight: 650; color: var(--fg); font-size: 15px; direction: ltr; }
   .meter { display: inline-flex; gap: 3px; direction: ltr; }
-  .meter i { width: 16px; height: 6px; border-radius: 3px; background: rgba(var(--ink-rgb), .1); }
-  .meter i.on { background: var(--ink); }
-  .model.rec .meter i.on { background: var(--accent); }
-  .hint { margin: 28px 0 0; color: var(--ink-2); font-size: 15.5px; }
-  .hint a, .note a, .credits a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(var(--ink-rgb), .25); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .meter i { width: 16px; height: 6px; border-radius: 3px; background: rgba(245, 245, 247, .12); }
+  .meter i.on { background: var(--fg); }
+  .model.rec .meter i.on { background: #3b82f6; }
+  .hint { margin-top: 24px; display: inline-block; padding: 14px 20px; border-radius: 14px; color: var(--soft); font-size: 15.5px; }
+  .hint a, .note a, .credits a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245, 245, 247, .32); text-underline-offset: 4px; transition: text-decoration-color .2s; }
   .hint a:hover, .note a:hover, .credits a:hover { text-decoration-color: currentColor; }
-  @media (max-width: 760px) {
-    .model { grid-template-columns: 1fr; padding: 20px; }
-    .stats { justify-content: start; }
-    .stats .size { justify-self: start; }
-  }
+  @media (max-width: 760px) { .model { grid-template-columns: 1fr; padding: 20px; } .stats { justify-content: start; } .stats .size { justify-self: start; } }
 
-  /* ---------------------------------------------------------------- privacy: ion's dark band */
-  .band { position: relative; max-width: 1440px; margin: 0 auto; border-radius: 36px; background: #0A0A0B; color: var(--on-dark); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); padding: calc(var(--sp) - 8px) var(--px) calc(var(--sp) - 4px); }
-  #privacy { padding-left: 16px; padding-right: 16px; }
-  .band .in { position: relative; max-width: 980px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .band .kicker { color: rgba(245,245,247,.55); }
-  .band .kicker::before { background: var(--blue-on-dark); }
-  .band h2 { margin: 26px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1; font-weight: 650; letter-spacing: -.05em; text-wrap: balance; }
-  .band h2 .soft { display: block; font-weight: 400; letter-spacing: -.04em; color: rgba(245,245,247,.55); }
-  .band p { margin: 26px auto 0; max-width: 600px; font-size: clamp(16.5px, 1.25vw, 18.5px); color: rgba(245,245,247,.62); }
-  .facts { margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .facts span { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.08); font-size: 14.5px; font-weight: 550; color: rgba(245,245,247,.9); }
-  .facts svg { width: 16px; height: 16px; color: var(--blue-on-dark); }
-  @media (max-width: 760px) { .band { border-radius: 26px; } #privacy { padding-left: 8px; padding-right: 8px; } }
+  /* Privacy: one large plate, the claim and three facts. */
+  .priv { width: min(100%, 860px); padding: clamp(30px, 4vw, 52px); border-radius: 26px; }
+  .priv h2 { font-size: clamp(40px, 6vw, 92px); line-height: .98; font-weight: 700; letter-spacing: -.04em; }
+  .priv h2 span { display: block; font-weight: 330; color: rgba(245, 245, 247, .62); }
+  .priv p { margin-top: 24px; max-width: 600px; font-size: var(--lead); color: var(--soft); }
+  .facts { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .facts span { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(245, 245, 247, .07); font-size: 15px; font-weight: 550; }
+  .facts svg { width: 16px; height: 16px; color: var(--blue-hi); }
 
-  /* ---------------------------------------------------------------- download */
-  .dl-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-  .dl { grid-column: span 2; position: relative; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--panel); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .05); }
+  /* Download: cards as ion's plans, the visitor's own system marked as ion marks its recommended plan. */
+  .dl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .dl { grid-column: span 2; position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 20px; }
   .dl:nth-child(4) { grid-column: 2 / span 2; }
-  .dl .ic { width: 52px; height: 52px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(var(--shade-rgb), .06); display: grid; place-items: center; color: var(--ink); }
-  .dl .ic svg { width: 26px; height: 26px; }
-  .dl h3 { margin: 20px 0 0; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
-  .dl .sub { margin-top: 2px; color: var(--ink-3); font-size: 14.5px; }
-  .dl .links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .dl .links a { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 20px; background: var(--raised); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .12), 0 1px 2px rgba(var(--shade-rgb), .06); transition: box-shadow .2s ease, background .2s ease; }
-  .dl .links a:hover { box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .28), 0 1px 2px rgba(var(--shade-rgb), .08); }
-  .dl .links a svg { width: 14px; height: 14px; }
-  .dl .links .soon { display: inline-flex; align-items: center; height: 40px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
-  .dl.soon .ic, .dl.soon h3 { opacity: .55; }
-  .dl .you { position: absolute; top: 22px; inset-inline-end: 22px; display: none; height: 26px; align-items: center; padding: 0 11px; border-radius: 13px; background: var(--accent-tint); color: var(--accent-ink); font-size: 12.5px; font-weight: 600; }
-  .dl.mine { background: var(--raised); box-shadow: 0 0 0 1.5px var(--accent), 0 18px 40px -24px rgba(37, 99, 235, .5); }
+  .dl .ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(245, 245, 247, .08); display: grid; place-items: center; }
+  .dl .ic svg { width: 24px; height: 24px; }
+  .dl h3 { margin-top: 22px; font-size: 30px; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; }
+  .dl .sub { margin-top: 4px; color: var(--soft); font-size: 15px; }
+  .dl .links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl .links a { flex: 1 1 auto; height: 44px; padding: 0 18px; font-size: 14.5px; }
+  .dl .links .soon { height: 44px; display: inline-flex; align-items: center; font-size: 14.5px; font-weight: 600; color: var(--faint); }
+  .dl.soon .ic, .dl.soon h3 { opacity: .5; }
+  .dl .you { position: absolute; top: 28px; inset-inline-end: 28px; display: none; height: 26px; align-items: center; padding: 0 11px; border-radius: 13px; background: rgba(37, 99, 235, .22); color: var(--blue-hi); font-size: 12.5px; font-weight: 600; }
+  .dl.mine { box-shadow: inset 0 0 0 1.5px var(--blue), 0 16px 48px rgba(0, 0, 0, .32); }
   .dl.mine .you { display: inline-flex; }
-  .dl.mine .links a:first-child { background: var(--accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(10,13,18,.16); }
-  .dl.mine .links a:first-child:hover { background: var(--accent-hover); }
-  .note { margin-top: 16px; display: flex; gap: 14px; align-items: flex-start; padding: 20px 24px; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .05); color: var(--ink-2); font-size: 15px; line-height: 1.65; }
-  .note svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; color: var(--ink-3); }
-  .note b { color: var(--ink); font-weight: 650; }
+  .note { margin-top: 16px; display: flex; gap: 14px; align-items: flex-start; padding: 20px 24px; border-radius: 18px; color: var(--soft); font-size: 15px; line-height: 1.65; }
+  .note svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; color: var(--faint); }
+  .note b { color: var(--fg); font-weight: 650; }
   @media (max-width: 1000px) { .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dl, .dl:nth-child(4) { grid-column: auto; } .dl:last-child { grid-column: 1 / -1; } }
   @media (max-width: 600px) { .dl-grid { grid-template-columns: 1fr; } .dl:last-child { grid-column: auto; } .dl.mine { order: -1; } }
 
-  /* ---------------------------------------------------------------- credits */
-  .credits { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; padding: 10px; border-radius: 32px; background: var(--panel); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .05); }
-  .credits .c { padding: 20px 22px; border-radius: 22px; background: var(--raised); box-shadow: 0 0 0 1px var(--line); }
-  .credits h3 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
-  .credits p { margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
-  .credits-more { margin: 20px 0 0; font-size: 14.5px; color: var(--ink-3); }
+  /* Credits. */
+  .credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .credits .c { padding: 24px; border-radius: 18px; }
+  .credits h3 { font-size: 17px; font-weight: 650; }
+  .credits p { margin-top: 6px; color: var(--soft); font-size: 15px; line-height: 1.55; }
+  .credits-more { margin-top: 20px; }
+
+  /* The last call: a glass panel, centred, as ion closes its page. */
+  .end { margin: var(--sec) auto 0; width: min(100%, 860px); padding: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 56px); border-radius: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .end h2 { font-size: clamp(40px, 5.6vw, 84px); line-height: .98; font-weight: 700; letter-spacing: -.04em; }
+  .end h2 span { display: block; font-weight: 330; color: rgba(245, 245, 247, .62); }
+  .end .acts { justify-content: center; }
 
   /* ---------------------------------------------------------------- footer */
-  footer { position: relative; padding: 112px var(--px) 0; overflow: clip; color: var(--ink-2); font-size: 15px; }
-  footer .grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px 48px; }
-  footer .about { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-  footer .about .lockup .tile { width: 36px; height: 36px; }
-  footer .about .lead { max-width: 340px; font-size: 16px; font-weight: 550; color: var(--ink); line-height: 1.55; }
-  footer .about .small { max-width: 380px; font-size: 13.5px; color: var(--ink-3); line-height: 1.6; }
-  footer .colh { font-size: 12.5px; font-weight: 650; color: var(--ink-3); margin-bottom: 4px; }
+  footer { margin-top: var(--sec); background: #0a0a0b; padding: 64px 0 32px; color: var(--soft); font-size: 14.5px; }
+  footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px 48px; }
+  footer .about { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  footer .about .lead2 { max-width: 360px; font-size: 16px; font-weight: 550; color: var(--fg); }
+  footer .about .small { max-width: 400px; font-size: 13.5px; color: var(--faint); line-height: 1.6; }
+  footer .colh { font-size: 13px; font-weight: 600; color: var(--faint); margin-bottom: 4px; }
   footer .links { display: flex; flex-direction: column; gap: 10px; }
-  footer .links a { align-self: flex-start; color: rgba(var(--ink-rgb), .7); text-decoration: none; transition: color .2s ease; }
-  footer .links a:hover { color: var(--ink); }
-  footer .links a.with-ion .ion { color: var(--ink); margin-inline-start: 2px; }
-  footer .base { max-width: 1240px; margin: 56px auto 0; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--ink-3); }
-  footer .base .ion { color: var(--ink-2); }
-  footer .giant { position: relative; margin-top: 56px; height: clamp(120px, 17vw, 290px); overflow: hidden; user-select: none; pointer-events: none; display: flex; justify-content: center; }
-  footer .giant .ion { position: absolute; top: calc(6px + clamp(77px, 11.2vw, 189px)); left: 50%; transform: translateX(-50%); height: clamp(143px, 20.8vw, 351px); color: rgba(var(--ink-rgb), .05); }
-  footer .giant .ion { --ion-dot: rgba(37, 99, 235, .16); }
-  @media (max-width: 900px) { footer .grid { grid-template-columns: 1fr 1fr; } footer .about { grid-column: 1 / -1; } footer { padding-top: 80px; } }
+  footer .links a { align-self: flex-start; color: rgba(245, 245, 247, .72); transition: color .2s ease; }
+  footer .links a:hover { color: #fff; }
+  footer .links .ion { color: var(--fg); margin-inline-start: 2px; }
+  footer .base { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--faint); }
+  footer .base .ion { color: var(--soft); }
+  @media (max-width: 900px) { footer .grid { grid-template-columns: 1fr 1fr; } footer .about { grid-column: 1 / -1; } }
 
-  /* ---------------------------------------------------------------- reveal on scroll (only with motion allowed) */
-  .js [data-reveal] { opacity: 0; transform: translateY(40px); filter: blur(8px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s ease; }
-  .js [data-reveal].in-view { opacity: 1; transform: none; filter: none; }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
-    .js [data-reveal] { opacity: 1; transform: none; filter: none; }
+    .rise { animation: none; opacity: 1; transform: none; }
+    *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+    .js .rv:not([data-in]) > .wrap > * { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- Shared drawings: ion's logo and KOL's mark, drawn once and reused. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="ion-g">
-      <rect x="0" y="0.025" width="0.17" height="0.17" rx="0.02" transform="rotate(45 0.085 0.11)" style="fill:var(--ion-dot,var(--dot))" />
+      <rect x="0" y="0.025" width="0.17" height="0.17" rx="0.02" transform="rotate(45 0.085 0.11)" style="fill:var(--ion-dot,#3B82F6)" />
       <rect x="0" y="0.32" width="0.17" height="0.6" rx="0.085" fill="currentColor" />
       <circle cx="0.545" cy="0.62" r="0.215" fill="none" stroke="currentColor" stroke-width="0.17" />
       <path d="M1.005 0.92 V0.58 A0.175 0.175 0 0 1 1.355 0.58 V0.92" fill="none" stroke="currentColor" stroke-width="0.17" />
     </g>
     <path id="tile-p" d="M22.37,0 H77.63 C92.84,0 100,7.16 100,22.37 V77.63 C100,92.84 92.84,100 77.63,100 H22.37 C7.16,100 0,92.84 0,77.63 V22.37 C0,7.16 7.16,0 22.37,0 Z" />
     <g id="kol-tile">
-      <use href="#tile-p" fill="#1C1C1C" style="stroke:var(--tile-edge,none);stroke-width:2" />
+      <use href="#tile-p" fill="#1C1C1C" stroke="rgba(255,255,255,.16)" stroke-width="2.5" />
       <rect x="14.6" y="46.2" width="9.2" height="17.6" rx="4.6" fill="#fff" />
       <rect x="30" y="39.16" width="9.2" height="31.68" rx="4.6" fill="#fff" />
       <rect x="45.4" y="33" width="9.2" height="44" rx="4.6" fill="#fff" />
@@ -320,127 +320,136 @@
       <rect x="76.2" y="46.2" width="9.2" height="17.6" rx="4.6" fill="#fff" />
       <rect x="45.4" y="16.99" width="9.2" height="9.2" rx="1.09" fill="#3B82F6" transform="rotate(45 50 21.59)" />
     </g>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
   </defs>
 </svg>
 
-<header class="bar">
-  <nav aria-label="KOL">
+<div class="page">
+<div class="paper" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
     <a class="home lockup" href="#top" aria-label="KOL · קול, מבית ion">
       <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><use href="#kol-tile" /></svg>
       <span class="name">קול</span>
       <span class="by">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
     </a>
-    <span class="sep"></span>
-    <div class="links">
+    <nav class="nav-links" aria-label="KOL">
       <a href="#how">איך זה עובד</a>
       <a href="#models">מודלים</a>
       <a href="#privacy">פרטיות</a>
       <a href="#download">הורדה</a>
-    </div>
-    <span class="grow"></span>
-    <a class="go" href="#download"><span class="l">הורדה בחינם</span><span class="s">הורדה</span></a>
-  </nav>
+    </nav>
+    <div class="nav-end"><a class="btn btn-sm btn-light nav-cta" href="#download">הורדה בחינם</a></div>
+  </div>
 </header>
 
-<main>
 <section class="hero" id="top">
-  <canvas class="field" aria-hidden="true"></canvas>
-  <div class="in">
-    <div>
-      <h1>
-        <span class="l1"><span>אתם מדברים.</span></span>
-        <span class="l2"><span>קול מקליד.</span></span>
-      </h1>
-      <p class="sub rise" style="animation-delay:.35s">הכתבה קולית בעברית, בכל אפליקציה.<br />על המחשב שלכם, בלי אינטרנט.</p>
-      <div class="btns rise" style="animation-delay:.45s">
-        <a class="cta" id="smart-dl" href="#download"><span>הורדה בחינם</span><svg aria-hidden="true"><use href="#arrow" /></svg></a>
-        <a class="ghost" href="#models">המודלים <svg aria-hidden="true"><use href="#down" /></svg></a>
+  <div class="hero-film" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 699.98px)" srcset="assets/hero/hero-tall.webp" />
+      <img src="assets/hero/hero-wide.webp" alt="" />
+    </picture>
+    <video id="film" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <h1>
+      <span class="a rise">אתם מדברים.</span>
+      <span class="b rise">קול מקליד.</span>
+    </h1>
+    <div class="hero-foot rise">
+      <p class="hero-sub">הכתבה קולית בעברית, בכל אפליקציה. על המחשב שלכם, בלי אינטרנט.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lg btn-light" id="smart-dl" href="#download"><span>הורדה בחינם</span><svg class="fwd" aria-hidden="true"><use href="#arrow" /></svg></a>
+        <a class="btn btn-lg btn-ghost" href="#models">המודלים</a>
+        <span class="hero-plat"><bdi dir="ltr">macOS · Windows · Linux · Android</bdi></span>
       </div>
-      <div class="plat rise" style="animation-delay:.55s"><bdi dir="ltr">macOS · Windows · Linux · Android</bdi></div>
-    </div>
-
-    <div class="demo rise" style="animation-delay:.3s" aria-hidden="true">
-      <div class="win">
-        <div class="top">
-          <span class="av">ד</span>
-          <span class="who">דנה<small>מחוברת</small></span>
-        </div>
-        <div class="body">
-          <div class="bubble">איפה אתה? אנחנו כבר כאן</div>
-        </div>
-        <div class="field-in"><span id="typed">היי, אני מאחר בעשר דקות, תתחילו בלעדיי</span><span class="caret"></span></div>
-      </div>
-      <div class="pill" id="pill"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="pill-t">מקליט… שחררו את המקש כדי להדביק</span></div>
     </div>
   </div>
 </section>
 
-<section id="how">
-  <div class="col">
-    <div class="head" data-reveal>
-      <div class="kicker">איך זה עובד</div>
-      <h2 class="title">שלושה צעדים,<span class="soft">ואין צורך להקליד יותר.</span></h2>
+<main>
+<section class="sec rv" id="how">
+  <div class="wrap">
+    <div class="plate head">
+      <h2 class="t">שלושה צעדים, ואין צורך להקליד יותר.</h2>
+      <p class="lead">לוחצים על קיצור מקשים, מדברים, משחררים. הטקסט מופיע איפה שהסמן נמצא.</p>
     </div>
     <div class="steps">
-      <div class="step" data-reveal>
-        <div class="tile"><div class="card keys" aria-hidden="true"><kbd>⌥</kbd>+<kbd class="wide">רווח</kbd></div></div>
-        <div class="cap"><span class="n">01</span><h3>לוחצים</h3></div>
-        <p>מחזיקים קיצור מקשים, למשל <bdi>⌥</bdi> + רווח, בכל אפליקציה.</p>
+      <div class="step glass">
+        <div class="stage"><div class="keys" aria-hidden="true"><kbd>⌥</kbd>+<kbd class="wide">רווח</kbd></div></div>
+        <div class="cap"><h3><span class="n">01</span>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi>⌥</bdi> + רווח, בכל אפליקציה.</p></div>
       </div>
-      <div class="step" data-reveal>
-        <div class="tile"><div class="pill" aria-hidden="true"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>מקליט…</span></div></div>
-        <div class="cap"><span class="n">02</span><h3>מדברים</h3></div>
-        <p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p>
+      <div class="step glass">
+        <div class="stage"><div class="pill" aria-hidden="true"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>מקליט…</span></div></div>
+        <div class="cap"><h3><span class="n">02</span>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></div>
       </div>
-      <div class="step" data-reveal>
-        <div class="tile"><div class="card typed" aria-hidden="true">נתראה מחר בעשר, אני מביא את המצגת.<span class="caret"></span><div class="ln"></div><div class="ln s"></div></div></div>
-        <div class="cap"><span class="n">03</span><h3>זה מוקלד</h3></div>
-        <p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p>
+      <div class="step glass">
+        <div class="stage"><div class="typed" aria-hidden="true">נתראה מחר בעשר, אני מביא את המצגת.<span class="caret"></span><div class="ln"></div><div class="ln s"></div></div></div>
+        <div class="cap"><h3><span class="n">03</span>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="models">
-  <div class="col">
-    <div class="head" data-reveal>
-      <div class="kicker">מודלים</div>
-      <h2 class="title">מודלים שמבינים עברית.<span class="soft">חמישה לבחירה, אחד מספיק.</span></h2>
-      <p class="para">בוחרים מודל אחד בתוך האפליקציה, והוא יורד פעם אחת. אפשר להחליף בכל רגע.</p>
+<section class="sec rv" id="demo">
+  <div class="wrap">
+    <div class="plate head">
+      <h2 class="t">בכל אפליקציה. בלי להחליף מקלדת.</h2>
+      <p class="lead">וואטסאפ, מייל, וורד, הדפדפן: KOL מקליד לתוך מה שפתוח מולכם.</p>
     </div>
-    <div class="models" data-reveal>
-      <div class="model rec">
+    <div class="demo glass" aria-hidden="true">
+      <div class="screen">
+        <div class="win">
+          <div class="top"><span class="av">ד</span><span class="who">דנה<small>מחוברת</small></span></div>
+          <div class="body"><div class="bubble">איפה אתה? אנחנו כבר כאן</div></div>
+          <div class="field"><span id="typed">היי, אני מאחר בעשר דקות, תתחילו בלעדיי</span><span class="caret"></span></div>
+        </div>
+        <div class="pill" id="pill"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="pill-t">מקליט… שחררו את המקש כדי להדביק</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv" id="models">
+  <div class="wrap">
+    <div class="plate head">
+      <h2 class="t">מודלים שמבינים עברית.</h2>
+      <p class="lead">בוחרים מודל אחד בתוך האפליקציה, והוא יורד פעם אחת. אפשר להחליף בכל רגע.</p>
+    </div>
+    <div class="models">
+      <div class="model glass rec">
         <div>
           <h3>ivrit.ai Turbo <span class="tag">מומלץ</span> <span class="by">ivrit.ai</span></h3>
           <p>מאומן על אלפי שעות של עברית מדוברת. מדויק מאוד ומהיר: האיזון הכי טוב לרוב המחשבים.</p>
         </div>
         <div class="stats"><span class="size">886MB</span><span>דיוק בעברית</span><span class="meter" aria-label="4 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>מהירות</span><span class="meter" aria-label="4 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
       </div>
-      <div class="model">
+      <div class="model glass">
         <div>
           <h3>ivrit.ai Large v3 <span class="tag">הכי מדויק</span> <span class="by">ivrit.ai</span></h3>
           <p>הגרסה המלאה של ivrit.ai. קצת יותר מדויקת מ-Turbo, אבל איטית בערך פי שניים ודורשת יותר זיכרון. למחשבים חזקים.</p>
         </div>
         <div class="stats"><span class="size">1.6GB</span><span>דיוק בעברית</span><span class="meter" aria-label="5 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>מהירות</span><span class="meter" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
       </div>
-      <div class="model">
+      <div class="model glass">
         <div>
           <h3>Whisper Large v3 Turbo <span class="by">OpenAI</span></h3>
           <p>המודל המקורי של OpenAI, בלי אימון מיוחד לעברית. מהיר, אבל טועה בעברית הרבה יותר מהמודלים של ivrit.ai.</p>
         </div>
         <div class="stats"><span class="size">886MB</span><span>דיוק בעברית</span><span class="meter" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>מהירות</span><span class="meter" aria-label="4 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
       </div>
-      <div class="model">
+      <div class="model glass">
         <div>
           <h3>Whisper Large v3 <span class="by">OpenAI</span></h3>
           <p>המודל המלא והמקורי של OpenAI. כבד ואיטי, ופחות מדויק בעברית מהמודלים של ivrit.ai. בעיקר להשוואה.</p>
         </div>
         <div class="stats"><span class="size">1.7GB</span><span>דיוק בעברית</span><span class="meter" aria-label="3 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span>מהירות</span><span class="meter" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
       </div>
-      <div class="model">
+      <div class="model glass">
         <div>
           <h3>Nemotron 3.5 Streaming <span class="tag exp">ניסיוני</span> <span class="by">NVIDIA</span></h3>
           <p>מודל חדש וקל, מהיר מאוד, מתמלל תוך כדי דיבור. העברית בו עוד לא מכווננת רשמית: צפו לטעויות ובלי סימני פיסוק.</p>
@@ -448,16 +457,14 @@
         <div class="stats"><span class="size">751MB</span><span>דיוק בעברית</span><span class="meter" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>מהירות</span><span class="meter" aria-label="5 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
       </div>
     </div>
-    <p class="hint" data-reveal>לא בטוחים? קחו את ivrit.ai Turbo. המודלים מתארחים ב-<a href="https://github.com/dmdm63081-png/kol-models">מאגר הפתוח של KOL</a>, עם גיבוי ב-Hugging Face.</p>
+    <p class="hint glass">לא בטוחים? קחו את ivrit.ai Turbo. המודלים מתארחים ב-<a href="https://github.com/dmdm63081-png/kol-models">מאגר הפתוח של KOL</a>, עם גיבוי ב-Hugging Face.</p>
   </div>
 </section>
 
-<section id="privacy">
-  <div class="band">
-    <canvas class="field" data-dark aria-hidden="true"></canvas>
-    <div class="in" data-reveal>
-      <div class="kicker center">פרטיות</div>
-      <h2>הקול שלכם<span class="soft">נשאר אצלכם.</span></h2>
+<section class="sec rv" id="privacy">
+  <div class="wrap">
+    <div class="priv glass">
+      <h2>הקול שלכם<span>נשאר אצלכם.</span></h2>
       <p>התמלול רץ כולו על המחשב. אין שרת, אין ענן, אין הקלטות שנשלחות לשום מקום. אחרי שהמודל ירד, KOL עובד גם בלי אינטרנט.</p>
       <div class="facts">
         <span><svg aria-hidden="true"><use href="#check" /></svg>אין שרת</span>
@@ -468,109 +475,119 @@
   </div>
 </section>
 
-<section id="download">
-  <div class="col">
-    <div class="head" data-reveal>
-      <div class="kicker">הורדה</div>
-      <h2 class="title">חינם.<span class="soft">בלי הרשמה ובלי פרסומות.</span></h2>
-      <p class="para">בוחרים מערכת ומורידים.</p>
+<section class="sec rv" id="download">
+  <div class="wrap">
+    <div class="plate head">
+      <h2 class="t">חינם. בלי הרשמה ובלי פרסומות.</h2>
+      <p class="lead">בוחרים מערכת ומורידים.</p>
     </div>
-    <div class="dl-grid" data-reveal>
-      <div class="dl" data-os="mac">
+    <div class="dl-grid">
+      <div class="dl glass" data-os="mac">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg></span>
         <h3>Mac</h3>
         <div class="sub"><bdi>macOS 10.15</bdi> ומעלה</div>
-        <div class="links"><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_aarch64.dmg"><svg aria-hidden="true"><use href="#down" /></svg>Apple Silicon</a><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_x64.dmg"><svg aria-hidden="true"><use href="#down" /></svg>Intel</a></div>
+        <div class="links"><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_aarch64.dmg">Apple Silicon</a><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_x64.dmg">Intel</a></div>
       </div>
-      <div class="dl" data-os="win">
+      <div class="dl glass" data-os="win">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.2H3zm8.5-1.2L21 3v8.6h-9.5zM3 12.4h7.5v7.2L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg></span>
         <h3>Windows</h3>
         <div class="sub"><bdi>Windows 10 / 11</bdi> · 64 ביט</div>
-        <div class="links"><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_x64-setup.exe"><svg aria-hidden="true"><use href="#down" /></svg>הורדה</a></div>
+        <div class="links"><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_x64-setup.exe">הורדה</a></div>
       </div>
-      <div class="dl" data-os="linux">
+      <div class="dl glass" data-os="linux">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c-2 0-3 1.8-3 4.2 0 1.6-.4 2.7-1.5 4.2C6 13.4 5 15.3 5 17c0 2.4 3 4 7 4s7-1.6 7-4c0-1.7-1-3.6-2.5-5.6C15.4 9.9 15 8.8 15 7.2 15 4.8 14 3 12 3z"/><circle cx="10.5" cy="8" r=".8" fill="currentColor"/><circle cx="13.5" cy="8" r=".8" fill="currentColor"/></svg></span>
         <h3>Linux</h3>
         <div class="sub">64 ביט</div>
-        <div class="links"><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_amd64.deb" dir="ltr"><svg aria-hidden="true"><use href="#down" /></svg>.deb</a><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_amd64.AppImage" dir="ltr"><svg aria-hidden="true"><use href="#down" /></svg>AppImage</a><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL-0.10.2-1.x86_64.rpm" dir="ltr"><svg aria-hidden="true"><use href="#down" /></svg>.rpm</a></div>
+        <div class="links"><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_amd64.deb" dir="ltr">.deb</a><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_0.10.2_amd64.AppImage" dir="ltr">AppImage</a><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL-0.10.2-1.x86_64.rpm" dir="ltr">.rpm</a></div>
       </div>
-      <div class="dl" data-os="android">
+      <div class="dl glass" data-os="android">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3a1.2 1.2 0 0 1-2.4 0v-3h-3.2v3A1.2 1.2 0 0 1 8 21v-3H7a1 1 0 0 1-1-1zm-2.2 0A1.2 1.2 0 0 1 5 10.2v5a1.2 1.2 0 0 1-2.4 0v-5A1.2 1.2 0 0 1 3.8 9zm16.4 0a1.2 1.2 0 0 1 1.2 1.2v5a1.2 1.2 0 0 1-2.4 0v-5A1.2 1.2 0 0 1 20.2 9zM15.5 3.3l1-1.6a.3.3 0 0 0-.5-.3l-1 1.6A6.6 6.6 0 0 0 12 2.4a6.6 6.6 0 0 0-3 .6L8 1.4a.3.3 0 0 0-.5.3l1 1.6A5.4 5.4 0 0 0 6 8h12a5.4 5.4 0 0 0-2.5-4.7zM9.5 6a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4zm5 0a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg></span>
         <h3>Android</h3>
         <div class="sub">מקלדת קולית לכל אפליקציה</div>
-        <div class="links"><a href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_1.0.0_android.apk"><svg aria-hidden="true"><use href="#down" /></svg>הורדת APK</a></div>
+        <div class="links"><a class="btn btn-ghost" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v0.10.2/KOL_1.0.0_android.apk">הורדת APK</a></div>
       </div>
-      <div class="dl soon" data-os="ios">
+      <div class="dl glass soon" data-os="ios">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
         <h3>iPhone</h3>
         <div class="sub">מקלדת קולית לכל אפליקציה</div>
         <div class="links"><span class="soon">בקרוב</span></div>
       </div>
     </div>
-    <div class="note" data-reveal>
+    <div class="note glass">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.01" stroke-linecap="round"/></svg>
       <div>הגרסה הנוכחית עוד לא חתומה דיגיטלית, אז בפתיחה הראשונה:<br /><b>Mac:</b> לחיצה ימנית על KOL ← "פתח". <b>Windows:</b> "מידע נוסף" ← "הפעל בכל זאת". <b>Android:</b> לאשר התקנה ממקור לא ידוע.<br /><a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v0.10.2">כל הקבצים וטביעות האצבע</a></div>
     </div>
   </div>
 </section>
 
-<section id="credits">
-  <div class="col">
-    <div class="head" data-reveal>
-      <div class="kicker">תודות</div>
-      <h2 class="title">בנוי על קוד פתוח.<span class="soft">תודה לכל מי שעשה את זה אפשרי.</span></h2>
+<section class="sec rv" id="credits">
+  <div class="wrap">
+    <div class="plate head">
+      <h2 class="t">בנוי על קוד פתוח.</h2>
+      <p class="lead">תודה לכל מי שעשה את זה אפשרי.</p>
     </div>
-    <div class="credits" data-reveal>
-      <div class="c"><h3><a href="https://handy.computer">Handy</a></h3><p>KOL בנוי על Handy, אפליקציית הקוד הפתוח של CJ Pais והתורמים שלה, לפי רישיון MIT.</p></div>
-      <div class="c"><h3><a href="https://huggingface.co/ivrit-ai">ivrit.ai</a></h3><p>המודלים העבריים הם של ivrit.ai.</p></div>
-      <div class="c"><h3>OpenAI · NVIDIA</h3><p>Whisper של OpenAI ו-Nemotron של NVIDIA מופצים לפי הרישיונות שלהם.</p></div>
-      <div class="c"><h3><a href="https://github.com/handy-computer/transcribe.cpp">transcribe.cpp</a> · <a href="https://github.com/ggml-org/ggml">ggml</a></h3><p>את המודלים מריצים transcribe.cpp ו-ggml.</p></div>
+    <div class="credits">
+      <div class="c glass"><h3><a href="https://handy.computer">Handy</a></h3><p>KOL בנוי על Handy, אפליקציית הקוד הפתוח של CJ Pais והתורמים שלה, לפי רישיון MIT.</p></div>
+      <div class="c glass"><h3><a href="https://huggingface.co/ivrit-ai">ivrit.ai</a></h3><p>המודלים העבריים הם של ivrit.ai.</p></div>
+      <div class="c glass"><h3>OpenAI · NVIDIA</h3><p>Whisper של OpenAI ו-Nemotron של NVIDIA מופצים לפי הרישיונות שלהם.</p></div>
+      <div class="c glass"><h3><a href="https://github.com/handy-computer/transcribe.cpp">transcribe.cpp</a> · <a href="https://github.com/ggml-org/ggml">ggml</a></h3><p>את המודלים מריצים transcribe.cpp ו-ggml.</p></div>
     </div>
-    <p class="credits-more" data-reveal><a href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses">רישיונות והודעות מקור</a></p>
+    <p class="credits-more"><a class="more" href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses">רישיונות והודעות מקור <svg aria-hidden="true"><use href="#arrow" /></svg></a></p>
+  </div>
+</section>
+
+<section class="rv" id="start">
+  <div class="wrap">
+    <div class="end glass">
+      <h2>מדברים עברית.<span>והטקסט מוקלד.</span></h2>
+      <div class="acts"><a class="btn btn-lg btn-light" href="#download">הורדה בחינם <svg class="fwd" aria-hidden="true"><use href="#arrow" /></svg></a></div>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="grid">
-    <div class="about">
-      <a class="lockup" href="#top" aria-label="KOL · קול, מבית ion">
-        <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><use href="#kol-tile" /></svg>
-        <span class="name">קול</span>
-        <span class="by">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
-      </a>
-      <span class="lead">הכתבה קולית בעברית, מקומית ופרטית, בכל אפליקציה.</span>
-      <span class="small">KOL הוא מוצר חינמי של ion. התמלול רץ על המחשב שלכם, ושום הקלטה לא יוצאת ממנו.</span>
+  <div class="wrap">
+    <div class="grid">
+      <div class="about">
+        <a class="lockup" href="#top" aria-label="KOL · קול, מבית ion">
+          <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><use href="#kol-tile" /></svg>
+          <span class="name">קול</span>
+          <span class="by">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></span>
+        </a>
+        <span class="lead2">הכתבה קולית בעברית, מקומית ופרטית, בכל אפליקציה.</span>
+        <span class="small">KOL הוא מוצר חינמי של ion. התמלול רץ על המחשב שלכם, ושום הקלטה לא יוצאת ממנו.</span>
+      </div>
+      <div class="links">
+        <span class="colh">KOL</span>
+        <a href="#how">איך זה עובד</a>
+        <a href="#models">מודלים</a>
+        <a href="#privacy">פרטיות</a>
+        <a href="#download">הורדה</a>
+      </div>
+      <div class="links">
+        <span class="colh">קוד ומודלים</span>
+        <a href="https://github.com/dmdm63081-png/kol-models">המאגר הפתוח</a>
+        <a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v0.10.2">כל הגרסאות</a>
+        <a href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses">רישיונות</a>
+      </div>
+      <div class="links">
+        <span class="colh">ion</span>
+        <a href="https://ion.co.il">עורך הווידאו של <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></a>
+        <a href="https://ion.co.il">ion.co.il</a>
+      </div>
     </div>
-    <div class="links">
-      <span class="colh">KOL</span>
-      <a href="#how">איך זה עובד</a>
-      <a href="#models">מודלים</a>
-      <a href="#privacy">פרטיות</a>
-      <a href="#download">הורדה</a>
-    </div>
-    <div class="links">
-      <span class="colh">קוד ומודלים</span>
-      <a href="https://github.com/dmdm63081-png/kol-models">המאגר הפתוח</a>
-      <a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v0.10.2">כל הגרסאות</a>
-      <a href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses">רישיונות</a>
-    </div>
-    <div class="links">
-      <span class="colh">ion</span>
-      <a class="with-ion" href="https://ion.co.il">עורך הווידאו של <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></a>
-      <a href="https://ion.co.il">ion.co.il</a>
+    <div class="base">
+      <span>© 2026 <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg> · נבנה בישראל</span>
+      <span>KOL · קול</span>
     </div>
   </div>
-  <div class="base">
-    <span class="made">© 2026 <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg> · נבנה בישראל</span>
-    <span>KOL · קול</span>
-  </div>
-  <div class="giant" aria-hidden="true"><svg class="ion" viewBox="-0.04 0.32 1.49 0.6"><use href="#ion-g" /></svg></div>
 </footer>
+</div>
 
 <script>
 (function () {
@@ -583,95 +600,60 @@
   else if (/Linux/i.test(ua)) { label = "הורדה ל-Linux"; os = "linux"; }
   if (pick) b.href = base + pick;
   if (label) b.querySelector("span").textContent = label;
-  // Mark the visitor's own system in the download section.
+  // The visitor's own system: marked as ion marks its recommended plan, its first button blue.
   var card = os && os !== "ios" && document.querySelector('.dl[data-os="' + os + '"]');
-  if (card) card.classList.add("mine");
+  if (card) { card.classList.add("mine"); var f = card.querySelector(".links a"); if (f) { f.classList.remove("btn-ghost"); f.classList.add("btn-blue"); } }
 })();
 
 (function () {
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
+  var phone = window.matchMedia("(max-width: 699.98px)");
 
-  // Sections rise into view once.
+  // The top bar: clear over the film, glass once the page has moved; away on the way down, back on the way up.
+  var nav = document.getElementById("nav"), last = scrollY;
+  function onScroll() {
+    var y = scrollY;
+    nav.toggleAttribute("data-solid", y > 24);
+    if (Math.abs(y - last) > 6) { nav.toggleAttribute("data-away", !phone.matches && y > last && y > 320); last = y; }
+  }
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
+
+  // Each section comes in once as it first shows.
   if (!still && "IntersectionObserver" in window) {
     root.classList.add("js");
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-    document.querySelectorAll("[data-reveal]").forEach(function (el, i) {
-      var r = el.getBoundingClientRect();
-      if (r.top < innerHeight * 0.92) { el.classList.add("in-view"); return; }
-      io.observe(el);
-    });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
   }
 
-  // The hero's message types itself while the pill listens, then "pastes".
+  // After the page has loaded and the browser has a moment: the long paper behind the page, and the hero's film
+  // (its poster stays when less motion is asked for).
+  function later() {
+    var paper = document.querySelector(".paper"), img = new Image();
+    img.decoding = "async";
+    img.onload = function () { paper.setAttribute("data-on", ""); };
+    img.src = phone.matches ? "assets/paper/paper-phone.webp?v=1" : "assets/paper/paper-desk.webp?v=1";
+    if (still) return;
+    var v = document.getElementById("film");
+    v.src = phone.matches ? "assets/hero/hero-tall.mp4" : "assets/hero/hero-wide.mp4";
+    v.addEventListener("playing", function () { v.setAttribute("data-on", ""); }, { once: true });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function begin() { if (window.requestIdleCallback) requestIdleCallback(later, { timeout: 1500 }); else setTimeout(later, 300); }
+  if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
+
+  // The demo's message types itself while the pill listens, then "pastes".
   var typed = document.getElementById("typed"), pill = document.getElementById("pill"), pt = document.getElementById("pill-t");
   var full = typed.textContent;
-  if (!still) {
-    var i = 0;
-    var tick = function () {
-      if (i === 0) { pill.classList.remove("done"); pt.textContent = "מקליט… שחררו את המקש כדי להדביק"; }
-      i++;
-      typed.textContent = full.slice(0, i);
-      if (i < full.length) { setTimeout(tick, 42 + Math.random() * 50); }
-      else { pill.classList.add("done"); pt.textContent = "הודבק"; setTimeout(function () { i = 0; typed.textContent = ""; tick(); }, 3200); }
-    };
-    typed.textContent = ""; setTimeout(tick, 900);
-  } else { pill.classList.add("done"); pt.textContent = "הודבק"; }
-
-  // ion's field of strokes: short lines that turn toward a slowly wandering blue light.
-  function field(cv) {
-    var ctx = cv.getContext("2d"); if (!ctx) return;
-    var onDark = cv.hasAttribute("data-dark");
-    var W = 0, H = 0, pts = [], GAP = 30, R = 330, raf = 0, vis = true, mx = -1e4, my = -1e4, t0 = performance.now();
-    function ink() {
-      if (onDark) return "245,245,247";
-      return getComputedStyle(root).getPropertyValue("--ink-rgb").trim() || "28,28,28";
-    }
-    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var hot = onDark || dark ? "134,175,253" : "37,99,235";
-    var a0 = onDark ? 0.09 : dark ? 0.1 : 0.13;
-    var inkRgb = ink();
-    function size() {
-      var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-      W = r.width; H = r.height; R = W < 700 ? 190 : 330; cv.width = Math.max(1, W * d); cv.height = Math.max(1, H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
-      pts = []; for (var y = GAP / 2; y < H; y += GAP) for (var x = GAP / 2; x < W; x += GAP) pts.push(x, y);
-    }
-    function frame(now) {
-      if (!W) return;
-      var t = (now - t0) / 1000;
-      var wide = W > 1100, cxr = onDark ? (wide ? 0.16 : 0.5) : wide ? 0.3 : 0.3, cyr = onDark ? (wide ? 0.7 : 0.95) : wide ? 0.42 : 0.1;
-      var tx = W * (cxr + 0.2 * Math.sin(t * 0.31)), ty = H * (cyr + 0.2 * Math.sin(t * 0.47 + 1));
-      if (mx < -9e3) { mx = tx; my = ty; }
-      mx += (tx - mx) * 0.07; my += (ty - my) * 0.07;
-      ctx.clearRect(0, 0, W, H); ctx.lineCap = "round"; ctx.lineWidth = 1.6;
-      var B = [[], [], []];
-      for (var i = 0; i < pts.length; i += 2) {
-        var x = pts[i], y = pts[i + 1], dx = mx - x, dy = my - y, d = Math.sqrt(dx * dx + dy * dy);
-        var f = Math.max(0, 1 - d / R), e = f * f * (3 - 2 * f);
-        var bs = Math.sin(x * 0.006 + t * 0.5) + Math.cos(y * 0.008 - t * 0.35);
-        var ux = d > 0 ? dx / d : 1, uy = d > 0 ? dy / d : 0;
-        var vx = ux * e + Math.cos(bs) * (1 - e), vy = uy * e + Math.sin(bs) * (1 - e), vl = Math.sqrt(vx * vx + vy * vy) || 1;
-        var ln = 4 + e * 10, cx = vx / vl * ln, cy = vy / vl * ln;
-        B[e > 0.55 ? 2 : e > 0.15 ? 1 : 0].push(x - cx, y - cy, x + cx, y + cy);
-      }
-      var col = ["rgba(" + inkRgb + "," + a0 + ")", "rgba(" + hot + ",0.5)", "rgba(" + hot + ",0.95)"];
-      for (var k = 0; k < 3; k++) {
-        var L = B[k]; if (!L.length) continue;
-        ctx.strokeStyle = col[k]; ctx.beginPath();
-        for (var j = 0; j < L.length; j += 4) { ctx.moveTo(L[j], L[j + 1]); ctx.lineTo(L[j + 2], L[j + 3]); }
-        ctx.stroke();
-      }
-    }
-    function loop(now) { raf = requestAnimationFrame(loop); if (vis) frame(now); }
-    size(); frame(performance.now());
-    window.addEventListener("resize", function () { size(); frame(performance.now()); });
-    if (still) return;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { rootMargin: "200px 0px" }).observe(cv);
-    raf = requestAnimationFrame(loop);
+  if (still) { pill.classList.add("done"); pt.textContent = "הודבק"; return; }
+  var i = 0;
+  function tick() {
+    if (i === 0) { pill.classList.remove("done"); pt.textContent = "מקליט… שחררו את המקש כדי להדביק"; }
+    i++; typed.textContent = full.slice(0, i);
+    if (i < full.length) setTimeout(tick, 42 + Math.random() * 50);
+    else { pill.classList.add("done"); pt.textContent = "הודבק"; setTimeout(function () { i = 0; typed.textContent = ""; tick(); }, 3200); }
   }
-  document.querySelectorAll("canvas.field").forEach(field);
+  typed.textContent = ""; setTimeout(tick, 900);
 })();
 </script>
 </body>
