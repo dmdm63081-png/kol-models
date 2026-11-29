@@ -69,23 +69,25 @@ Only ion's own colours; every other colour comes from the film and the paper beh
 | soft | `#B4B4B8` | secondary text on glass (4.5:1 over the brightest paper) |
 | faint | `rgba(245,245,247,.42)` | labels, captions |
 | line | `rgba(245,245,247,.12)` | the only hairline (top bar, footer) |
-| glass | `rgba(12,12,18,.72)`, blur 26px, saturate 130%, shadow `0 16px 48px rgba(0,0,0,.32)` | every plate, card and panel; never a white outline |
+| surface | `linear-gradient(180deg, rgba(245,245,247,.06), rgba(245,245,247,.025))`, inset hairline `rgba(245,245,247,.075)`, lit top edge `rgba(255,255,255,.07)` | every card and panel; nothing blurred |
 | blue | `#2563EB` (hover `#1D4ED8`) | one per region: the recommended card's edge and button |
-| blue on dark | `#86AFFD` | small blue text and focus rings |
+| blue on dark | `#86AFFD` | small blue text, the eyebrow labels and focus rings |
 
-The paper: a river of cut-paper ribbons in the film's colours (outer to inner) `#9D2F22 #C8442C #E0702E #EDA23C
-#EFE2C6 #A7C6EA #5B8EE0 #2C5BD0`, each sheet shadowed on the next, one long picture as tall as the page, kept on the
-side away from the words. KOL's own touch: in the gaps between sections the river swells and narrows like a voice's
-level. Drawn by `tools/paper/ribbons.py`.
+The light: ion's black, lit only by ion's blues. The films and stills are made with ion's film engine (Vision,
+`tools/hero`), all on the page's own black `#0A0A0B` so they have no edge: the ring of light `#1D4ED8 #3B82F6 #86AFFD`
+with a breath of violet `#8B7CF6`; reeded glass in `#2563EB` behind the privacy claim; the ring again, wide, behind the
+last call. Between them, soft pools of blue (13%) or violet (9%) where a section starts, on alternate sides.
 
-The first screen: a film edge to edge (KOL's: its mark as cut paper, the bars a voice's level, the middle bar ion's
-"i"; made with ion's film engine, `tools/hero/kol-hero.mjs`), shaded into the ground at the bottom and behind the
-words; the title on it in two weights (330 and 780, up to 188px, line height .9); a hairline, the line under it and the
-buttons.
+The first screen: KOL's mark, flat as the brand draws it, inside a ring of light (`tools/hero/kol-ring.mjs`, a square
+24 s loop: the ring's outline drifts, the four outer bars breathe once in the loop or once in half of it;
+`tools/hero/loop.sh` makes the seamless loop). Beside the title on a wide screen, at the far side from where Hebrew
+starts; above it on a phone. It plays at its own pace only while it's on screen, and stays a still picture when less
+motion is asked for. The title in two weights (330 and 780, up to 140px, line height .92), the bold line lit faintly
+blue at its end; a hairline, the line under it and the buttons.
 
-Components: a top bar clear over the film that turns to glass once the page moves (a floating glass pill on a phone);
-pill buttons (light `#F5F5F7` on ink, ghost with a 22% ring, blue for the one recommended action); every section's
-words on one glass plate (radius 22, 600px wide) at the reading side; glass cards (radius 16-20).
+Components: a top bar clear over the first screen that turns to glass once the page moves (a floating glass pill on a
+phone); pill buttons (light `#F5F5F7` on ink, ghost with a 22% ring, blue for the one recommended action); each
+section opens with a small blue label (ion's diamond before it) and a title straight on the black; cards (radius 16-20).
 
 ### Site, light (KOL's first site, before ion's new page)
 
