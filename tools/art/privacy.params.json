@@ -1,1 +1,1 @@
-{"width": 2400, "height": 900, "unit": 26, "seed": 31, "swell": 0.5, "flip": false, "lightAngle": 48, "glow": 0.4, "glowSpread": 1.8, "route": [[-0.2, 0.72], [0.15, 0.78], [0.45, 0.7], [0.75, 0.56], [1.0, 0.5], [1.25, 0.5]], "glowInset": 300}
+{"width": 2400, "height": 700, "unit": 24, "seed": 31, "swell": 0.5, "flip": false, "lightAngle": 48, "glow": 0.4, "glowSpread": 1.8, "route": [[-0.2, 0.66], [0.15, 0.7], [0.45, 0.62], [0.75, 0.5], [1.0, 0.45], [1.25, 0.45]], "glowInset": 300}

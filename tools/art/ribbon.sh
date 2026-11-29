@@ -10,7 +10,11 @@ T=$(mktemp -d); n=0; ins=(); y=0
 while [ $y -lt $PH ]; do
   h=$(( PH - y < TILE ? PH - y : TILE ))
   python3 -c "import json;p=json.load(open('$P'));p['y0']=$y;p['height']=$h;json.dump(p,open('$T/p$n.json','w'))"
-  sh $SITE/tools/hero/run.sh still $HERE/kol-paper.mjs 0 --params $T/p$n.json --out $T/t$n >/dev/null
+  W=$(python3 -c "import json;print(json.load(open('$P'))['width'])")
+  # A tile the ribbon has already left is only the page ground: the engine refuses an empty scene, so draw it flat.
+  if ! sh $SITE/tools/hero/run.sh still $HERE/kol-paper.mjs 0 --params $T/p$n.json --out $T/t$n >/dev/null 2>&1; then
+    mkdir -p $T/t$n; ffmpeg -y -loglevel error -f lavfi -i "color=c=0x0A0A0B:s=${W}x${h}" -frames:v 1 $T/t$n/frame-00000.png
+  fi
   ins+=(-i $T/t$n/frame-00000.png); y=$((y+h)); n=$((n+1))
 done
 ffmpeg -y -loglevel error $ins -filter_complex "vstack=inputs=$n" $T/full.png

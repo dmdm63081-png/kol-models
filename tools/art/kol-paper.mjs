@@ -53,7 +53,7 @@ export default function build(lib, params) {
   // sine, so the sheets glide against each other and the bundle's gaps and edges move. Every term is sin(2*pi*f/F*m + phase)
   // with m a whole number, so the loop closes exactly; nothing eases, overshoots or moves across the sweep. (Redrawing the
   // outlines every few frames would be cleaner but overruns Vision's 15 s / 64 MB program limits.)
-  //   slide: { dir: [dx, dy] unit direction of the sweep, amp: px of the outermost sheet, grow: px more per sheet, every: frames between keys }
+  //   slide: { dir: [dx, dy] unit direction of the sweep, amp: px of the outermost sheet, grow: px more per sheet, phase: radians between neighbouring sheets (small = the bundle moves as one, so no sheet ever parts from its neighbour), every: frames between keys }
   const LOOP = F / FPS, SL = params.slide;
   const M = (params.margin ?? 420) * PX;
   const idx = centre.map((p, i) => (p[1] > y0 - M && p[1] < y0 + H + M && p[0] > -M * 3 && p[0] < W + M * 3 ? i : -1)).filter((i) => i >= 0);
@@ -89,7 +89,7 @@ export default function build(lib, params) {
       })));
       out.push(k.shape(`sheet${j}`, band(lo[0], lo[1], hi[0], hi[1]), { smooth: true, fill: cols[j], stroke: lip(cols[j]), texture: params.tooth ?? 0.4, name: `Sheet ${j + 1}` }));
       if (SL && F > 1) {
-        const ph = j * 0.62, A = (SL.amp + (SL.grow ?? 0) * Math.abs(j - c)) * PX, m = SL.m ?? 1, every = SL.every ?? 10;
+        const ph = j * (SL.phase ?? 0.62), A = (SL.amp + (SL.grow ?? 0) * Math.abs(j - c)) * PX, m = SL.m ?? 1, every = SL.every ?? 10;
         for (const l of out.slice(-(shadows.length + 1))) {
           for (const [axis, d] of [["x", SL.dir[0]], ["y", SL.dir[1]]]) {
             const ks = []; for (let f = 0; f <= F; f += every) ks.push([f, k.round(l[axis] + d * A * (Math.sin((Math.PI * 2 * f * m) / F + ph) - Math.sin(ph)), 2), "linear"]);
