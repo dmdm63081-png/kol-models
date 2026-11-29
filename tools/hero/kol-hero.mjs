@@ -42,8 +42,9 @@ export default function build(lib, params) {
   });
 
   // The voice: each bar's height from a smooth envelope, swaying at periods that divide the loop.
-  // Slow periods, small swings: a calm level behind the title (a busier one read as the page jumping).
-  const periods = [180, 90, 60];
+  // Very slow periods (the whole loop and half of it), small swings: a calm level behind the title (faster ones read
+  // as the page jumping, and as too fast).
+  const periods = [frames, frames / 2];
   const bars = k.repeat(n, (i) => {
     const d = Math.abs(i - mid) / mid; // 0 in the middle, 1 at the ends
     // The others stay under the i at the top of their sway (it is the tallest, as in KOL's mark).
