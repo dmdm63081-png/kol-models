@@ -1,2 +1,1 @@
-{"width":2400,"height":900,"y":0.52,"amp":46,"gap":30,"period":2600,"phase":1.1,"still":true,"seed":31,"grain":0.008,
- "colors":["#1E2E66","#26397F","#2F4B9A","#3E62B4","#587FCA","#86A3D6","#C4C1AC","#86A3D6","#587FCA","#3E62B4","#2F4B9A","#26397F","#1E2E66"]}
+{"width": 2400, "height": 900, "unit": 26, "seed": 31, "swell": 0.5, "flip": false, "lightAngle": 48, "glow": 0.4, "glowSpread": 1.8, "route": [[-0.2, 0.72], [0.15, 0.78], [0.45, 0.7], [0.75, 0.56], [1.0, 0.5], [1.25, 0.5]], "glowInset": 300}
