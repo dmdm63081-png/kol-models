@@ -119,12 +119,10 @@
   }
   @media (max-width: 340px) { .lockup .by { display: none; } }
 
-  /* ---------------------------------------------------------------- the first screen: the film edge to edge, the title on it */
+  /* ---------------------------------------------------------------- the first screen: the film's frame edge to edge, the title on it */
   .hero { position: relative; isolation: isolate; height: 100svh; min-height: 620px; max-height: 1240px; overflow: hidden; display: flex; align-items: flex-end; background: #0a0a0b; }
   .hero-film { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-  .hero-film img, .hero-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #14152a; }
-  .hero-film video { opacity: 0; transition: opacity .9s ease; }
-  .hero-film video[data-on] { opacity: 1; }
+  .hero-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #14152a; }
   /* The film goes down into the page's black; darker under the top bar and behind the words (at the reading side). */
   .hero-shade { position: absolute; inset: 0; pointer-events: none; background:
     linear-gradient(180deg, rgba(10, 10, 11, .46) 0%, rgba(10, 10, 11, 0) 16%),
@@ -363,7 +361,6 @@
       <source media="(max-width: 699.98px)" srcset="assets/hero/hero-tall.webp?v=4" />
       <img src="assets/hero/hero-wide.webp?v=4" alt="" />
     </picture>
-    <video id="film" data-film muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-in">
@@ -642,11 +639,6 @@
     es.forEach(function (e) { e.target.toggleAttribute("data-live", e.isIntersecting); if (e.target.id === "demo") demoSeen(e.isIntersecting); });
   }, { rootMargin: "100px 0px" }) : null;
   document.querySelectorAll(".sec").forEach(function (el) { if (live) live.observe(el); else el.setAttribute("data-live", ""); });
-  var film = document.getElementById("film");
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-    if (!film.dataset.wantsPlay || film.dataset.wasPlaying) return;
-    if (es[0].isIntersecting) { var q = film.play(); if (q && q.catch) q.catch(function () {}); } else film.pause();
-  }).observe(document.querySelector(".hero"));
 
   // After the page has loaded and the browser has a moment: the long paper behind the page, and the hero's film
   // (its poster stays when less motion is asked for).
@@ -659,15 +651,7 @@
       im.src = "assets/paper/" + name + "-" + k + ".webp?v=2";
       tiles.appendChild(im);
     }
-    if (still || window.kolA11y.still()) return;
-    var v = document.getElementById("film");
-    // The film's address carries its version, so a browser never plays an older cut it kept.
-    v.src = phone.matches ? "assets/hero/hero-tall.mp4?v=4" : "assets/hero/hero-wide.mp4?v=4";
-    // Half speed: the bars breathe once every 12 or 24 seconds, barely moving behind the title.
-    v.defaultPlaybackRate = 0.5; v.playbackRate = 0.5;
-    v.dataset.wantsPlay = "1";
-    v.addEventListener("playing", function () { v.setAttribute("data-on", ""); }, { once: true });
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    // The first screen stays still: the film's frame as a picture (any motion behind the title read as too fast).
   }
   function begin() { if (window.requestIdleCallback) requestIdleCallback(later, { timeout: 1500 }); else setTimeout(later, 300); }
   if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
