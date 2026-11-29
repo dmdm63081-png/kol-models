@@ -1,7 +1,8 @@
 // KOL's first-screen film, made with ion's film engine (Vision): KOL's mark as cut paper. A row of paper bars, a
 // voice's level, rises and falls in the colours of ion's films; the middle bar is ion's own "i", its blue dot above it,
-// standing still while the voice moves round it. Paper ribbons, the page's river, drift behind on a lamp-lit card.
-// Every move is a sway whose period divides the shot, so the film loops without a seam.
+// standing still while the voice moves round it. Paper ribbons, the page's river, lie still behind on a lamp-lit card.
+// The camera and everything but the bars hold still, and every sway's period divides the shot, so it loops forward
+// without a seam.
 //
 //   vision still tools/hero/kol-hero.mjs 0,45,90 --params tools/hero/wide.params.json
 //   vision render tools/hero/kol-hero.mjs --params tools/hero/wide.params.json
@@ -37,12 +38,12 @@ export default function build(lib, params) {
     const outline = k.strip(spine, (t) => 70 - i * 14 + 18 * Math.sin(t * 6.28 * 2 + i));
     const c = bands[[1, 4, 7][i]];
     const layer = k.shape(`ribbon${i}`, outline, { smooth: true, fill: c, stroke: k.litEdge(c, { width: 2 }), shadows: k.layeredShadows({ height: 0.3 + i * 0.1 }), z: -40 + i * 6, name: `Ribbon ${i + 1}` });
-    k.drift(layer, "y", { from: layer.y, speed: 0, wave: { amp: 10 + i * 4, period: [90, 60, 180][i] / fps, phase: i * 0.7 } });
     return layer;
   });
 
   // The voice: each bar's height from a smooth envelope, swaying at periods that divide the loop.
-  const periods = [90, 60, 45, 36, 30];
+  // Slow periods, small swings: a calm level behind the title (a busier one read as the page jumping).
+  const periods = [180, 90, 60];
   const bars = k.repeat(n, (i) => {
     const d = Math.abs(i - mid) / mid; // 0 in the middle, 1 at the ends
     // The others stay under the i at the top of their sway (it is the tallest, as in KOL's mark).
@@ -64,7 +65,7 @@ export default function build(lib, params) {
     if (!isI) {
       k.pivot(bar, [x, cy]);
       const p = periods[(i * 3) % periods.length];
-      k.drift(bar, "scaleY", { from: 1, speed: 0, wave: { amp: 0.14 + 0.18 * (1 - d), period: p / fps, phase: i * 1.37 } });
+      k.drift(bar, "scaleY", { from: 1, speed: 0, wave: { amp: 0.06 + 0.08 * (1 - d), period: p / fps, phase: i * 1.37 } });
     }
     // Its soft shadow on the card as a layer of its own (moves with it), not clipped at its box.
     return [k.shadowOf(bar, { dx: 10, dy: 16, blur: 22, opacity: 0.5, color: "#05060F" }), bar];
@@ -75,12 +76,11 @@ export default function build(lib, params) {
   const side = bw;
   const dotY = iTop - side * 1.24;
   const dot = k.rect("dot", { x: cx, y: dotY, width: side, height: side, fill: "#3B82F6", stroke: k.litEdge("#3B82F6", { width: 3 }), shadows: k.layeredShadows({ height: 1 }), rotateZ: 45, z: 24, name: "ion's dot" });
-  k.drift(dot, "y", { from: dotY, speed: 0, wave: { amp: 6, period: 90 / fps, phase: 0 } });
 
   return k.project({
     background: ground,
     seed: params.seed ?? 5,
     look: { grain: { amount: 0.03 }, vignette: { amount: 0.35 } },
-    shots: [k.shot("kol", frames / fps, [pool, cool, ...river, ...bars, dot], { name: "KOL's mark as paper, speaking", camera: { moves: [k.cameraMove("dolly", 1.04)] } })],
+    shots: [k.shot("kol", frames / fps, [pool, cool, ...river, ...bars, dot], { name: "KOL's mark as paper, speaking" })],
   });
 }
