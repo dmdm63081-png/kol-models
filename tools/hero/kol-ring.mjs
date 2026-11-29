@@ -59,7 +59,7 @@ export default function build(lib, params) {
         backdrop: {
           type: "shader", preset: "halo", screen: true,
           colors: ["#1D4ED8", "#3B82F6", "#86AFFD", "#8B7CF6"], base: "#0A0A0B",
-          scale: params.ring ?? 0.36, softness: 1, intensity: 1.3, texture: 0.4, speed: 0.2, seed: 7,
+          scale: params.ring ?? 0.36, softness: 1, intensity: 1.3, texture: 0.4, speed: params.drift ?? 0.12, seed: 7,
         },
       }),
     ],
