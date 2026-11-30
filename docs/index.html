@@ -439,7 +439,7 @@
   .live .rec { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .18); }
   .live .o3 { justify-content: flex-start; font-weight: 500; }
   .live:not(.go) .caret { display: none; }
-  @media (max-width: 699.98px) { .live { left: 10px; bottom: 10px; width: min(250px, calc(100% - 20px)); padding: 9px 11px 11px; gap: 9px; font-size: 14px; } }
+  @media (max-width: 699.98px) { .live { left: 10px; bottom: 10px; width: min(212px, calc(100% - 20px)); padding: 7px 10px 9px; gap: 6px; font-size: 13px; } .live .o { min-height: 2.2em; } }
 
   /* #mobile: screenshots cross-fade slowly inside the phone */
   .slides { position: relative; }
@@ -1090,10 +1090,10 @@
       s.addEventListener("blur", function () { focused = false; hold = Date.now() + 1500; });
       s.addEventListener("click", function () { choose(i, 12000); });
     });
-    Live(list, {
+    Live($("#how"), {
       run: function () { running = true; hold = 0; card.classList.add("go"); clr(); cycle(0); },
       halt: function () { running = false; clr(); card.classList.remove("go"); },
-      still: function () { setStep(cur, false); }
+      still: function () { setStep(0, false); }
     }, "-5% 0px");
   })();
 
