@@ -153,6 +153,11 @@
   /* ion's plate: dark glass over the ribbon, one blur, one shadow, no outline; the edge is a tone step */
   .glass { border-radius: 16px; background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(14, 14, 20, .95); } }
+  /* Frosted glass is the costliest effect on the page: phones and anyone asking for less motion get a solid plate instead. */
+  @media (max-width: 699.98px), (prefers-reduced-motion: reduce) {
+    .glass, .m-table, .frame, .phones figcaption, .apps span, .credits-more .more, .nav-in { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .glass, .m-table, .frame, .phones figcaption, .credits-more .more, .nav-in { background-color: rgba(11, 11, 17, .93); }
+  }
   .plate { width: 100%; padding: 28px 32px 32px; border-radius: 22px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--blue-hi); }
   .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 1.5px; background: currentColor; transform: rotate(45deg); }

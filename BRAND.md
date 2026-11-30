@@ -58,6 +58,15 @@ blue element, rotate or outline the mark, put the mark on a blue tile.
 
 ## 3. Colour (ION's tokens)
 
+### Site, current (30 Nov 2026): ion's cut-paper page
+
+The live page follows ion's own front page: a full-bleed cut-paper film on the first screen, ion's soft navy ground
+(`#171829 → #141526 → #0d0d14`, hero and footer on `#0A0A0B`), ONE static coloured paper ribbon behind the whole page
+(warm red, orange, amber, cream, light blue, blue, navy; shaped like a voice wave; made with Vision, sources in
+`tools/art/`), text on dark glass plates that alternate sides, and real product pictures. Frosted glass is replaced by
+solid plates on phones and under reduced motion. The blue-only description below is the previous version, kept for
+reference.
+
 ### Site (ion's front page: dark, a film)
 
 Only ion's own colours; every other colour comes from the film and the paper behind the page.
