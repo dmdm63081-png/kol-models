@@ -13,11 +13,28 @@ while [ $y -lt $PH ]; do
   W=$(python3 -c "import json;print(json.load(open('$P'))['width'])")
   # A tile the ribbon has already left is only the page ground: the engine refuses an empty scene, so draw it flat.
   if ! sh $SITE/tools/hero/run.sh still $HERE/kol-paper.mjs 0 --params $T/p$n.json --out $T/t$n >/dev/null 2>&1; then
-    mkdir -p $T/t$n; ffmpeg -y -loglevel error -f lavfi -i "color=c=0x0A0A0B:s=${W}x${h}" -frames:v 1 $T/t$n/frame-00000.png
+    mkdir -p $T/t$n; ffmpeg -y -loglevel error -f lavfi -i "color=c=0x0D0D14:s=${W}x${h}" -frames:v 1 $T/t$n/frame-00000.png
   fi
   ins+=(-i $T/t$n/frame-00000.png); y=$((y+h)); n=$((n+1))
 done
 ffmpeg -y -loglevel error $ins -filter_complex "vstack=inputs=$n" $T/full.png
 [ -n "$KEEP_SRC" ] && cp $T/full.png $KEEP_SRC
-$HERE/post.sh $T/full.png $OUT $G $Q
+# The art is drawn on the darkest ground (#0D0D14). Lift that ground to ion's page gradient (#171829 -> #141526 -> #0D0D14, top to
+# bottom, the same box the picture is stretched over) without touching the sheets: out = max(art, G(y) * min(1, art / G0)), per
+# channel, so a shadow on the ground stays a shadow and a sheet stays itself.
+FH=$(python3 -c "from struct import unpack;d=open('$T/full.png','rb').read(32);print(unpack('>II',d[16:24])[1])")
+EXPR=$(python3 - <<PY
+H=$FH
+stops=[(0,(23,24,41)),(0.5,(20,21,38)),(1,(13,13,20))]
+g0=(13,13,20)
+out=[]
+for c,name in enumerate("rgb"):
+    t="(Y/%d)"%H
+    G="if(lt(%s,0.5),%d+(%d-%d)*%s/0.5,%d+(%d-%d)*(%s-0.5)/0.5)"%(t,stops[0][1][c],stops[1][1][c],stops[0][1][c],t,stops[1][1][c],stops[2][1][c],stops[1][1][c],t)
+    out.append("%s='max(%s(X,Y),(%s)*min(1,%s(X,Y)/%d))'"%(name,name,G,name,g0[c]))
+print(":".join(out))
+PY
+)
+ffmpeg -y -loglevel error -i $T/full.png -vf "format=gbrp,geq=$EXPR,format=rgb24" $T/lift.png
+$HERE/post.sh $T/lift.png $OUT $G $Q
 rm -rf $T

@@ -8,7 +8,7 @@ Needs `VISION_DIR` (see tools/hero/run.sh) and ffmpeg + python3.
 
 | piece | params | how |
 |---|---|---|
-| `ribbon-desk.webp` 1600x8000, `ribbon-phone.webp` 780x12000 | `ribbon-*.params.json` | `ribbon.sh params out.webp [q] [grain]` (renders 2000 px tiles, stitches, grains, encodes) |
+| `ribbon-desk.webp` 1600 x pageH, `ribbon-phone.webp` 586 x pageH (the page's measured height x 1.11 / x 1.5) | `ribbon-*.params.json` | `ribbon.sh params out.webp [q] [grain]` (renders 2000 px tiles, stitches, grains, encodes) |
 | `hero-desk.mp4/.webp` 2400x1100, `hero-phone.mp4/.webp` 1080x1500 | `hero-*.params.json` | `vision render kol-paper.mjs --params ... --out master.mp4 --crf 14`, then `film.sh master.mp4 out.mp4 poster.webp 10 <crf>` |
 | `cta-desk.webp`, `privacy-desk.webp` 2400x900 | `cta/privacy.params.json` | `vision still` frame 0, then `post.sh frame.png out.webp 14 82` |
 
@@ -21,3 +21,5 @@ Needs `VISION_DIR` (see tools/hero/run.sh) and ffmpeg + python3.
 - Grain: `post.sh`/`film.sh` add one monochrome grain plate over the whole picture (ground included; it also dithers the dark
   gradients). The film's plate is static so x264 can skip it.
 - Do not set a `z` on sheets: depth perspective shifts them per tile. Order is the array order.
+
+- The ribbon is drawn on the darkest ground (#0D0D14) and `ribbon.sh` lifts it to ion's page gradient (#171829 -> #141526 -> #0D0D14) per row with `max(art, G(y) * min(1, art / G0))`, so sheets keep their colour and the picture sits on the CSS ground (`.ribbon`) with no visible rectangle. Re-measure the page (tools/measure2.mjs prints boxes in px), route the centre line past the free sides and behind the single glass surfaces, then render again.

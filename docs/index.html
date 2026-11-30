@@ -93,14 +93,12 @@
   .nav-links a:hover { color: #fff; background: rgba(245, 245, 247, .09); }
   .nav-end { justify-self: end; display: flex; align-items: center; }
   .nav-cta { transition: opacity .2s ease, background-color .2s ease; }
-  .nav:not([data-solid]) .nav-cta { opacity: 0; pointer-events: none; }
   @media (max-width: 860px) { .nav-in { height: 60px; grid-template-columns: 1fr auto; } .nav-links { display: none; } }
   @media (max-width: 699.98px) {
     .nav { inset: 10px 10px auto 10px; }
     .nav-in { height: 56px; padding: 0 6px 0 8px; border-radius: 28px; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
     .nav[data-solid] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
     .nav[data-solid]::after { opacity: 0; }
-    .nav:not([data-solid]) .nav-cta { opacity: 1; pointer-events: auto; }
     .nav .home { padding-inline-start: 8px; }
     .nav-cta.btn-sm { height: 44px; }
   }
@@ -139,20 +137,22 @@
   /* the ribbon: one still picture on the page root, scrolling with the page (no scroll code, no parallax). It is drawn
      for this page's measured sections (tools/art), runs behind the cards (never behind bare words) and leaves by the side
      before the closing card, so no section has to cut it. */
-  .ribbon { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--bg); overflow: hidden; }
+  .ribbon { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #171829 0%, #141526 50%, #0d0d14 100%); overflow: hidden; }
   .ribbon::after { content: ""; position: absolute; inset: 0; background: center top / 100% 100% no-repeat; opacity: 0; transition: opacity .8s ease; }
   .ribbon[data-on]::after { background-image: url(assets/art/ribbon-desk.webp); opacity: 1; }
   @media (max-width: 699.98px) { .ribbon[data-on]::after { background-image: url(assets/art/ribbon-phone.webp); } }
-  .fadein { position: absolute; z-index: 0; left: 0; right: 0; height: 300px; pointer-events: none; background: linear-gradient(180deg, #0a0a0b 0%, rgba(10, 10, 11, .95) 14%, rgba(10, 10, 11, .74) 36%, rgba(10, 10, 11, .4) 60%, rgba(10, 10, 11, .12) 82%, rgba(10, 10, 11, 0) 100%); }
+  /* the hero's black eases into the ground; the page's end eases back into the footer's black (both: many stops, no band) */
+  .fadein { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 440px; pointer-events: none; background: linear-gradient(180deg, #0a0a0b 0%, rgba(10, 10, 11, .95) 14%, rgba(10, 10, 11, .74) 36%, rgba(10, 10, 11, .4) 60%, rgba(10, 10, 11, .12) 82%, rgba(10, 10, 11, 0) 100%); }
+  .fadeout { position: absolute; z-index: 0; bottom: 0; left: 0; right: 0; height: 420px; pointer-events: none; background: linear-gradient(0deg, #0a0a0b 0%, rgba(10, 10, 11, .96) 8%, rgba(10, 10, 11, .88) 18%, rgba(10, 10, 11, .74) 30%, rgba(10, 10, 11, .56) 43%, rgba(10, 10, 11, .38) 56%, rgba(10, 10, 11, .22) 69%, rgba(10, 10, 11, .1) 82%, rgba(10, 10, 11, .03) 92%, rgba(10, 10, 11, 0) 100%); }
   .hero { z-index: 2; }
   main, footer { position: relative; z-index: 2; }
   main { overflow-x: clip; }
 
   .sec { position: relative; padding: var(--sec) 0 0; scroll-margin-top: 8px; }
-  .sec.priv { padding-top: 14px; }
   .sec:first-child { padding-top: calc(var(--sec) * .8); }
-  /* ion's clean card: flat, one hairline, no colour wash, never see-through */
-  .glass { border-radius: 16px; background: #121318; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 48px rgba(0, 0, 0, .32); }
+  /* ion's plate: dark glass over the ribbon, one blur, one shadow, no outline; the edge is a tone step */
+  .glass { border-radius: 16px; background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(14, 14, 20, .95); } }
   .plate { width: 100%; padding: 28px 32px 32px; border-radius: 22px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--blue-hi); }
   .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 1.5px; background: currentColor; transform: rotate(45deg); }
@@ -162,36 +162,35 @@
   @media (max-width: 699.98px) { .plate { padding: 24px 22px 26px; border-radius: 20px; } }
 
   /* the pair: words on the start side, a large picture on the other */
-  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.4vw, 56px); align-items: center; }
+  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .pair > .col { display: grid; gap: 12px; align-content: center; }
   .pair.wide { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  @media (max-width: 1000px) { .pair, .pair.wide { grid-template-columns: 1fr; } }
-
-  /* reveal: content is visible unless the script has marked it to wait; once, 300 ms, 10 px, nothing staggered */
-  .rv { transition: opacity .3s ease-out, transform .3s ease-out; }
-  .rv[data-pre]:not([data-in]):not(.in) { opacity: 0; transform: translateY(10px); }
+  .pair.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pair.flip > :first-child { order: 2; }
+  @media (max-width: 1000px) { .pair, .pair.wide { grid-template-columns: 1fr; } .pair.flip > :first-child { order: 0; } .pair.flip { grid-template-columns: 1fr; } }
 
   /* pictures: the Mac window and the phones */
-  .win { border-radius: 16px; overflow: hidden; background: #0b0b0c; box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 30px 80px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(245, 245, 247, .08); }
+  .win { margin: 0; border-radius: 16px; overflow: hidden; background: #0b0b0c; box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 30px 80px rgba(0, 0, 0, .55); }
   .win .bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; background: linear-gradient(180deg, #232326, #1b1b1e); direction: ltr; }
   .win .bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
   .win .bar i:nth-child(2) { background: #febc2e; } .win .bar i:nth-child(3) { background: #28c840; }
-  .win picture { display: block; aspect-ratio: 1400 / 960; background: #0b0b0c; }
-  .win img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 699.98px) { .win picture { aspect-ratio: 960 / 700; } }
-  .step { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; padding: 20px 26px; border-radius: 18px; }
+  .win img { width: 100%; height: auto; aspect-ratio: 1600 / 1169; }
+  .win figcaption, .shot-cap { padding: 14px 20px 16px; text-align: right; font-size: 15.5px; line-height: 1.5; color: var(--soft); background: #101012; }
+  @media (max-width: 699.98px) { .win img { aspect-ratio: 900 / 658; } }
+  .steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; padding: 20px 0; box-shadow: inset 0 1px 0 rgba(245, 245, 247, .1); }
+  .step:last-child { padding-bottom: 0; }
   .step .n { grid-row: span 2; align-self: center; font-size: 42px; font-weight: 300; letter-spacing: -.04em; line-height: 1; color: var(--blue-hi); font-variant-numeric: tabular-nums; min-width: 1.4em; }
   .step h3 { font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
   .step p { color: var(--soft); font-size: 16px; }
 
   /* works in every app: the plate and the app names on one row, then a Mac screen with a dictation in progress */
-  .stage-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: clamp(24px, 3vw, 40px); }
+  .stage-top { display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: clamp(32px, 5vw, 72px); }
   .stage-top .plate { width: min(100%, 600px); }
   .apps { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
-  .apps span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: 14.5px; font-weight: 550; color: var(--soft); background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08); }
-  .scene { position: relative; container-type: inline-size; overflow: hidden; border-radius: 24px; min-height: clamp(440px, 46vw, 640px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 2.2cqw, 28px); padding: 64px 20px 40px; background: #0b0c12 url(assets/art/hero-desk-poster.webp) 78% 100% / cover no-repeat; box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 30px 80px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(245, 245, 247, .08); }
-  .scene::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 11, .62), rgba(10, 10, 11, .4) 40%, rgba(10, 10, 11, .66)); }
-  .mbar { position: absolute; inset: 0 0 auto 0; height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; font-weight: 550; color: rgba(245, 245, 247, .9); background: rgba(10, 10, 11, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .apps span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: 15px; font-weight: 550; color: var(--fg); background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); }
+  .scene { position: relative; container-type: inline-size; width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden; min-height: clamp(400px, 35vw, 520px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 2.2cqw, 28px); padding: 64px 20px 44px; background: rgba(9, 9, 14, .72); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
+  .mbar { position: absolute; inset: 0 0 auto 0; height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 3.6vw, 64px); font-size: 13.5px; font-weight: 550; color: rgba(245, 245, 247, .92); background: rgba(10, 10, 11, .5); }
   .mbar .k { display: inline-flex; align-items: center; gap: 12px; direction: ltr; }
   .mbar .k svg { width: 18px; height: 18px; }
   .msg { position: relative; width: clamp(300px, 56cqw, 720px); border-radius: 14px; overflow: hidden; background: #1a1a1d; box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .09); font-size: clamp(15px, 1.5cqw, 21px); }
@@ -206,20 +205,20 @@
   .pill .wave { flex: none; display: flex; align-items: center; gap: 3.5px; height: 22px; direction: ltr; }
   .pill .wave i { width: 3.5px; border-radius: 2px; background: #3b82f6; }
   .pill .wave i:nth-child(1), .pill .wave i:nth-child(5) { height: 9px; } .pill .wave i:nth-child(2), .pill .wave i:nth-child(4) { height: 16px; } .pill .wave i:nth-child(3) { height: 22px; }
-  @media (max-width: 699.98px) { .scene { min-height: 0; padding: 62px 14px 32px; gap: 20px; } .pill { font-size: 14.5px; min-height: 48px; padding: 8px 18px; } }
+  @media (max-width: 699.98px) { .scene { min-height: 0; padding: 62px 14px 36px; gap: 20px; } .pill { font-size: 14.5px; min-height: 48px; padding: 8px 18px; } }
 
   /* phones: two, large, one baseline */
-  .phones { display: flex; justify-content: center; gap: clamp(20px, 3vw, 44px); }
-  .phones figure { width: min(46%, 330px); }
-  .phone { border-radius: 44px; padding: 9px; background: #19191c; box-shadow: 0 2px 4px rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(245, 245, 247, .12); }
-  .phone img { width: 100%; height: auto; aspect-ratio: 720 / 1565; object-fit: cover; object-position: 50% 0; border-radius: 36px; }
-  .phones figcaption { margin: 18px auto 0; width: max-content; max-width: 100%; padding: 7px 16px; border-radius: 999px; background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .1); text-align: center; font-size: 14px; font-weight: 550; color: var(--fg); }
-  @media (max-width: 560px) { .phones { gap: 12px; } .phone { border-radius: 28px; padding: 5px; } .phone img { border-radius: 23px; } .phones figcaption { margin-top: 14px; } }
+  .phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(20px, 3vw, 44px); }
+  .phones figure { width: min(47%, 268px); }
+  .phone { border-radius: 46px; padding: 9px; background: #19191c; box-shadow: 0 2px 4px rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(245, 245, 247, .12); }
+  .phone img { width: 100%; height: auto; aspect-ratio: 840 / 1867; object-fit: cover; object-position: 50% 0; border-radius: 38px; }
+  .phones figcaption { margin: 18px auto 0; width: max-content; max-width: 100%; padding: 8px 18px; border-radius: 999px; background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); text-align: center; font-size: 15px; font-weight: 550; color: var(--fg); }
+  @media (max-width: 560px) { .phones { gap: 12px; } .phones figure { width: 48%; } .phone { border-radius: 28px; padding: 5px; } .phone img { border-radius: 23px; } .phones figcaption { margin-top: 14px; } }
 
   /* models: one table, the main model first and lit */
-  .m-head { width: min(100%, 600px); margin-bottom: clamp(24px, 3vw, 40px); }
-  .m-table + .hint { margin-top: 12px; padding: 14px 24px; border-radius: 14px; font-size: 15px; }
-  .m-table { border-radius: 20px; overflow: hidden; background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08), 0 16px 48px rgba(0, 0, 0, .32); }
+  .m-head, .side-end { width: min(100%, 600px); margin-bottom: clamp(32px, 5vw, 72px); margin-inline-start: auto; }
+  .m-table { border-radius: 20px; overflow: hidden; background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
+  .m-foot { padding: 20px 28px 22px; box-shadow: inset 0 1px 0 rgba(245, 245, 247, .07); color: var(--soft); font-size: 16px; line-height: 1.6; }
   .m-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 90px 150px 150px; gap: 8px 28px; align-items: center; padding: 22px 28px; }
   .m-row + .m-row { box-shadow: inset 0 1px 0 rgba(245, 245, 247, .07); }
   .m-row.m-hd { padding-top: 16px; padding-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--faint); }
@@ -228,7 +227,7 @@
   .m-row p { margin-top: 4px; color: var(--soft); font-size: 15.5px; max-width: 62ch; }
   .m-row .size { font-weight: 600; font-size: 15px; direction: ltr; text-align: end; font-variant-numeric: tabular-nums; }
   .m-row .cell > b { display: none; }
-  .m-row.main { padding-top: 34px; padding-bottom: 34px; background: linear-gradient(180deg, rgba(37, 99, 235, .16), rgba(37, 99, 235, .05) 70%); box-shadow: inset 0 2px 0 var(--blue); }
+  .m-row.main { padding-top: 34px; padding-bottom: 34px; background: linear-gradient(180deg, rgba(37, 99, 235, .2), rgba(37, 99, 235, .07) 70%); box-shadow: inset 0 2px 0 var(--blue); }
   .m-row.main + .m-row { box-shadow: none; }
   .m-row.main h3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.03em; }
   .m-row.main p { font-size: 16.5px; line-height: 1.6; color: #c4c6cf; }
@@ -239,9 +238,8 @@
   .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px; font-size: 12.5px; font-weight: 600; letter-spacing: 0; background: rgba(37, 99, 235, .24); color: var(--blue-hi); }
   .tag.exp { background: rgba(251, 191, 36, .14); color: #fbbf24; }
   .by { font-size: 14px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
-  .hint { display: block; padding: 18px 24px; border-radius: 16px; color: var(--soft); font-size: 15.5px; line-height: 1.6; }
-  .hint a, .note a, .credits a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245, 245, 247, .32); text-underline-offset: 4px; transition: text-decoration-color .2s; }
-  .hint a:hover, .note a:hover, .credits a:hover { text-decoration-color: currentColor; }
+  .m-foot a, .note a, .credits a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245, 245, 247, .32); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+  .m-foot a:hover, .note a:hover, .credits a:hover { text-decoration-color: currentColor; }
   @media (max-width: 900px) {
     .m-row { grid-template-columns: 1fr 1fr 1fr; padding: 20px; }
     .m-row.main { padding-top: 26px; padding-bottom: 26px; }
@@ -253,23 +251,27 @@
   }
 
   /* privacy: one card, sized by its words; the page ribbon is the only picture */
-  .frame { position: relative; overflow: hidden; border-radius: 28px; background: #121318; box-shadow: 0 16px 48px rgba(0, 0, 0, .32), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  .sec.priv { padding-top: clamp(72px, 9vw, 136px); }
+  .frame { position: relative; overflow: hidden; border-radius: 28px; background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
   .priv-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; padding: clamp(32px, 4.4vw, 64px); }
-  .zeros { display: grid; gap: 0; justify-self: stretch; max-width: 460px; }
-  .zeros div { display: flex; align-items: baseline; gap: 22px; padding: 14px 0; box-shadow: inset 0 -1px 0 rgba(245, 245, 247, .1); }
+  .nums { justify-self: stretch; max-width: 480px; }
+  .zeros { display: grid; }
+  .zeros div { display: flex; align-items: baseline; gap: 24px; padding: 16px 0 14px; box-shadow: inset 0 -1px 0 rgba(245, 245, 247, .1); }
   .zeros div:first-child { box-shadow: inset 0 1px 0 rgba(245, 245, 247, .1), inset 0 -1px 0 rgba(245, 245, 247, .1); }
-  .zeros b { font-size: clamp(48px, 5.4vw, 84px); font-weight: 200; line-height: 1; letter-spacing: -.04em; color: var(--fg); min-width: 1ch; }
-  .zeros span { font-size: clamp(16px, 1.4vw, 20px); font-weight: 550; color: var(--soft); }
+  .zeros b { font-size: clamp(48px, 5vw, 76px); font-weight: 350; line-height: .9; letter-spacing: -.03em; color: var(--fg); min-width: 1ch; }
+  .zeros span { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.2; font-weight: 550; color: var(--soft); }
   @media (max-width: 900px) { .priv-in { grid-template-columns: 1fr; } }
   .priv h2, .end h2 { font-size: clamp(40px, 6.2vw, 96px); line-height: .98; font-weight: 800; letter-spacing: -.04em; }
   .priv h2 span, .end h2 span { display: block; font-weight: 300; color: rgba(245, 245, 247, .66); }
   .priv-in p:not(.eyebrow) { margin-top: 22px; max-width: 520px; font-size: var(--lead); color: var(--soft); }
-  .facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .facts { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
   .facts span { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(245, 245, 247, .08); font-size: 15px; font-weight: 550; }
   .facts svg { width: 16px; height: 16px; color: var(--blue-hi); }
 
   /* download */
-  .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+  .dl-panel { padding: 16px; border-radius: 28px; }
+  .dl-panel .glass { background: rgba(245, 245, 247, .05); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
   .dl { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 20px; }
   .dl .ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(245, 245, 247, .08); display: grid; place-items: center; }
   .dl .ic svg { width: 24px; height: 24px; }
@@ -279,8 +281,9 @@
   .dl .links a { flex: 1 1 auto; height: 44px; padding: 0 18px; font-size: 14.5px; }
   .dl .soon-pill { position: absolute; top: 28px; inset-inline-end: 28px; display: inline-flex; height: 28px; align-items: center; padding: 0 13px; border-radius: 14px; background: rgba(245, 245, 247, .1); color: var(--fg); font-size: 13px; font-weight: 600; }
   .dl.soon .ic { opacity: .7; }
+  .dl .links .off { flex: 1 1 auto; height: 44px; padding: 0 18px; font-size: 14.5px; background: rgba(245, 245, 247, .06); color: var(--faint); cursor: default; user-select: none; }
   .dl .you { position: absolute; top: 28px; inset-inline-end: 28px; display: none; height: 26px; align-items: center; padding: 0 11px; border-radius: 13px; background: rgba(37, 99, 235, .22); color: var(--blue-hi); font-size: 12.5px; font-weight: 600; }
-  .dl.mine { box-shadow: inset 0 0 0 1.5px var(--blue), 0 16px 48px rgba(0, 0, 0, .32); }
+  .dl.mine { box-shadow: inset 0 0 0 1.5px var(--blue); }
   .dl.mine .you { display: inline-flex; }
   .note { display: flex; gap: 14px; align-items: flex-start; padding: 26px 28px; border-radius: 20px; color: var(--soft); font-size: 15px; line-height: 1.65; }
   .note svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; color: var(--faint); }
@@ -290,23 +293,22 @@
   @media (max-width: 1000px) { .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .note { grid-column: 1 / -1; } }
   @media (max-width: 600px) { .dl-grid { grid-template-columns: 1fr; } .dl.mine { order: -1; } .dl { padding: 24px; } }
 
-  .credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .credits .c { padding: 24px 28px 26px; border-radius: 18px; }
+  .credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 20px; }
+  .credits .c { padding: 26px 30px 28px; }
+  .credits .c + .c { box-shadow: inset -1px 0 0 rgba(245, 245, 247, .1); }
   .credits h3 { font-size: 18px; font-weight: 650; }
   .credits p { margin-top: 6px; color: var(--soft); font-size: 15px; line-height: 1.55; }
   .credits-more { margin-top: 16px; }
-  .credits-more .more { padding: 0 20px; border-radius: 22px; background: #121318; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .08); color: var(--fg); }
-  @media (max-width: 1000px) { .credits { grid-template-columns: 1fr; } }
+  .credits-more .more { padding: 0 20px; border-radius: 22px; background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); color: var(--fg); }
+  @media (max-width: 1000px) { .credits { grid-template-columns: 1fr; } .credits .c + .c { box-shadow: inset 0 1px 0 rgba(245, 245, 247, .1); } }
 
   /* the last call */
-  .end { position: relative; isolation: isolate; margin-top: var(--sec); min-height: clamp(460px, 40vw, 620px); display: flex; align-items: center; overflow: hidden; }
-  .end > img { position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline: auto; left: -22%; width: 122%; height: 100%; object-fit: cover; object-position: 0 50%; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 88%, transparent 100%); }
-  .end .wrap { padding-block: 56px; }
+  .end { position: relative; margin-top: var(--sec); padding: 0 0 clamp(32px, 3.5vw, 56px); }
   .end h2 { font-size: clamp(38px, 5.2vw, 82px); }
   .end .acts { margin-top: 32px; }
-  @media (max-width: 699.98px) { .end { display: flex; flex-direction: column; align-items: stretch; min-height: 0; } .end > img { position: relative; z-index: 0; inset: auto; left: 0; width: 100%; height: 230px; order: 2; object-position: 0 100%; } footer { margin-top: 0; } .end .wrap { padding-block: 24px 0; } .end .acts .btn { width: 100%; } .end-img { margin-top: -20px; } }
+  @media (max-width: 699.98px) { .end .acts .btn { width: 100%; } }
 
-  footer { margin-top: clamp(24px, 3vw, 48px); background: #0a0a0b; padding: 64px 0 32px; color: var(--soft); font-size: 14.5px; }
+  footer { margin-top: 0; background: #0a0a0b; padding: 64px 0 32px; color: var(--soft); font-size: 14.5px; }
   footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px 48px; }
   footer .about { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   footer .about .lead2 { max-width: 360px; font-size: 16px; font-weight: 550; color: var(--fg); }
@@ -323,7 +325,6 @@
   @media (max-width: 699.98px) { footer .links a { min-height: 44px; } footer .base a { min-height: 44px; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .rv[data-pre]:not([data-in]) { opacity: 1; transform: none; }
     *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
   }
 </style>
@@ -405,32 +406,34 @@
 
 <main id="main" tabindex="-1">
 <div class="fadein" aria-hidden="true"></div>
+<div class="fadeout" aria-hidden="true"></div>
 
-<section class="sec rv" id="how">
+<section class="sec" id="how">
   <div class="wrap pair">
     <div class="col">
-      <div class="plate glass">
+      <div class="plate glass how-card">
         <p class="eyebrow">איך זה עובד</p>
         <h2 class="t">שלושה צעדים, ואין צורך להקליד יותר.</h2>
         <p class="lead">לוחצים על קיצור מקשים, מדברים, משחררים. הטקסט מופיע איפה שהסמן נמצא.</p>
-      </div>
-      <ol style="list-style:none;margin:0;padding:0;display:grid;gap:12px">
-        <li class="step glass"><span class="n" aria-hidden="true">01</span><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi class="nb">⌥ + רווח</bdi>, בכל אפליקציה.</p></li>
-        <li class="step glass"><span class="n" aria-hidden="true">02</span><h3>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></li>
-        <li class="step glass"><span class="n" aria-hidden="true">03</span><h3>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></li>
+      <ol class="steps">
+        <li class="step"><span class="n" aria-hidden="true">01</span><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi class="nb">⌥ + רווח</bdi>, בכל אפליקציה.</p></li>
+        <li class="step"><span class="n" aria-hidden="true">02</span><h3>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></li>
+        <li class="step"><span class="n" aria-hidden="true">03</span><h3>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></li>
       </ol>
+      </div>
     </div>
     <figure class="win">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <picture>
-        <source media="(max-width: 699.98px)" srcset="assets/product/desktop-how-m.webp" width="960" height="700" />
-        <img src="assets/product/desktop-how.webp" width="1400" height="960" loading="lazy" decoding="async" alt="מסך ההגדרה הראשונה של KOL במחשב: מחזיקים קיצור מקשים, מדברים, והמילים מופיעות בחלון ההודעות" />
+        <source media="(max-width: 699.98px)" srcset="assets/product/desktop-how-m.webp" width="900" height="658" />
+        <img src="assets/product/desktop-how.webp" width="1600" height="1169" loading="lazy" decoding="async" alt="הגדרות KOL במחשב: קיצור המקשים להכתבה, שפה והגדרות מיקרופון" />
       </picture>
+      <figcaption>בהגדרות של KOL בוחרים קיצור מקשים אחד, וזה כל מה שצריך.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="sec rv" id="demo">
+<section class="sec" id="demo">
   <div class="wrap">
     <div class="stage-top">
       <div class="plate glass">
@@ -456,21 +459,21 @@
   </div>
 </section>
 
-<section class="sec rv" id="mobile">
-  <div class="wrap pair">
+<section class="sec" id="mobile">
+  <div class="wrap pair flip">
     <div class="plate glass">
       <p class="eyebrow">בטלפון</p>
       <h2 class="t">גם כמקלדת בטלפון.</h2>
       <p class="lead">KOL הוא מקלדת קולית לכל אפליקציה <span class="nb">ב-<bdi>Android</bdi></span>. מקישים על המיקרופון ומדברים. גרסת iPhone בדרך.</p>
     </div>
     <div class="phones">
-      <figure><div class="phone"><img src="assets/product/android-keyboard.webp" width="720" height="1600" loading="lazy" decoding="async" alt="מקלדת KOL ב-Android, עם משפט בעברית שהוקלד בדיבור" /></div><figcaption>Android</figcaption></figure>
-      <figure><div class="phone"><img src="assets/product/ios-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="מסך הבית של KOL ב-iPhone, מוכן להכתבה" /></div><figcaption>iPhone · בקרוב</figcaption></figure>
+      <figure><div class="phone"><img src="assets/product/android-keyboard.webp" srcset="assets/product/android-keyboard-s.webp 520w, assets/product/android-keyboard.webp 840w" sizes="(max-width: 699px) 45vw, 330px" width="840" height="1867" loading="lazy" decoding="async" alt="מקלדת KOL ב-Android, עם משפט בעברית שהוקלד בדיבור" /></div><figcaption>Android</figcaption></figure>
+      <figure><div class="phone"><img src="assets/product/ios-home.webp" srcset="assets/product/ios-home-s.webp 520w, assets/product/ios-home.webp 840w" sizes="(max-width: 699px) 45vw, 330px" width="840" height="1826" loading="lazy" decoding="async" alt="מסך הבית של KOL ב-iPhone, מוכן להכתבה" /></div><figcaption>iPhone · בקרוב</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="sec rv" id="models">
+<section class="sec" id="models">
   <div class="wrap">
     <div class="plate glass m-head">
       <p class="eyebrow">מודלים</p>
@@ -480,41 +483,41 @@
     <div class="m-table">
       <div class="m-row m-hd" aria-hidden="true"><span>מודל</span><span>גודל</span><span>דיוק בעברית</span><span>מהירות</span></div>
       <div class="m-row main">
-        <div><h3>ivrit.ai Turbo <span class="tag">מומלץ</span> <span class="by">ivrit.ai</span></h3><p>המודל הראשי: המודל הרשמי של ivrit.ai, גרסה <bdi>2025.05.13</bdi>, זהה <span class="nb">ל-<bdi>ct2</bdi></span>, בדיוק מלא. מאומן על אלפי שעות של עברית מדוברת, מדויק מאוד ומהיר.</p></div>
+        <div><h3>ivrit.ai Whisper Large v3 Turbo <span class="tag">המודל הראשי</span></h3><p>המודל הראשי. הגרסה הרשמית 2025.05.13 של ivrit.ai, זהה <span class="nb">ל-<bdi>ct2</bdi></span>, בדיוק מלא. מאומן על אלפי שעות של עברית מדוברת, מדויק מאוד ומהיר.</p></div>
         <div class="cell"><b>גודל</b><span class="size">1.6GB</span></div>
         <div class="cell"><b>דיוק בעברית</b><span class="meter" role="img" aria-label="4 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="cell"><b>מהירות</b><span class="meter" role="img" aria-label="4 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
       </div>
       <div class="m-row">
-        <div><h3>ivrit.ai Large v3 <span class="tag">הכי מדויק</span> <span class="by">ivrit.ai</span></h3><p>הגרסה המלאה של ivrit.ai. קצת יותר מדויקת <span class="nb">מ-<bdi>Turbo</bdi></span>, אבל איטית בערך פי שניים ודורשת יותר זיכרון. למחשבים חזקים.</p></div>
+        <div><h3>ivrit.ai Whisper Large v3 <span class="tag">הכי מדויק</span></h3><p>הגרסה המלאה של ivrit.ai. קצת יותר מדויקת מהמודל הראשי, אבל איטית בערך פי שניים ודורשת יותר זיכרון. למחשבים חזקים.</p></div>
         <div class="cell"><b>גודל</b><span class="size">1.6GB</span></div>
         <div class="cell"><b>דיוק בעברית</b><span class="meter" role="img" aria-label="5 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <div class="cell"><b>מהירות</b><span class="meter" role="img" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
       </div>
       <div class="m-row">
-        <div><h3>Whisper Large v3 Turbo <span class="by">OpenAI</span></h3><p>המודל המקורי של OpenAI, בלי אימון מיוחד לעברית. מהיר, אבל טועה בעברית הרבה יותר מהמודלים של ivrit.ai.</p></div>
+        <div><h3>OpenAI Whisper Large v3 Turbo</h3><p>המודל המקורי של OpenAI, בלי אימון מיוחד לעברית. מהיר, אבל טועה בעברית הרבה יותר מהמודלים של ivrit.ai.</p></div>
         <div class="cell"><b>גודל</b><span class="size">886MB</span></div>
         <div class="cell"><b>דיוק בעברית</b><span class="meter" role="img" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
         <div class="cell"><b>מהירות</b><span class="meter" role="img" aria-label="4 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
       </div>
       <div class="m-row">
-        <div><h3>Whisper Large v3 <span class="by">OpenAI</span></h3><p>המודל המלא והמקורי של OpenAI. כבד ואיטי, ופחות מדויק בעברית מהמודלים של ivrit.ai. בעיקר להשוואה.</p></div>
+        <div><h3>OpenAI Whisper Large v3</h3><p>המודל המלא והמקורי של OpenAI. כבד ואיטי, ופחות מדויק בעברית מהמודלים של ivrit.ai. בעיקר להשוואה.</p></div>
         <div class="cell"><b>גודל</b><span class="size">1.7GB</span></div>
         <div class="cell"><b>דיוק בעברית</b><span class="meter" role="img" aria-label="3 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
         <div class="cell"><b>מהירות</b><span class="meter" role="img" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
       </div>
       <div class="m-row">
-        <div><h3>Nemotron 3.5 Streaming <span class="tag exp">ניסיוני</span> <span class="by">NVIDIA</span></h3><p>מודל חדש וקל, מהיר מאוד, מתמלל תוך כדי דיבור. העברית בו עוד לא מכווננת רשמית: צפו לטעויות ובלי סימני פיסוק.</p></div>
+        <div><h3>Nemotron 3.5 Streaming <span class="tag exp">ניסיוני</span></h3><p>מודל חדש וקל, מהיר מאוד, מתמלל תוך כדי דיבור. העברית בו עוד לא מכווננת רשמית: צפו לטעויות ובלי סימני פיסוק.</p></div>
         <div class="cell"><b>גודל</b><span class="size">751MB</span></div>
         <div class="cell"><b>דיוק בעברית</b><span class="meter" role="img" aria-label="2 מתוך 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
         <div class="cell"><b>מהירות</b><span class="meter" role="img" aria-label="5 מתוך 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
       </div>
+      <div class="m-foot">לא בטוחים? קחו את <bdi class="nb">ivrit.ai Whisper Large v3 Turbo</bdi>. המודלים מתארחים <a href="https://github.com/dmdm63081-png/kol-models" rel="noopener">במאגר הפתוח של KOL</a>, עם גיבוי <span class="nb">ב-<bdi>Hugging Face</bdi></span>.</div>
     </div>
-    <p class="hint glass"><span>לא בטוחים? קחו את <bdi>ivrit.ai Turbo</bdi>. המודלים מתארחים <a href="https://github.com/dmdm63081-png/kol-models" rel="noopener">במאגר הפתוח של KOL</a>, עם גיבוי <span class="nb">ב-<bdi>Hugging Face</bdi></span>.</span></p>
   </div>
 </section>
 
-<section class="sec rv priv" id="privacy">
+<section class="sec priv" id="privacy">
   <div class="wrap">
     <div class="frame">
       <div class="priv-in">
@@ -522,89 +525,90 @@
         <p class="eyebrow">פרטיות</p>
         <h2>הקול שלכם<span>נשאר אצלכם.</span></h2>
         <p>התמלול רץ כולו על המחשב. אין שרת, אין ענן, אין הקלטות שנשלחות לשום מקום. אחרי שהמודל ירד, KOL עובד גם בלי אינטרנט.</p>
-        <div class="facts">
-          <span><svg aria-hidden="true"><use href="#check" /></svg>אין שרת</span>
-          <span><svg aria-hidden="true"><use href="#check" /></svg>אין ענן</span>
-          <span><svg aria-hidden="true"><use href="#check" /></svg>עובד בלי אינטרנט</span>
+      </div>
+        <div class="nums">
+          <div class="zeros" aria-hidden="true"><div><b>0</b><span>שרתים</span></div><div><b>0</b><span>חשבונות ענן</span></div><div><b>0</b><span>הקלטות שיוצאות מהמחשב</span></div></div>
+          <div class="facts">
+            <span><svg aria-hidden="true"><use href="#check" /></svg>אין שרת</span>
+            <span><svg aria-hidden="true"><use href="#check" /></svg>אין ענן</span>
+            <span><svg aria-hidden="true"><use href="#check" /></svg>עובד בלי אינטרנט</span>
+          </div>
         </div>
-        </div>
-        <div class="zeros" aria-hidden="true"><div><b>0</b><span>שרתים</span></div><div><b>0</b><span>חשבונות ענן</span></div><div><b>0</b><span>הקלטות שיוצאות מהמחשב</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec rv" id="download">
+<section class="sec" id="download">
   <div class="wrap">
-    <div class="plate glass" style="width:min(100%,600px);margin-bottom:clamp(24px,3vw,40px)">
+    <div class="plate glass" style="width:min(100%,600px);margin-bottom:clamp(32px,5vw,72px)">
       <p class="eyebrow">הורדה</p>
       <h2 class="t">חינם. בלי הרשמה ובלי פרסומות.</h2>
       <p class="lead">בוחרים מערכת ומורידים.</p>
     </div>
-    <div class="dl-grid">
+    <div class="dl-panel glass"><div class="dl-grid">
       <div class="dl glass" data-os="mac">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg></span>
         <h3>Mac</h3>
         <div class="sub"><bdi>macOS 10.15</bdi> ומעלה</div>
-        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_aarch64.dmg">Apple Silicon</a><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_x64.dmg">Intel</a></div>
+        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL_1.0.2_aarch64.dmg">Apple Silicon</a><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL_1.0.2_x64.dmg">Intel</a></div>
       </div>
       <div class="dl glass" data-os="win">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.2H3zm8.5-1.2L21 3v8.6h-9.5zM3 12.4h7.5v7.2L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg></span>
         <h3>Windows</h3>
         <div class="sub"><bdi>Windows 10 / 11</bdi> · 64 ביט</div>
-        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_x64-setup.exe">הורדה</a></div>
+        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL_1.0.2_x64-setup.exe">הורדה</a></div>
       </div>
       <div class="dl glass" data-os="linux">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c-2 0-3 1.8-3 4.2 0 1.6-.4 2.7-1.5 4.2C6 13.4 5 15.3 5 17c0 2.4 3 4 7 4s7-1.6 7-4c0-1.7-1-3.6-2.5-5.6C15.4 9.9 15 8.8 15 7.2 15 4.8 14 3 12 3z"/><circle cx="10.5" cy="8" r=".8" fill="currentColor"/><circle cx="13.5" cy="8" r=".8" fill="currentColor"/></svg></span>
         <h3>Linux</h3>
         <div class="sub">64 ביט</div>
-        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_amd64.deb" dir="ltr">.deb</a><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_amd64.AppImage" dir="ltr">AppImage</a><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL-1.0.1-1.x86_64.rpm" dir="ltr">.rpm</a></div>
+        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL_1.0.2_amd64.deb" dir="ltr">.deb</a><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL_1.0.2_amd64.AppImage" dir="ltr">AppImage</a><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL-1.0.2-1.x86_64.rpm" dir="ltr">.rpm</a></div>
       </div>
       <div class="dl glass" data-os="android">
         <span class="you">המערכת שלכם</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3a1.2 1.2 0 0 1-2.4 0v-3h-3.2v3A1.2 1.2 0 0 1 8 21v-3H7a1 1 0 0 1-1-1zm-2.2 0A1.2 1.2 0 0 1 5 10.2v5a1.2 1.2 0 0 1-2.4 0v-5A1.2 1.2 0 0 1 3.8 9zm16.4 0a1.2 1.2 0 0 1 1.2 1.2v5a1.2 1.2 0 0 1-2.4 0v-5A1.2 1.2 0 0 1 20.2 9zM15.5 3.3l1-1.6a.3.3 0 0 0-.5-.3l-1 1.6A6.6 6.6 0 0 0 12 2.4a6.6 6.6 0 0 0-3 .6L8 1.4a.3.3 0 0 0-.5.3l1 1.6A5.4 5.4 0 0 0 6 8h12a5.4 5.4 0 0 0-2.5-4.7zM9.5 6a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4zm5 0a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg></span>
         <h3>Android</h3>
         <div class="sub">מקלדת קולית לכל אפליקציה</div>
-        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/KOL_1.0.1_android.apk">הורדת APK</a></div>
+        <div class="links"><a class="btn btn-ghost" rel="noopener" href="https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/KOL_1.0.2_android.apk">הורדת APK</a></div>
       </div>
       <div class="dl glass soon" data-os="ios">
         <span class="soon-pill">בקרוב</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
         <h3>iPhone</h3>
         <div class="sub">מקלדת קולית לכל אפליקציה</div>
-        <div class="links"></div>
+        <div class="links"><span class="btn btn-ghost off" aria-disabled="true"><span>בקרוב ב-<bdi>App Store</bdi></span></span></div>
       </div>
       <div class="note glass">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.01" stroke-linecap="round"/></svg>
         <div>הגרסה הנוכחית עוד לא חתומה דיגיטלית, אז בפתיחה הראשונה:
           <ul class="first-run"><li><b><bdi>Mac</bdi></b> · לחיצה ימנית על KOL ← "פתח".</li><li><b><bdi>Windows</bdi></b> · "מידע נוסף" ← "הפעל בכל זאת".</li><li><b><bdi>Android</bdi></b> · לאשר התקנה ממקור לא ידוע.</li></ul>
-          <a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.1" rel="noopener">כל הקבצים וטביעות האצבע</a></div>
+          <a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.2" rel="noopener">כל הקבצים וטביעות האצבע</a></div>
       </div>
-    </div>
+    </div></div>
   </div>
 </section>
 
-<section class="sec rv" id="credits">
+<section class="sec" id="credits">
   <div class="wrap">
-    <div class="plate glass" style="width:min(100%,600px);margin-bottom:clamp(24px,3vw,40px)">
+    <div class="plate glass side-end">
       <p class="eyebrow">קוד פתוח</p>
       <h2 class="t">בנוי על קוד פתוח.</h2>
       <p class="lead">תודה לכל מי שעשה את זה אפשרי.</p>
     </div>
-    <div class="credits">
-      <div class="c glass"><h3><a href="https://huggingface.co/ivrit-ai" rel="noopener">ivrit.ai</a></h3><p>המודלים העבריים הם של ivrit.ai.</p></div>
-      <div class="c glass"><h3>OpenAI · NVIDIA</h3><p>Whisper של OpenAI <span class="nb">ו-<bdi>Nemotron</bdi></span> של NVIDIA מופצים לפי הרישיונות שלהם.</p></div>
-      <div class="c glass"><h3><a href="https://github.com/handy-computer/transcribe.cpp" rel="noopener">transcribe.cpp</a> · <a href="https://github.com/ggml-org/ggml" rel="noopener">ggml</a></h3><p>את המודלים מריצים transcribe.cpp <span class="nb">ו-<bdi>ggml</bdi></span>.</p></div>
+    <div class="credits glass">
+      <div class="c"><h3><a href="https://huggingface.co/ivrit-ai" rel="noopener">ivrit.ai</a></h3><p>המודלים העבריים הם של ivrit.ai.</p></div>
+      <div class="c"><h3>OpenAI · NVIDIA</h3><p>Whisper של OpenAI <span class="nb">ו-<bdi>Nemotron</bdi></span> של NVIDIA מופצים לפי הרישיונות שלהם.</p></div>
+      <div class="c"><h3><a href="https://github.com/handy-computer/transcribe.cpp" rel="noopener">transcribe.cpp</a> · <a href="https://github.com/ggml-org/ggml" rel="noopener">ggml</a></h3><p>את המודלים מריצים transcribe.cpp <span class="nb">ו-<bdi>ggml</bdi></span>.</p></div>
     </div>
     <p class="credits-more"><a class="more" href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses" rel="noopener">רישיונות והודעות מקור <svg aria-hidden="true"><use href="#arrow" /></svg></a></p>
   </div>
 </section>
 
-<section class="rv end" id="start">
-  <img src="assets/art/cta-desk.webp" width="2400" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+<section class="end" id="start">
   <div class="wrap">
     <h2>מדברים עברית.<span>והטקסט מוקלד.</span></h2>
     <div class="acts"><a class="btn btn-lg btn-light" href="#download">הורדה בחינם <svg class="fwd" aria-hidden="true"><use href="#arrow" /></svg></a></div>
@@ -638,7 +642,7 @@
       <div class="links">
         <span class="colh">קוד ומודלים</span>
         <a href="https://github.com/dmdm63081-png/kol-models" rel="noopener">המאגר הפתוח</a>
-        <a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.1" rel="noopener">כל הגרסאות</a>
+        <a href="https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.2" rel="noopener">כל הגרסאות</a>
         <a href="https://github.com/dmdm63081-png/kol-models/tree/main/licenses" rel="noopener">רישיונות</a>
       </div>
       <div class="links">
@@ -657,12 +661,12 @@
 
 <script>
 (function () {
-  var ua = navigator.userAgent, b = document.getElementById("smart-dl"), base = "https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.1/";
+  var ua = navigator.userAgent, b = document.getElementById("smart-dl"), base = "https://github.com/dmdm63081-png/kol-models/releases/download/app-v1.0.2/";
   var pick = null, label = null, os = null;
-  if (/Android/i.test(ua)) { pick = "KOL_1.0.1_android.apk"; label = "הורדה ל-Android"; os = "android"; }
+  if (/Android/i.test(ua)) { pick = "KOL_1.0.2_android.apk"; label = "הורדה ל-Android"; os = "android"; }
   else if (/iPhone|iPad/i.test(ua)) { pick = null; os = "ios"; }
   else if (/Mac/i.test(ua)) { label = "הורדה ל-Mac"; os = "mac"; }
-  else if (/Win/i.test(ua)) { pick = "KOL_1.0.1_x64-setup.exe"; label = "הורדה ל-Windows"; os = "win"; }
+  else if (/Win/i.test(ua)) { pick = "KOL_1.0.2_x64-setup.exe"; label = "הורדה ל-Windows"; os = "win"; }
   else if (/Linux/i.test(ua)) { label = "הורדה ל-Linux"; os = "linux"; }
   if (pick) b.href = base + pick;
   if (label) b.querySelector("span").textContent = label;
@@ -686,16 +690,6 @@
     });
   }
   onScroll(); addEventListener("scroll", onScroll, { passive: true });
-
-  // Reveal, once: only sections below the fold wait, and they start before they are in view (the page is fully visible without this script).
-  if ("IntersectionObserver" in window && !still) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px 20% 0px" });
-    document.querySelectorAll(".rv").forEach(function (el) {
-      if (el.getBoundingClientRect().top > innerHeight * 1.2) { el.setAttribute("data-pre", ""); io.observe(el); }
-    });
-  }
 
   // The paper ribbon (a still picture) arrives after the page has loaded and the browser has a moment.
   var ribbon = document.getElementById("ribbon");
