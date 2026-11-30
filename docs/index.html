@@ -75,7 +75,7 @@
   .btn-ghost { color: var(--fg); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .22); }
   .btn-ghost:hover { background: rgba(245, 245, 247, .08); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .36); }
   .btn svg { width: 18px; height: 18px; transition: transform .4s var(--ease); }
-  .btn:hover svg.fwd { transform: translateX(-4px); }
+  .btn:hover svg.fwd { transform: translateX(-3px); }
   .more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14.5px; font-weight: 500; color: var(--soft); transition: color .2s; }
   .more:hover { color: #fff; }
   .more svg { width: 14px; height: 14px; transition: transform .3s var(--out); }
@@ -155,7 +155,7 @@
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(14, 14, 20, .95); } }
   /* Frosted glass is the costliest effect on the page: phones and anyone asking for less motion get a solid plate instead. */
   @media (max-width: 699.98px), (prefers-reduced-motion: reduce) {
-    .glass, .m-table, .frame, .phones figcaption, .apps span, .credits-more .more, .nav-in { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .glass, .m-table, .frame, .phones figcaption, .apps [role="tab"], .credits-more .more, .nav-in { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     .glass, .m-table, .frame, .phones figcaption, .credits-more .more, .nav-in { background-color: rgba(11, 11, 17, .93); }
   }
   .plate { width: 100%; padding: 28px 32px 32px; border-radius: 22px; }
@@ -193,23 +193,17 @@
   .stage-top { display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: clamp(32px, 5vw, 72px); }
   .stage-top .plate { width: min(100%, 600px); }
   .apps { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
-  .apps span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: 15px; font-weight: 550; color: var(--fg); background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); }
   .scene { position: relative; container-type: inline-size; width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden; min-height: clamp(400px, 35vw, 520px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 2.2cqw, 28px); padding: 64px 20px 44px; background: rgba(9, 9, 14, .72); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); box-shadow: 0 16px 48px rgba(0, 0, 0, .32); }
   .mbar { position: absolute; inset: 0 0 auto 0; height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 3.6vw, 64px); font-size: 13.5px; font-weight: 550; color: rgba(245, 245, 247, .92); background: rgba(10, 10, 11, .5); }
   .mbar .k { display: inline-flex; align-items: center; gap: 12px; direction: ltr; }
   .mbar .k svg { width: 18px; height: 18px; }
-  .msg { position: relative; width: clamp(300px, 56cqw, 720px); border-radius: 14px; overflow: hidden; background: #1a1a1d; box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .09); font-size: clamp(15px, 1.5cqw, 21px); }
+  .msg { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #1a1a1d; box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .09); font-size: clamp(15px, 1.5cqw, 21px); }
   .msg .tb { direction: ltr; display: flex; align-items: center; justify-content: center; position: relative; height: 40px; font-size: .78em; font-weight: 600; color: rgba(245, 245, 247, .62); background: #232326; }
   .msg .tb i { position: absolute; left: 14px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 20px 0 #febc2e, 40px 0 #28c840; }
   .msg .body { padding: 22px 24px 24px; display: grid; gap: 16px; }
   .bub { justify-self: start; padding: 10px 18px; border-radius: 20px; background: #2c2c30; color: #f2f2f4; }
-  .field { min-height: 3.1em; display: flex; align-items: center; padding: 0 20px; border-radius: 999px; background: #121214; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: #fff; font-weight: 500; }
-  .field .caret { width: 2px; height: 1.15em; margin-inline-start: 3px; background: var(--blue-hi); border-radius: 1px; }
   .pill { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 22px 10px 20px; border-radius: 28px; background: #0f0f12; color: var(--fg); font-size: 15px; font-weight: 550; box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 18px 40px rgba(0, 0, 0, .55); }
   .pill .rec { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .18); }
-  .pill .wave { flex: none; display: flex; align-items: center; gap: 3.5px; height: 22px; direction: ltr; }
-  .pill .wave i { width: 3.5px; border-radius: 2px; background: #3b82f6; }
-  .pill .wave i:nth-child(1), .pill .wave i:nth-child(5) { height: 9px; } .pill .wave i:nth-child(2), .pill .wave i:nth-child(4) { height: 16px; } .pill .wave i:nth-child(3) { height: 22px; }
   @media (max-width: 699.98px) { .scene { min-height: 0; padding: 62px 14px 36px; gap: 20px; } .pill { font-size: 14.5px; min-height: 48px; padding: 8px 18px; } }
 
   /* phones: two, large, one baseline */
@@ -329,6 +323,187 @@
   @media (max-width: 900px) { footer .grid { grid-template-columns: 1fr 1fr; } footer .about { grid-column: 1 / -1; } }
   @media (max-width: 699.98px) { footer .links a { min-height: 44px; } footer .base a { min-height: 44px; } }
 
+
+  /* ===== alive: slow, even, eased motion. Only transform and opacity move; everything that loops runs only while its
+     part is on screen (the .go classes come from the script) and nothing here changes unless the script says so. ===== */
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* nav links: the underline grows from the right */
+  .nav-links a { position: relative; }
+  .nav-links a::after { content: ""; position: absolute; inset: auto 14px 7px 14px; height: 1.5px; border-radius: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--out); }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+  /* the KOL mark: its five bars ripple once when the pointer arrives */
+  .tile .b { transform-box: fill-box; transform-origin: center; }
+  .lk:hover .tile .b, .lk:focus-visible .tile .b { animation: ripple .9s ease-in-out both; }
+  .lk .tile .b:nth-of-type(2) { animation-delay: .1s; } .lk .tile .b:nth-of-type(3) { animation-delay: .2s; } .lk .tile .b:nth-of-type(4) { animation-delay: .3s; } .lk .tile .b:nth-of-type(5) { animation-delay: .4s; }
+  @keyframes ripple { 0%, 100% { transform: scaleY(1); } 45% { transform: scaleY(1.28); } }
+
+  /* the voice bars: scaleY only. Each bar has its own slow, uneven path (never one sine), so it reads as a voice. */
+  .wave { display: flex; align-items: center; gap: 3.5px; height: 22px; direction: ltr; }
+  .wave i { display: block; flex: none; width: 3.5px; height: 22px; border-radius: 2px; background: #3b82f6; transform: scaleY(var(--h, .5)); }
+  .wave i:nth-child(1), .wave i:nth-child(5) { --h: .42; } .wave i:nth-child(2), .wave i:nth-child(4) { --h: .72; } .wave i:nth-child(3) { --h: 1; }
+  @keyframes v1 { 0%, 100% { transform: scaleY(.38); } 12% { transform: scaleY(.82); } 25% { transform: scaleY(.5); } 41% { transform: scaleY(.95); } 55% { transform: scaleY(.42); } 70% { transform: scaleY(.74); } 86% { transform: scaleY(.34); } }
+  @keyframes v2 { 0%, 100% { transform: scaleY(.6); } 15% { transform: scaleY(.35); } 33% { transform: scaleY(.9); } 47% { transform: scaleY(.55); } 62% { transform: scaleY(1); } 78% { transform: scaleY(.45); } }
+  @keyframes v3 { 0%, 100% { transform: scaleY(.9); } 18% { transform: scaleY(.5); } 30% { transform: scaleY(1); } 52% { transform: scaleY(.4); } 66% { transform: scaleY(.78); } 83% { transform: scaleY(.55); } }
+  @keyframes v4 { 0%, 100% { transform: scaleY(.45); } 20% { transform: scaleY(.88); } 38% { transform: scaleY(.4); } 57% { transform: scaleY(.7); } 72% { transform: scaleY(.32); } 90% { transform: scaleY(.92); } }
+  @keyframes v5 { 0%, 100% { transform: scaleY(.7); } 14% { transform: scaleY(.98); } 35% { transform: scaleY(.5); } 50% { transform: scaleY(.8); } 68% { transform: scaleY(.36); } 85% { transform: scaleY(.66); } }
+  @keyframes breathe { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(.9); } }
+  .go .wave i { animation: v1 3.8s ease-in-out infinite; }
+  .go .wave i:nth-child(2) { animation-name: v2; animation-duration: 3.1s; animation-delay: -.7s; }
+  .go .wave i:nth-child(3) { animation-name: v3; animation-duration: 4.3s; animation-delay: -1.4s; }
+  .go .wave i:nth-child(4) { animation-name: v4; animation-duration: 3.5s; animation-delay: -2.1s; }
+  .go .wave i:nth-child(5) { animation-name: v5; animation-duration: 3.9s; animation-delay: -.3s; }
+  .go .wave.slow i { animation-name: breathe; animation-duration: 4.6s; animation-delay: 0s; }
+  .go .wave.slow i:nth-child(2) { animation-delay: -.5s; } .go .wave.slow i:nth-child(3) { animation-delay: -1s; } .go .wave.slow i:nth-child(4) { animation-delay: -1.5s; } .go .wave.slow i:nth-child(5) { animation-delay: -2s; }
+
+  /* demo: the app names are tabs; a thin line on the active one shows the time to the next */
+  .apps [role="tab"] { position: relative; overflow: hidden; appearance: none; border: 0; margin: 0; font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; color: rgba(245, 245, 247, .8); background: rgba(9, 9, 14, .78); -webkit-backdrop-filter: blur(26px) saturate(130%); backdrop-filter: blur(26px) saturate(130%); transition: color .3s ease, background-color .3s ease; }
+  .apps [role="tab"]:hover { color: #fff; background: rgba(32, 32, 44, .82); }
+  .apps [role="tab"][aria-selected="true"] { color: #fff; background: rgba(37, 99, 235, .3); }
+  .apps [role="tab"]:active { background: rgba(37, 99, 235, .4); }
+  .apps .prog { position: absolute; inset: auto 0 0 0; height: 2px; background: var(--blue-hi); transform: scaleX(0); transform-origin: right; pointer-events: none; }
+  .stack { display: grid; width: clamp(300px, 56cqw, 720px); }
+  .stack > .msg { grid-area: 1 / 1; width: auto; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .8s ease-in-out, visibility 0s linear .85s; }
+  .stack > .msg.on { opacity: 1; visibility: visible; z-index: 2; transition: opacity .8s ease-in-out, visibility 0s; }
+  .stack > .msg.was { opacity: 1; visibility: visible; z-index: 1; transition: none; }
+  .msg .body { flex: 1; align-content: start; }
+  .fld { min-height: 3.1em; padding: .72em 1.15em; border-radius: 1.5em; background: #121214; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: #fff; font-weight: 500; line-height: 1.55; }
+  .w { transition: opacity .35s ease; }
+  .w.h { opacity: 0; }
+  .caret { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: baseline; }
+  .caret::after { content: ""; position: absolute; left: -2px; bottom: -.2em; width: 2px; height: 1.2em; border-radius: 1px; background: var(--blue-hi); }
+  .scene:not(.go) .caret { display: none; }
+  .go .caret::after { animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+  .bub.ai { background: #26262b; }
+  .mrow { display: flex; gap: .8em; align-items: baseline; padding: .15em 0 .5em; font-size: .86em; color: #d4d4da; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08); }
+  .mrow b { flex: none; min-width: 3em; font-weight: 500; color: #8e8e98; }
+  .fld.mailbody { min-height: 5.2em; border-radius: 12px; }
+  .doc { padding: 1em 1.2em 1.1em; border-radius: 10px; background: #232327; display: grid; gap: .55em; }
+  .doc .dh { font-size: 1.05em; font-weight: 700; letter-spacing: -.01em; }
+  .sk { height: .55em; border-radius: .3em; background: rgba(255, 255, 255, .09); }
+  .docp { line-height: 1.6; color: #e8e8ec; font-size: .95em; }
+  .srch { display: flex; align-items: center; gap: .7em; min-height: 3.2em; padding: .5em 1.1em; border-radius: 1.6em; background: #121214; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+  .srch svg { flex: none; width: 1.15em; height: 1.15em; color: #8e8e98; }
+  .srchtxt { flex: 1; font-weight: 500; line-height: 1.5; }
+  .comp { display: flex; align-items: flex-end; gap: .6em; }
+  .comp .fld { flex: 1; border-radius: 1.2em; }
+  .send { flex: none; width: 2.3em; height: 2.3em; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; }
+  .send svg { width: 1.1em; height: 1.1em; }
+  .lbl { font-size: .82em; color: #9a9aa4; margin-top: .1em; }
+  .inp { min-height: 2.5em; display: flex; align-items: center; padding: 0 1em; border-radius: 10px; background: #121214; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: #fff; font-weight: 500; }
+  .fld.formfld { min-height: 3.7em; border-radius: 10px; }
+  .msg .lbl { margin: 0 0 -7px; }
+  .pill .wave i { background: #3b82f6; }
+  .pill .wave { transform-origin: center; transition: transform .9s ease-in-out, opacity .9s ease-in-out; }
+  .pill.done .wave { transform: scaleY(.34); opacity: .5; }
+  .pill .rec { transition: opacity .9s ease; }
+  .pill.done .rec { opacity: .3; }
+  .pill .lbl { display: grid; }
+  .pill .lbl > span { grid-area: 1 / 1; transition: opacity .5s ease; }
+  .pill .l2 { opacity: 0; }
+  .pill.done .l1 { opacity: 0; }
+  .pill.done .l2 { opacity: 1; }
+  @media (max-width: 699.98px) {
+    .apps [role="tab"] { min-height: 44px; padding: 0 17px; }
+    .msg .tb { height: 34px; } .msg .tb i { top: 11px; }
+    .msg .body { padding: 14px 16px 16px; gap: 10px; }
+    .mrow:first-child, .msg .lbl:first-of-type, .msg .inp { display: none; }
+    .scene { padding-top: 58px; padding-bottom: 30px; }
+  }
+
+
+  /* the Messages/Chat windows keep their field low, like the real thing */
+  .msg[data-app="msg"] .body, .msg[data-app="chat"] .body { align-content: space-between; }
+
+  /* #how: the steps light up one after another; a small live picture sits on the desktop picture */
+  .step { position: relative; }
+  .step::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--blue-hi); transform: scaleX(0); transform-origin: right; transition: transform .6s ease-out; }
+  .step.on::before { transform: scaleX(1); transition-duration: 3s; transition-timing-function: linear; }
+  .step { cursor: default; border-radius: 4px; }
+  .steps[data-on] .step > * { transition: opacity .6s ease; }
+  .steps[data-on] .step:not(.on) > * { opacity: .5; }
+  .step:focus-visible { outline-offset: 6px; }
+  .shot { position: relative; }
+  .live { position: absolute; left: 18px; bottom: 18px; width: min(300px, calc(100% - 36px)); padding: 12px 14px 14px; border-radius: 16px; background: rgba(10, 10, 14, .93); box-shadow: 0 14px 40px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .1); display: grid; gap: 12px; font-size: 15px; color: #fff; pointer-events: none; }
+  .live .keys { display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; color: var(--faint); font-weight: 500; }
+  .live kbd { font: inherit; }
+  .live .key { display: block; border-radius: 9px; background: #060608; padding-bottom: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+  .live .face { display: block; min-width: 2.4em; padding: .36em .75em; border-radius: 8px; background: #303037; color: #f4f4f6; font-weight: 600; text-align: center; transform: translateY(-3px); transition: transform .5s ease-in-out, background-color .5s ease-in-out; }
+  .live.press .face { transform: translateY(0); background: #202026; }
+  .live .out { display: grid; }
+  .live .o { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 2.5em; opacity: 0; transition: opacity .7s ease-in-out; }
+  .live[data-s="1"] .o1, .live[data-s="2"] .o2, .live[data-s="3"] .o3 { opacity: 1; }
+  .live .o1 { color: var(--soft); }
+  .live .rec { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .18); }
+  .live .o3 { justify-content: flex-start; font-weight: 500; }
+  .live:not(.go) .caret { display: none; }
+  @media (max-width: 699.98px) { .live { left: 10px; bottom: 10px; width: min(250px, calc(100% - 20px)); padding: 9px 11px 11px; gap: 9px; font-size: 14px; } }
+
+  /* #mobile: screenshots cross-fade slowly inside the phone */
+  .slides { position: relative; }
+  .slides img.sl { opacity: 0; transition: opacity .8s ease-in-out; }
+  .slides img.sl.on { opacity: 1; position: relative; z-index: 2; }
+  .slides img.sl.x { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .slides img.sl.x.on { position: absolute; }
+  .slides img.sl.was { opacity: 1; z-index: 1; transition: none; }
+
+  /* privacy: the claim, drawn */
+  .flow { margin-top: 18px; display: grid; gap: 10px; }
+  .zeros div { padding-top: 12px; padding-bottom: 10px; }
+  .flow-t { font-size: 15.5px; font-weight: 600; color: var(--fg); letter-spacing: -.01em; }
+  .path { display: flex; align-items: center; direction: rtl; }
+  .path .n { position: relative; flex: none; width: 32px; height: 32px; border-radius: 10px; background: rgba(245, 245, 247, .08); display: grid; place-items: center; color: var(--fg); }
+  .path .n svg { width: 17px; height: 17px; }
+  .path .pc::after { content: ""; position: absolute; inset: -4px; border-radius: 13px; box-shadow: inset 0 0 0 1.5px var(--blue-hi); opacity: 0; }
+  .path .track { position: relative; flex: 1 1 auto; height: 2px; margin: 0 8px; container-type: inline-size; background: linear-gradient(270deg, rgba(245, 245, 247, .3), rgba(245, 245, 247, .12)); border-radius: 1px; }
+  .path .dot { position: absolute; right: 0; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-hi); transform: translateX(calc(-100cqw + 8px)); }
+  .path .stub { flex: none; width: 30px; height: 0; border-top: 2px dashed rgba(245, 245, 247, .16); margin: 0 8px; }
+  .path .cloud { opacity: .38; background: none; box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .16); }
+  .flow.go .dot { animation: trav 7.5s infinite; }
+  .flow.go .pc::after { animation: arrive 7.5s infinite; }
+  @keyframes trav {
+    0% { transform: translateX(0) scale(.5); opacity: 0; animation-timing-function: ease-out; }
+    8% { transform: translateX(0) scale(1); opacity: 1; animation-timing-function: ease-in-out; }
+    50% { transform: translateX(calc(-100cqw + 8px)) scale(1); opacity: 1; animation-timing-function: ease-in; }
+    58%, 100% { transform: translateX(calc(-100cqw + 8px)) scale(.4); opacity: 0; }
+  }
+  @keyframes arrive { 0%, 48% { opacity: 0; } 56% { opacity: 1; } 82%, 100% { opacity: 0; } }
+
+  /* hero: a quiet hint under the buttons */
+  .hero-hint { display: inline-flex; align-items: center; gap: 12px; height: 38px; padding: 0 16px; border-radius: 19px; font-size: 14.5px; font-weight: 550; color: rgba(245, 245, 247, .92); background: rgba(10, 10, 11, .6); box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .16); }
+  .hero-hint .wave { height: 16px; gap: 3px; }
+  .hero-hint .wave i { width: 3px; height: 16px; }
+  .hero-hint kbd { font: inherit; }
+  .hero-act { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  @media (max-width: 699.98px) { .hero-cta { align-self: stretch; } }
+
+  /* the lit edge (a light on the top edge that follows the pointer; mouse and wide screens only) */
+  .lit { position: relative; }
+  .lit::before, .lit::after { content: ""; position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; transform: translateX(calc(var(--lx, -400px) - 50%)); }
+  .lit::before { width: 300px; height: 1.5px; background: linear-gradient(90deg, rgba(190, 210, 255, 0), rgba(190, 210, 255, .85), rgba(190, 210, 255, 0)); }
+  .lit::after { width: 420px; height: 120px; background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(134, 175, 253, .15), rgba(134, 175, 253, 0)); }
+  .lit[data-lit]::before, .lit[data-lit]::after { opacity: 1; }
+  .m-table.lit::before, .m-table.lit::after, .frame.lit::before, .frame.lit::after { z-index: 1; }
+
+  /* models: a row warms up under the pointer; the meters fill once */
+  .m-row:not(.m-hd)::before { content: ""; position: absolute; inset: 0; background: rgba(245, 245, 247, .05); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+  .m-row:not(.m-hd):hover::before { opacity: 1; }
+  .meter i.on { transform-origin: left; }
+  .mgo .meter i.on { transition: transform .8s cubic-bezier(.25, .6, .3, 1), opacity .5s ease; }
+  .mpre .meter i.on { transform: scaleX(0); opacity: 0; }
+
+  /* downloads */
+  .dl .ic { transition: transform .5s var(--out), background-color .35s ease; }
+  .dl:hover .ic { transform: scale(1.07); background: rgba(37, 99, 235, .22); }
+  .dl .links .btn-ghost:hover { box-shadow: inset 0 0 0 1px rgba(245, 245, 247, .5); }
+
+  /* entrances: content rises 14px and fades in, once. The state is added by the script, never here. */
+  .pre { opacity: 0; transform: translateY(14px); }
+  .rise { transition: opacity .6s cubic-bezier(.25, .6, .3, 1), transform .6s cubic-bezier(.25, .6, .3, 1); }
+  @media (max-width: 699.98px) { .pre { transform: translateY(8px); } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
   }
@@ -368,7 +543,7 @@
   <div class="nav-in">
     <div class="home lockup">
       <a class="lk" href="#top" aria-label="KOL · קול, לראש הדף">
-        <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><use href="#kol-tile" /></svg>
+        <svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><path d="M22.37,0 H77.63 C92.84,0 100,7.16 100,22.37 V77.63 C100,92.84 92.84,100 77.63,100 H22.37 C7.16,100 0,92.84 0,77.63 V22.37 C0,7.16 7.16,0 22.37,0 Z" fill="#1C1C1C" stroke="rgba(255,255,255,.16)" stroke-width="2.5"/><rect class="b" x="14.6" y="46.2" width="9.2" height="17.6" rx="4.6" fill="#fff"/><rect class="b" x="30" y="39.16" width="9.2" height="31.68" rx="4.6" fill="#fff"/><rect class="b" x="45.4" y="33" width="9.2" height="44" rx="4.6" fill="#fff"/><rect class="b" x="60.8" y="39.16" width="9.2" height="31.68" rx="4.6" fill="#fff"/><rect class="b" x="76.2" y="46.2" width="9.2" height="17.6" rx="4.6" fill="#fff"/><rect x="45.4" y="16.99" width="9.2" height="9.2" rx="1.09" fill="#3B82F6" transform="rotate(45 50 21.59)"/></svg>
         <span class="name">קול</span>
       </a>
       <a class="by" href="https://ionedit.com" rel="noopener" aria-label="מבית ion: לאתר של ion">מבית <svg class="ion" viewBox="-0.04 0.32 1.49 0.6" role="img" aria-label="ion"><use href="#ion-g" /></svg></a>
@@ -400,9 +575,12 @@
     </h1>
     <div class="hero-foot">
       <p class="hero-sub">הכתבה קולית בעברית, בכל אפליקציה. על המחשב שלכם, בלי אינטרנט.</p>
+      <div class="hero-act">
       <div class="hero-cta">
         <a class="btn btn-lg btn-light" id="smart-dl" href="#download"><span>הורדה בחינם</span><svg class="fwd" aria-hidden="true"><use href="#arrow" /></svg></a>
         <a class="btn btn-lg btn-ghost" href="#models">המודלים</a>
+      </div>
+      <p class="hero-hint"><span class="wave slow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>החזיקו <bdi class="nb">⌥ רווח</bdi> ודברו</span></p>
       </div>
       <p class="hero-plat"><bdi dir="ltr">macOS · Windows · Linux · Android</bdi></p>
     </div>
@@ -421,18 +599,28 @@
         <h2 class="t">שלושה צעדים, ואין צורך להקליד יותר.</h2>
         <p class="lead">לוחצים על קיצור מקשים, מדברים, משחררים. הטקסט מופיע איפה שהסמן נמצא.</p>
       <ol class="steps">
-        <li class="step"><span class="n" aria-hidden="true">01</span><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi class="nb">⌥ + רווח</bdi>, בכל אפליקציה.</p></li>
-        <li class="step"><span class="n" aria-hidden="true">02</span><h3>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></li>
-        <li class="step"><span class="n" aria-hidden="true">03</span><h3>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></li>
+        <li class="step" tabindex="0"><span class="n" aria-hidden="true">01</span><h3>לוחצים</h3><p>מחזיקים קיצור מקשים, למשל <bdi class="nb">⌥ + רווח</bdi>, בכל אפליקציה.</p></li>
+        <li class="step" tabindex="0"><span class="n" aria-hidden="true">02</span><h3>מדברים</h3><p>בעברית טבעית, בקצב שלכם. KOL מקשיב רק כשהמקש לחוץ.</p></li>
+        <li class="step" tabindex="0"><span class="n" aria-hidden="true">03</span><h3>זה מוקלד</h3><p>משחררים, והטקסט מופיע בדיוק איפה שהסמן נמצא, עם פיסוק.</p></li>
       </ol>
       </div>
     </div>
     <figure class="win">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="shot">
       <picture>
         <source media="(max-width: 699.98px)" srcset="assets/product/desktop-how-m.webp" width="900" height="658" />
         <img src="assets/product/desktop-how.webp" width="1600" height="1169" loading="lazy" decoding="async" alt="הגדרות KOL במחשב: קיצור המקשים להכתבה, שפה והגדרות מיקרופון" />
       </picture>
+      <div class="live" data-s="1" aria-hidden="true">
+        <div class="keys"><kbd class="key"><span class="face">⌥</span></kbd><span>+</span><kbd class="key"><span class="face">רווח</span></kbd></div>
+        <div class="out">
+          <div class="o o1">מחזיקים את הקיצור</div>
+          <div class="o o2"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>מקליט…</span></div>
+          <div class="o o3"><div class="dict"><span class="caret"></span><span class="w">הפגישה</span> <span class="w">מחר</span> <span class="w">בעשר,</span> <span class="w">תזכירו</span> <span class="w">לי.</span></div></div>
+        </div>
+      </div>
+      </div>
       <figcaption>בהגדרות של KOL בוחרים קיצור מקשים אחד, וזה כל מה שצריך.</figcaption>
     </figure>
   </div>
@@ -446,20 +634,45 @@
         <h2 class="t">בכל אפליקציה. בלי להחליף מקלדת.</h2>
         <p class="lead">וואטסאפ, מייל, וורד, הדפדפן: KOL מקליד לתוך מה שפתוח מולכם.</p>
       </div>
-      <div class="apps" aria-label="אפליקציות לדוגמה">
-        <span>הודעות</span><span>מייל</span><span>מסמכים</span><span>הדפדפן</span><span>צ'אט</span><span>כל שדה טקסט</span>
+      <div class="apps" role="tablist" aria-label="אפליקציות לדוגמה">
+        <button type="button" role="tab" id="tab-msg" aria-controls="scene" aria-selected="true" tabindex="0">הודעות<i class="prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" id="tab-mail" aria-controls="scene" aria-selected="false" tabindex="-1">מייל<i class="prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" id="tab-doc" aria-controls="scene" aria-selected="false" tabindex="-1">מסמכים<i class="prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" id="tab-web" aria-controls="scene" aria-selected="false" tabindex="-1">הדפדפן<i class="prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" id="tab-chat" aria-controls="scene" aria-selected="false" tabindex="-1">צ'אט<i class="prog" aria-hidden="true"></i></button>
+        <button type="button" role="tab" id="tab-form" aria-controls="scene" aria-selected="false" tabindex="-1">כל שדה טקסט<i class="prog" aria-hidden="true"></i></button>
       </div>
     </div>
-    <figure class="scene" role="img" aria-label="מסך Mac: חלון הודעות, ובו משפט בעברית שמוקלד בזמן שמדברים, ומתחתיו חיווי ההקלטה של KOL">
-      <div class="mbar" aria-hidden="true"><span class="k"><svg viewBox="0 0 100 100"><use href="#kol-tile" /></svg><bdi>9:41</bdi></span><span>הודעות</span></div>
-      <div class="msg" aria-hidden="true">
-        <div class="tb"><i></i>הודעות</div>
-        <div class="body">
-          <div class="bub">אתה עדיין בא הערב?</div>
-          <div class="field">היי, אני מאחר בעשר דקות, תתחילו בלעדיי<span class="caret"></span></div>
+    <figure class="scene" id="scene" role="tabpanel" aria-labelledby="tab-msg">
+      <div class="mbar" aria-hidden="true"><span class="k"><svg viewBox="0 0 100 100"><use href="#kol-tile" /></svg><bdi>9:41</bdi></span><span id="mbar-app">הודעות</span></div>
+      <p class="sr" id="demo-sr" aria-live="polite">הודעות: היי, אני מאחר בעשר דקות, תתחילו בלעדיי ואני מגיע אחריכם.</p>
+      <div class="stack">
+        <div class="msg app on" data-app="msg" aria-hidden="true">
+          <div class="tb"><i></i>הודעות · נועה</div>
+          <div class="body"><div class="bub">אתה עדיין בא הערב?</div><div class="fld dict"><span class="caret" aria-hidden="true"></span><span class="w">היי,</span> <span class="w">אני</span> <span class="w">מאחר</span> <span class="w">בעשר</span> <span class="w">דקות,</span> <span class="w">תתחילו</span> <span class="w">בלעדיי</span> <span class="w">ואני</span> <span class="w">מגיע</span> <span class="w">אחריכם.</span></div></div>
+        </div>
+        <div class="msg app" data-app="mail" aria-hidden="true">
+          <div class="tb"><i></i>מייל · הודעה חדשה</div>
+          <div class="body"><div class="mrow"><b>אל</b><span>דנה לוי</span></div><div class="mrow"><b>נושא</b><span>הפגישה של מחר</span></div><div class="fld dict mailbody"><span class="caret" aria-hidden="true"></span><span class="w">היי</span> <span class="w">דנה,</span> <span class="w">אפשר</span> <span class="w">להזיז</span> <span class="w">את</span> <span class="w">הפגישה</span> <span class="w">של</span> <span class="w">מחר</span> <span class="w">ל-<bdi dir="ltr">10:30</bdi>?</span> <span class="w">תודה!</span></div></div>
+        </div>
+        <div class="msg app" data-app="doc" aria-hidden="true">
+          <div class="tb"><i></i>סיכום ישיבה</div>
+          <div class="body"><div class="doc"><div class="dh">סיכום ישיבת צוות</div><div class="sk" style="width:72%"></div><div class="dict docp"><span class="caret" aria-hidden="true"></span><span class="w">בישיבה</span> <span class="w">סיכמנו</span> <span class="w">שהגרסה</span> <span class="w">החדשה</span> <span class="w">תעלה</span> <span class="w">בסוף</span> <span class="w">החודש,</span> <span class="w">ושרון</span> <span class="w">תוביל</span> <span class="w">את</span> <span class="w">הבדיקות.</span></div><div class="sk" style="width:58%"></div></div></div>
+        </div>
+        <div class="msg app" data-app="web" aria-hidden="true">
+          <div class="tb"><i></i>הדפדפן</div>
+          <div class="body"><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><div class="dict srchtxt"><span class="caret" aria-hidden="true"></span><span class="w">מסעדות</span> <span class="w">כשרות</span> <span class="w">פתוחות</span> <span class="w">עכשיו</span> <span class="w">ליד</span> <span class="w">תל</span> <span class="w">אביב</span></div></div><div class="sk" style="width:64%"></div><div class="sk" style="width:48%"></div></div>
+        </div>
+        <div class="msg app" data-app="chat" aria-hidden="true">
+          <div class="tb"><i></i>צ'אט</div>
+          <div class="body"><div class="bub ai">שלום! איך אפשר לעזור היום?</div><div class="comp"><div class="fld dict chatfld"><span class="caret" aria-hidden="true"></span><span class="w">תסכם</span> <span class="w">לי</span> <span class="w">את</span> <span class="w">המאמר</span> <span class="w">הזה</span> <span class="w">בשלוש</span> <span class="w">נקודות</span> <span class="w">קצרות,</span> <span class="w">בעברית</span> <span class="w">פשוטה.</span></div><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span></div></div>
+        </div>
+        <div class="msg app" data-app="form" aria-hidden="true">
+          <div class="tb"><i></i>טופס משלוח</div>
+          <div class="body"><div class="lbl">שם מלא</div><div class="inp">נועה כהן</div><div class="lbl">הערות לשליח</div><div class="fld dict formfld"><span class="caret" aria-hidden="true"></span><span class="w">נא</span> <span class="w">להשאיר</span> <span class="w">את</span> <span class="w">החבילה</span> <span class="w">ליד</span> <span class="w">הדלת,</span> <span class="w">בלי</span> <span class="w">לצלצל.</span></div></div>
         </div>
       </div>
-      <div class="pill" aria-hidden="true"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>מקליט… שחררו להדבקה</span></div>
+      <div class="pill" aria-hidden="true"><span class="rec"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="lbl"><span class="l1">מקליט… שחררו להדבקה</span><span class="l2">הוקלד, בכל מקום</span></span></div>
     </figure>
   </div>
 </section>
@@ -472,8 +685,8 @@
       <p class="lead">KOL הוא מקלדת קולית לכל אפליקציה <span class="nb">ב-<bdi>Android</bdi></span>. מקישים על המיקרופון ומדברים. גרסת iPhone בדרך.</p>
     </div>
     <div class="phones">
-      <figure><div class="phone"><img src="assets/product/android-keyboard.webp" srcset="assets/product/android-keyboard-s.webp 520w, assets/product/android-keyboard.webp 840w" sizes="(max-width: 699px) 45vw, 330px" width="840" height="1867" loading="lazy" decoding="async" alt="מקלדת KOL ב-Android, עם משפט בעברית שהוקלד בדיבור" /></div><figcaption>Android</figcaption></figure>
-      <figure><div class="phone"><img src="assets/product/ios-home.webp" srcset="assets/product/ios-home-s.webp 520w, assets/product/ios-home.webp 840w" sizes="(max-width: 699px) 45vw, 330px" width="840" height="1826" loading="lazy" decoding="async" alt="מסך הבית של KOL ב-iPhone, מוכן להכתבה" /></div><figcaption>iPhone · בקרוב</figcaption></figure>
+      <figure><div class="phone"><div class="slides"><img class="sl on" src="assets/product/android-keyboard.webp" srcset="assets/product/android-keyboard-s.webp 520w, assets/product/android-keyboard.webp 840w" sizes="(max-width: 699px) 45vw, 330px" width="840" height="1867" loading="lazy" decoding="async" alt="מקלדת KOL ב-Android, עם משפט בעברית שהוקלד בדיבור" /></div></div><figcaption>Android</figcaption></figure>
+      <figure><div class="phone"><div class="slides"><img class="sl on" src="assets/product/ios-home.webp" srcset="assets/product/ios-home-s.webp 520w, assets/product/ios-home.webp 840w" sizes="(max-width: 699px) 45vw, 330px" width="840" height="1826" loading="lazy" decoding="async" alt="מסך הבית של KOL ב-iPhone, מוכן להכתבה" /></div></div><figcaption>iPhone · בקרוב</figcaption></figure>
     </div>
   </div>
 </section>
@@ -533,6 +746,16 @@
       </div>
         <div class="nums">
           <div class="zeros" aria-hidden="true"><div><b>0</b><span>שרתים</span></div><div><b>0</b><span>חשבונות ענן</span></div><div><b>0</b><span>הקלטות שיוצאות מהמחשב</span></div></div>
+          <div class="flow">
+            <p class="flow-t">המיקרופון ← המחשב שלכם. שום דבר לא יוצא.</p>
+            <div class="path" aria-hidden="true">
+              <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></span>
+              <span class="track"><i class="dot"></i></span>
+              <span class="n pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19h19"/></svg></span>
+              <span class="stub"></span>
+              <span class="n cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.5a4.2 4.2 0 0 1 0 8.5Z"/><path d="m4 4 16 16"/></svg></span>
+            </div>
+          </div>
           <div class="facts">
             <span><svg aria-hidden="true"><use href="#check" /></svg>אין שרת</span>
             <span><svg aria-hidden="true"><use href="#check" /></svg>אין ענן</span>
@@ -727,6 +950,292 @@
   function later() { ribbonLater(); filmLater(); }
   function begin() { if (window.requestIdleCallback) requestIdleCallback(later, { timeout: 1500 }); else setTimeout(later, 300); }
   if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // Everything here is optional: the page is complete without it. Nothing loops unless its part is on screen, the tab is
+  // visible and no one asked for less motion (system setting or the accessibility menu); then every demo shows its end state.
+  var mqRM = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mqPhone = window.matchMedia("(max-width: 699.98px)");
+  function calm() { return (window.kolA11y && window.kolA11y.still()) || mqRM.matches; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var hasIO = "IntersectionObserver" in window;
+
+  // One registry of loops. c = { run(): start from the top, halt(): stop and clear every timer, still(): draw the end state }.
+  var lives = [];
+  function syncAll() { lives.forEach(function (o) { o.sync(); }); }
+  function Live(el, c, margin) {
+    var o = { vis: !hasIO, mode: "", sync: function () {
+      var m = calm() ? "still" : (o.vis && !document.hidden ? "run" : "idle");
+      if (m === o.mode) return;
+      o.mode = m;
+      if (m === "run") c.run(); else { c.halt(); if (m === "still") c.still(); }
+    } };
+    if (hasIO && el) new IntersectionObserver(function (es) { o.vis = es[es.length - 1].isIntersecting; o.sync(); }, { rootMargin: margin || "0px" }).observe(el);
+    lives.push(o); o.sync();
+    return o;
+  }
+  document.addEventListener("visibilitychange", syncAll);
+  document.addEventListener("kol:a11y", syncAll);
+  if (mqRM.addEventListener) mqRM.addEventListener("change", syncAll);
+
+  // Words appear at speaking pace (about 2.5 a second). The whole sentence is always in the page (hidden words keep their
+  // place), so nothing ever reflows while it is typed.
+  function wordsOf(box) { return $$(".w", box); }
+  function typeReset(box) { var ws = wordsOf(box), c = $(".caret", box); ws.forEach(function (w) { w.classList.add("h"); }); if (c && ws[0]) ws[0].parentNode.insertBefore(c, ws[0]); }
+  function typeFull(box) { var ws = wordsOf(box), c = $(".caret", box); ws.forEach(function (w) { w.classList.remove("h"); }); if (c && ws.length) ws[ws.length - 1].after(c); }
+  function typeSchedule(box, at, T) {
+    var c = $(".caret", box);
+    wordsOf(box).forEach(function (w) {
+      T(function () { w.classList.remove("h"); if (c) w.after(c); }, at);
+      at += 270 + 28 * w.textContent.length;
+    });
+    return at;
+  }
+
+  // ---- #demo: six apps as tabs, one calm loop ----
+  (function () {
+    var scene = $("#scene"); if (!scene) return;
+    var tabs = $$('.apps [role="tab"]'), wins = $$(".stack > .msg", scene), pill = $(".pill", scene), mname = $("#mbar-app"), sr = $("#demo-sr");
+    var tablist = $(".apps");
+    var idx = 0, timers = [], held = 0, running = false, hover = false, prev = null, prevT = 0;
+    function T(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clr() { timers.forEach(clearTimeout); timers = []; tabs.forEach(function (t) { $(".prog", t).getAnimations().forEach(function (a) { a.cancel(); }); }); }
+    function show(i, instant) {
+      var w = wins[i];
+      if (prev && prev !== w) { clearTimeout(prevT); wins.forEach(function (x) { x.classList.remove("was"); }); if (!instant) { prev.classList.add("was"); var pw = prev; prevT = setTimeout(function () { pw.classList.remove("was"); }, 900); } }
+      wins.forEach(function (x) { x.classList.toggle("on", x === w); });
+      tabs.forEach(function (t, k) { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      scene.setAttribute("aria-labelledby", tabs[i].id);
+      var label = tabs[i].textContent;
+      if (mname) mname.textContent = label;
+      if (sr) sr.textContent = label + ": " + $(".dict", w).textContent;
+      prev = w; idx = i;
+      return w;
+    }
+    function play(i, manual) {
+      clr();
+      var w = show(i);
+      if (manual) held = Date.now() + 20000;
+      var box = $(".dict", w);
+      pill.classList.add("done");
+      typeReset(box);
+      T(function () { pill.classList.remove("done"); }, 600);
+      var at = typeSchedule(box, 1500, T);
+      T(function () { pill.classList.add("done"); }, at + 250);
+      var dur = Math.min(8200, Math.max(7000, at + 2500));
+      if (manual) dur = Math.max(dur, 20000);
+      $(".prog", tabs[i]).animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur, easing: "linear", fill: "forwards" });
+      T(next, dur);
+    }
+    function next() {
+      if (!running) return;
+      var a = document.activeElement;
+      if (hover || (a && a.matches && a.matches('[role="tab"]:focus-visible'))) { T(next, 700); return; }
+      play((idx + 1) % wins.length, false);
+    }
+    function pick(i) {
+      if (running && !calm()) play(i, true);
+      else { clr(); var w = show(i, true); typeFull($(".dict", w)); pill.classList.remove("done"); }
+    }
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () { pick(i); }); });
+    tablist.addEventListener("keydown", function (e) {
+      var d = { ArrowLeft: 1, ArrowRight: -1, Home: "h", End: "e" }[e.key]; if (d === undefined) return;
+      var n = d === "h" ? 0 : d === "e" ? tabs.length - 1 : (idx + d + tabs.length) % tabs.length;
+      e.preventDefault(); tabs[n].focus(); pick(n);
+    });
+    tablist.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    tablist.addEventListener("pointerleave", function () { hover = false; });
+    Live(scene, {
+      run: function () { running = true; held = 0; scene.classList.add("go"); play(idx, false); },
+      halt: function () { running = false; clr(); scene.classList.remove("go"); },
+      still: function () { var w = show(idx, true); typeFull($(".dict", w)); pill.classList.remove("done"); }
+    }, "80px");
+  })();
+
+  // ---- #how: the three steps light up in turn, with a small live picture ----
+  (function () {
+    var list = $(".steps"), card = $(".live"); if (!list || !card) return;
+    var steps = $$(".step", list), cur = 0, timers = [], running = false, hover = false, focused = false, hold = 0, press = null;
+    var box = $(".dict", card);
+    function T(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clr() { timers.forEach(clearTimeout); timers = []; }
+    function setStep(i, anim) {
+      cur = i;
+      steps.forEach(function (s, k) { s.classList.toggle("on", k === i); if (k === i) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); });
+      card.dataset.s = String(i + 1);
+      list.setAttribute("data-on", "");
+      if (i === 0) { card.classList.toggle("press", !anim); if (anim) T(function () { card.classList.add("press"); }, 700); }
+      else card.classList.toggle("press", i === 1);
+      if (i === 2) { if (anim) { typeReset(box); typeSchedule(box, 900, T); } else typeFull(box); }
+    }
+    function cycle(i) { setStep(i, true); T(advance, 3000); }
+    function advance() {
+      if (!running) return;
+      if (hover || focused || Date.now() < hold) { T(advance, 500); return; }
+      cycle((cur + 1) % steps.length);
+    }
+    function choose(i, ms) {
+      hold = Math.max(hold, Date.now() + (ms || 0));
+      if (running && !calm()) { clr(); setStep(i, false); T(advance, 3000); } else { clr(); setStep(i, false); }
+      if (i === 2 && running && !calm()) { typeReset(box); typeSchedule(box, 400, T); }
+    }
+    steps.forEach(function (s, i) {
+      s.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = true; choose(i, 0); } });
+      s.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = false; hold = Date.now() + 1500; } });
+      s.addEventListener("focus", function () { focused = true; choose(i, 0); });
+      s.addEventListener("blur", function () { focused = false; hold = Date.now() + 1500; });
+      s.addEventListener("click", function () { choose(i, 12000); });
+    });
+    Live(list, {
+      run: function () { running = true; hold = 0; card.classList.add("go"); clr(); cycle(0); },
+      halt: function () { running = false; clr(); card.classList.remove("go"); },
+      still: function () { setStep(cur, false); }
+    }, "-5% 0px");
+  })();
+
+  // ---- #mobile: each phone cross-fades slowly between a few real screenshots ----
+  (function () {
+    var figs = $$("#mobile .phones figure"); if (!figs.length) return;
+    var P = "assets/product/";
+    var data = [
+      [{ s: "android-dictation", w: 840, h: 1867 }],
+      [{ s: "ios-welcome", w: 840, h: 1825 }, { s: "ios-model", w: 840, h: 1825 }]
+    ];
+    figs.forEach(function (fig, fi) {
+      var box = $(".slides", fig), base = $("img", box); if (!box || !data[fi]) return;
+      var list = [base], cur = 0, loaded = false, tm = 0, iv = 0, wasT = 0;
+      function load() {
+        if (loaded) return; loaded = true;
+        data[fi].forEach(function (d) {
+          var im = new Image();
+          im.className = "sl x"; im.decoding = "async"; im.alt = ""; im.setAttribute("aria-hidden", "true");
+          im.width = d.w; im.height = d.h; im.sizes = base.sizes;
+          im.srcset = P + d.s + "-s.webp 520w, " + P + d.s + ".webp 840w"; im.src = P + d.s + ".webp";
+          box.appendChild(im); list.push(im);
+        });
+      }
+      function go(n, instant) {
+        var a = list[cur], b = list[n]; if (a === b) return;
+        list.forEach(function (x) { x.classList.remove("was"); });
+        b.classList.add("on");
+        a.classList.remove("on");
+        if (!instant) { a.classList.add("was"); clearTimeout(wasT); wasT = setTimeout(function () { a.classList.remove("was"); }, 1000); }
+        cur = n;
+      }
+      function tick() { var n = (cur + 1) % list.length; if (list[n].complete && list[n].naturalWidth) go(n, false); }
+      Live(box, {
+        run: function () { load(); tm = setTimeout(function () { tick(); iv = setInterval(tick, 5000); }, 5000 + fi * 2500); },
+        halt: function () { clearTimeout(tm); clearInterval(iv); },
+        still: function () { go(0, true); }
+      }, "150px");
+    });
+  })();
+
+  // ---- #privacy: the zeros settle once; a dot goes from the microphone to the computer and stays there ----
+  (function () {
+    var zs = $$(".zeros b");
+    if (zs.length && hasIO) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        if (calm()) return;
+        var seq = [9, 7, 6, 4, 3, 2, 1, 0], at = [0, 150, 320, 520, 750, 1020, 1330, 1680];
+        zs.forEach(function (b, k) { seq.forEach(function (d, j) { setTimeout(function () { b.textContent = String(d); }, 150 + k * 380 + at[j]); }); });
+      }, { threshold: 0.7 });
+      io.observe($(".zeros"));
+    }
+    var flow = $(".flow");
+    if (flow) Live(flow, { run: function () { flow.classList.add("go"); }, halt: function () { flow.classList.remove("go"); }, still: function () {} }, "0px");
+  })();
+
+  // ---- the first screen: the hint's little voice breathes ----
+  (function () {
+    var hint = $(".hero-hint"), hero = $("#top"); if (!hint) return;
+    Live(hero, { run: function () { hint.classList.add("go"); }, halt: function () { hint.classList.remove("go"); }, still: function () {} }, "0px");
+  })();
+
+  // ---- the lit edge: a soft light follows the pointer along the top edge of the plates (mouse, wide screens only) ----
+  (function () {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var targets = $$(".plate, .m-table, .frame, .dl, .note, .credits");
+    targets.forEach(function (t) { t.classList.add("lit"); });
+    var cur = null, raf = 0, ex = 0, ey = 0, et = null;
+    function off() { if (cur) { cur.removeAttribute("data-lit"); cur = null; } }
+    function paint() {
+      raf = 0; if (!et) return;
+      if (et !== cur) { off(); cur = et; cur.setAttribute("data-lit", ""); }
+      var r = et.getBoundingClientRect(), x = Math.max(150, Math.min(r.width - 150, ex - r.left));
+      et.style.setProperty("--lx", x.toFixed(0) + "px");
+    }
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !fine.matches || mqPhone.matches || calm()) { if (cur) off(); return; }
+      var t = e.target.closest ? e.target.closest(".lit") : null;
+      if (!t) { et = null; off(); return; }
+      et = t; ex = e.clientX; ey = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { et = null; off(); });
+  })();
+
+  // ---- once-only entrances (the "pre" state exists only because this script put it there) and the meters ----
+  (function () {
+    if (!hasIO || calm()) return;
+    var small = mqPhone.matches;
+    var MAP = [
+      ["#how", [".how-card > *:not(.steps)", ".how-card .step", "#how .win"]],
+      ["#demo", [".stage-top .plate > *", "#demo .stack", "#demo .pill"]],
+      ["#mobile", ["#mobile .plate > *", "#mobile .phone"]],
+      ["#models", [".m-head > *", ".m-row", ".m-foot"]],
+      ["#privacy", [".priv-in > div:first-child > *", ".zeros > div", ".flow", ".facts"]],
+      ["#download", ["#download > .wrap > .plate > *", ".dl", ".note"]],
+      ["#credits", ["#credits .plate > *", ".credits .c"]],
+      ["#start", [".end h2", ".end .acts"]]
+    ];
+    var armed = [];
+    MAP.forEach(function (m) {
+      var sec = $(m[0]); if (!sec) return;
+      var els = [];
+      m[1].forEach(function (s) { $$(s, sec.id ? document : sec).forEach(function (e) { if (sec.contains(e) && els.indexOf(e) < 0) els.push(e); }); });
+      els.forEach(function (e) { e.classList.add("pre"); });
+      armed.push({ sec: sec, els: els });
+    });
+    function release(a) {
+      a.els.forEach(function (e, i) {
+        e.style.transitionDelay = (i * 70) + "ms";
+        e.classList.add("rise");
+        e.classList.remove("pre");
+        setTimeout(function () { e.classList.remove("rise"); e.style.transitionDelay = ""; }, 700 + i * 70 + 150);
+      });
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        armed.forEach(function (a) { if (a.sec === en.target) release(a); });
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
+    armed.forEach(function (a) { io.observe(a.sec); });
+    document.addEventListener("kol:a11y", function () { if (calm()) armed.forEach(function (a) { a.els.forEach(function (e) { e.classList.remove("pre"); }); }); });
+
+    // the model meters fill once, when the table first comes into view
+    var table = $(".m-table");
+    if (table) {
+      table.classList.add("mpre");
+      var mio = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        mio.disconnect();
+        $$(".meter", table).forEach(function (m, k) { $$("i.on", m).forEach(function (b, j) { b.style.transitionDelay = (Math.floor(k / 2) * 110 + j * 70) + "ms"; }); });
+        table.classList.add("mgo"); void table.offsetWidth; table.classList.remove("mpre");
+        setTimeout(function () { table.classList.remove("mgo"); $$("i.on", table).forEach(function (b) { b.style.transitionDelay = ""; }); }, 2600);
+      }, { threshold: 0.3 });
+      mio.observe(table);
+      document.addEventListener("kol:a11y", function () { if (calm()) table.classList.remove("mpre"); });
+    }
+  })();
 })();
 </script>
 </body>
