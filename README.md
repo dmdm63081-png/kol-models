@@ -8,7 +8,7 @@
 
 מבית **ion**
 
-[אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.1) · [המודלים](#המודלים)
+[אתר](https://kol.ion.co.il) · [הורדת האפליקציה](https://github.com/dmdm63081-png/kol-models/releases/tag/app-v1.0.3) · [המודלים](#המודלים)
 
 </div>
 
@@ -37,10 +37,10 @@ KOL היא אפליקציית הכתבה קולית בעברית למחשב.<br/
 
 | | מודל | מבית | גודל | עברית | מהירות | למי זה מתאים |
 |:-:|:--|:-:|:-:|:-:|:-:|:--|
-| ⭐ | **ivrit.ai Turbo** | ivrit.ai | 1.6GB | מצוינת | מהיר | **המודל הראשי.** המודל הרשמי של ivrit.ai (2025.05.13, זהה ל-ct2), בדיוק מלא |
-| 🎯 | **ivrit.ai Large v3** | ivrit.ai | 1.6GB | מצוינת+ | איטי | הכי מדויק והכי כבד. למחשבים חזקים |
-| | **Whisper Large v3 Turbo** | OpenAI | 886MB | בינונית | מהיר | המודל המקורי, בלי אימון לעברית |
-| | **Whisper Large v3** | OpenAI | 1.7GB | בינונית | איטי | המקורי והמלא. בעיקר להשוואה |
+| ⭐ | **ivrit.ai Whisper Large v3 Turbo** | ivrit.ai | 1.6GB | מצוינת | מהיר | **המודל הראשי.** המודל הרשמי של ivrit.ai (2025.05.13, זהה ל-ct2), בדיוק מלא |
+| 🎯 | **ivrit.ai Whisper Large v3** | ivrit.ai | 1.6GB | מצוינת+ | איטי | הכי מדויק והכי כבד. למחשבים חזקים |
+| | **OpenAI Whisper Large v3 Turbo** | OpenAI | 886MB | בינונית | מהיר | המודל המקורי, בלי אימון לעברית |
+| | **OpenAI Whisper Large v3** | OpenAI | 1.7GB | בינונית | איטי | המקורי והמלא. בעיקר להשוואה |
 | 🧪 | **Nemotron 3.5 Streaming** | NVIDIA | 751MB | ניסיונית | מהיר מאוד | מתמלל תוך כדי דיבור. בלי סימני פיסוק, עם יותר טעויות |
 
 **איך לבחור?** אם אין לכם סיבה מיוחדת, ivrit.ai Turbo.<br/>
